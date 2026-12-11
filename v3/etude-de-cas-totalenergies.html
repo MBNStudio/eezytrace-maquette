@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Étude de cas TotalEnergies · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ch{padding:clamp(56px,7vw,96px) 0 0}
+.ch-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end}
+.ch h1{font-size:clamp(2.1rem,4.4vw,3.6rem)}
+.who-co{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.co-logo{display:inline-flex;align-items:center;padding:2px 10px;border-radius:14px;background:#fff}
+.co-logo img{height:62px;width:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-d);border:1px solid var(--line-d);border-radius:20px;overflow:hidden}
+.facts div{background:var(--navy2);padding:18px 20px}
+.facts b{display:block;font:800 1.5rem/1.1 var(--disp);color:#fff;white-space:nowrap}
+.facts span{font-size:.86rem;color:#a9bccf}
+.kfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,72px);background:var(--cyan);border-radius:28px 28px 0 0;color:var(--navy)}
+.kfig div{padding:clamp(22px,3vw,36px);border-left:1px solid rgba(10,28,46,.15)}
+.kfig div:first-child{border-left:0}
+.kfig b{display:block;font:800 clamp(2.2rem,4.2vw,3.4rem)/1 var(--disp);letter-spacing:-.035em;white-space:nowrap}
+.kfig span{display:block;margin-top:10px;font-weight:500;color:#0c3247;font-size:.98rem}
+@media(max-width:860px){.ch-g{grid-template-columns:minmax(0,1fr)}.kfig{grid-template-columns:repeat(2,minmax(0,1fr))}.kfig div:nth-child(3){border-left:0}.kfig div:nth-child(n+3){border-top:1px solid rgba(10,28,46,.15)}}
+
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:8px}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:38px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--navy))}
+.stn{position:relative;display:grid;align-content:start;justify-items:center;text-align:center;gap:10px}
+.stn i{display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:#fff;border:6px solid var(--cyan);color:var(--navy);box-shadow:var(--sh)}
+.stn i .ico{width:30px;height:30px}
+.stn:last-child i{background:var(--navy);border-color:var(--navy);color:#fff;font:800 1.3rem var(--disp)}
+.stn b{font:800 1.08rem var(--disp);color:var(--ink)}
+.stn span{font-size:.9rem;color:var(--mute);max-width:16ch}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);gap:0}.route::before{left:39px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,var(--cyan),var(--navy))}.stn{grid-template-columns:82px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;column-gap:20px;padding:8px 0}.stn i{grid-row:span 2}.stn span{max-width:none}}
+
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:clamp(32px,6vw,88px);align-items:start}
+.art-b{max-width:44rem;font-size:1.08rem;line-height:1.7}
+.art-b h2{font-size:clamp(1.6rem,2.6vw,2.15rem);margin-top:1.8em}
+.art-b h2:first-child{margin-top:0}
+.pull{margin:2em 0;padding:clamp(24px,3vw,36px);border-radius:24px;background:var(--navy);color:#c8d6e3}
+.pull blockquote{margin:0 0 16px;font:700 clamp(1.25rem,2.2vw,1.6rem)/1.4 var(--disp);color:#fff;letter-spacing:-.01em}
+.pull small{font-size:.92rem;color:#8ea4b9}
+.art-b blockquote.inl{margin:1.4em 0;padding-left:22px;border-left:0;position:relative;font-style:normal;color:var(--ink)}
+.art-b blockquote.inl::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:4px;background:var(--cyan)}
+.aside{position:sticky;top:110px;display:grid;gap:16px}
+.aside .card{padding:24px}
+.aside h4{margin-bottom:6px}
+.aside p{font-size:.95rem}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media(max-width:960px){.art{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
+</style>
+<script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
+(function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
+</head>
+<body data-page="client">
+
+<section class="ch navy">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Témoignages et Études de cas</span><span>/</span><span>TotalEnergies</span></nav>
+    <div class="ch-g">
+      <div><div class="who-co"><span class="co-logo"><img src="assets/logos/totalenergies.webp" alt="TotalEnergies"></span></div>
+        <h1>TotalEnergies choisit Eezytrace pour la sécurité alimentaire de ses stations dans le monde</h1>
+        <p class="lead">Chez TotalEnergies, santé et sécurité riment avec engagement. Maîtriser la sécurité alimentaire et faciliter les opérations quotidiennes de ses collaborateurs sont des priorités pour la compagnie qui a déployé sur son réseau de stations- services la solution digitale Eezytrace, en partenariat avec SGS, leader mondial de la certification, de l'inspection et de l'analyse.</p></div>
+      <div class="facts" aria-label="Le projet en bref">
+        <div><b>2019</b><span>Nous avons donc lancé fin 2019 le projet Dig'EAT avec un panel de 12 fournisseurs.</span></div>
+        <div><b>3</b><span>Après une phase de tests, avec 3 d'entre eux dans 3 pays différents</span></div>
+      </div>
+    </div>
+    <div class="kfig">
+      <div><b>2h</b><span>En station, les équipes gagnent un temps précieux, 2h par jour</span></div>
+      <div><b>1 clic</b><span>Désormais, nous pouvons analyser la performance HACCP des stations en un seul clic et en temps réel.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap art">
+    <article class="art-b">
+      <h2>Pourquoi avoir choisi une application comme Eezytrace ? À quoi sert-elle ?</h2>
+      <blockquote class="inl">Rémy Gibeaux : En station, la sécurité alimentaire se matérialise par de nombreux contrôles tels que l'état de la marchandise à la livraison, le suivi des températures dans les enceintes réfrigérées plusieurs fois par jour, les plannings de nettoyage journalier, hebdomadaire et mensuel, l'inventaire chaque jour des produits périmés, l'enregistrement quotidien de la traçabilité des ingrédients utilisés en restauration.</blockquote>
+      <p>Tous ces contrôles s'effectuaient jusque-là manuellement avec un cahier et un stylo ! Il nous fallait donc un outil moderne pour faciliter la gestion des tâches et sécuriser l'archivage. En effet, ces données peuvent être demandées par les autorités en cas d'inspection ou même de crise sanitaire.</p>
+      <h2>Quels sont les bénéfices de cette application pour les différents acteurs de l’hygiène alimentaire ?</h2>
+      <p>RG : Ils sont multiples. La gestion des tâches au quotidien est facilitée par le paramétrage automatique des contrôles à réaliser. L’enregistrement est sécurisé tout au long de la chaîne alimentaire. En station, les équipes gagnent un temps précieux, 2h par jour, et on note une réduction des pertes grâce à l’automatisation des alertes pour les déviations de températures et les produits en voie d’être périmés.</p>
+      <div class="pull"><blockquote>Les stations qui l’ont testée ne veulent plus revenir au papier !</blockquote></div>
+      <h2>TotalEnergies témoigne en vidéo</h2>
+      <blockquote class="inl">“Eezytrace, je l'utilise lors d'une réception. Pour les produits frais et la température. L'état de l'emballage. Etc. Tous les contrôles se font sur la tablette. Je n'ai plus besoin de papier pour les réceptions.”<br><br>Pauline Licette - Hotesse de vente boutique</blockquote>
+      <blockquote class="inl">“Pour relever les températures des enceintes, c'est encore plus simple. Elle remonte automatiquement sur l'application. Je n'ai plus besoin de relever les températures à la main, enceinte par enceinte. Je gagne deux heures par jour.”</blockquote>
+      <blockquote class="inl">“Le calcul de la DLC secondaire des produits entamés se fait automatiquement. On ne craint plus les erreurs.”<br><br>Julie Mattel - Assistante Restauration</blockquote>
+      <blockquote class="inl">“Avant, je devais chercher un cahier, ce n'était pas pratique. Maintenant, depuis mon bureau, je peux tout savoir. Si tous les contrôles ont été faits ou s'il y a des non-conformités. Et je peux valider les actions correctives.”<br><br>Gregory Meradou - Directeur de Site</blockquote>
+      <div class="pull"><blockquote>”Désormais, nous pouvons analyser la performance HACCP des stations en un seul clic et en temps réel. Avant, nous n'avions que les audits, mais pour analyser le niveau de maîtrise de l'hygiène. Nous pouvons maintenant identifier les sites en difficulté et mener des plans d'action avant qu'un incident ne se produise.”<br><br>Denis Hayer - Responsable Pôle Sécurité des Aliments</blockquote></div>
+      <p class="note-s">Publié le : February 23, 2022 · Rémy Gibeaux, Food Safety Manager · Rédigé par : Julien Endeler</p>
+    </article>
+    <aside class="aside">
+      <div class="card" style="background:var(--navy);border-color:var(--navy);color:#c8d6e3"><h4 style="color:#fff">Contactez-nous</h4><p>Vous souhaitez découvrir comment Eezytrace peut faciliter vos procédures HACCP ?</p><a class="btn btn-p" href="demo.html" style="width:100%">Nous contacter</a></div>
+    </aside>
+  </div>
+</section>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
