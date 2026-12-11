@@ -99,6 +99,24 @@
 .held .hint{bottom:20px}
 .vg{background:radial-gradient(900px 600px at 80% 30%,rgba(20,180,216,.14),transparent 65%),linear-gradient(180deg,#eef1f4,#e6eaee)}
 @media(max-width:900px){.hand,.thumb{display:none}.held .tab{transform:none}}
+
+/* interface soignée : tuiles blanches à pastille colorée, en-tête de site, barre de progression */
+.held .tab{transform:none}
+.held{padding:10px 0 70px}
+.vg{background:radial-gradient(900px 600px at 80% 20%,rgba(20,180,216,.16),transparent 65%),linear-gradient(180deg,#eaf5f8,#fff)}
+.scr{background:#f4f7fa}
+.bar{height:56px;padding:0 20px;box-shadow:0 1px 0 #e6edf2}
+.view{inset:78px 0 0;padding:22px 24px 30px}
+.view h3{font:800 1.15rem var(--disp);color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.tiles{gap:14px}
+.tile{background:#fff;color:var(--ink);box-shadow:0 1px 0 #e6edf2,0 10px 24px -18px rgba(10,28,46,.35);border:1px solid #e9eff3;justify-items:start;align-content:space-between;text-align:left;padding:16px;font-size:.92rem;border-radius:18px}
+.tile .ico{width:22px;height:22px;padding:10px;box-sizing:content-box;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(10,28,46,.4)}
+.tile.dim{opacity:1;filter:grayscale(.2)}.tile.dim:after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(244,247,250,.55)}
+.tile.go{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent),0 14px 30px -18px var(--c)}
+.tile.go:after{inset:-7px;border-radius:24px}
+.row2{border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 #eef3f6}
+.cta2{border-radius:16px;height:52px;box-shadow:0 14px 28px -16px var(--cyan)}
 </style>
 <script>if(location.search.indexOf('embed')>-1){document.documentElement.classList.add('embed');window.__noZoom=1}</script>
 <style>.embed,.embed body{background:transparent!important}.embed .nav,.embed footer,.embed .foot,.embed .vg-g>div:first-child,.embed .band,.embed #mm{display:none!important}.embed .vg{padding:0;background:transparent}.embed .vg-g{grid-template-columns:1fr}.embed .wrap{max-width:none;padding:0 8%}.embed,.embed body{zoom:1!important}.embed .held{padding:20px 0 70px}</style>
@@ -169,11 +187,7 @@
       </ol>
     </div>
     <div class="held">
-      <svg class="hand l" viewBox="0 0 220 420" aria-hidden="true"><defs><linearGradient id="hgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2e27"/><stop offset=".6" stop-color="#1c1613"/><stop offset="1" stop-color="#0e0b09"/></linearGradient></defs>
-<path fill="url(#hgl)" d="M150 40c18-6 34 6 36 26l6 70c2 22-2 46-10 66l-20 52c-8 20-12 42-12 64v102H30V318c0-26 6-50 18-72l30-56c6-12 8-26 6-40L78 88c-2-18 10-32 26-34z"/>
-<path fill="url(#hgl)" d="M142 70c10-16 34-14 40 4l6 18c4 12-2 24-14 28l-26 8c-14 4-26-8-22-22z" opacity=".9"/></svg><svg class="hand r" viewBox="0 0 220 420" aria-hidden="true"><defs><linearGradient id="hgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2e27"/><stop offset=".6" stop-color="#1c1613"/><stop offset="1" stop-color="#0e0b09"/></linearGradient></defs>
-<path fill="url(#hgr)" d="M150 40c18-6 34 6 36 26l6 70c2 22-2 46-10 66l-20 52c-8 20-12 42-12 64v102H30V318c0-26 6-50 18-72l30-56c6-12 8-26 6-40L78 88c-2-18 10-32 26-34z"/>
-<path fill="url(#hgr)" d="M142 70c10-16 34-14 40 4l6 18c4 12-2 24-14 28l-26 8c-14 4-26-8-22-22z" opacity=".9"/></svg>
+      
       <div class="tab"><div class="scr">
         <div class="ios"><span>9:41</span><span>100 %<i class="bt"></i></span></div>
         <div class="bar"><button class="back" id="back" type="button">‹ Accueil</button><img src="assets/eezytrace-logo.png" alt="Eezytrace"><span class="sync"><i></i>En ligne</span></div>
@@ -196,7 +210,7 @@
           <button class="cta2" id="n3" disabled>Enregistrer</button></div>
         <div class="view" data-v="4"><div class="fin"><span class="tick">✓</span><h3>Contrôle à réception enregistré</h3><p>Tous les éléments sont enregistrés, horodatés et accessibles à tout moment.</p><span class="sync"><i></i>Synchronisation automatique des données</span><button class="cta2" id="again" style="margin-top:12px;padding:0 24px">Recommencer la visite</button></div></div>
       </div></div>
-      <span class="thumb l"></span><span class="thumb r"></span>
+      
       <p class="hint" id="hint">Touchez « Contrôle à réception » pour commencer</p>
     </div>
   </div>
