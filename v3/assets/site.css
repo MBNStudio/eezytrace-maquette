@@ -236,3 +236,5 @@ a:hover .more .ico{transform:translateX(3px)}
 .nav ul a[href="visite.html"]:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(20,180,216,.2);animation:hvp 1.8s infinite}
 @keyframes hvp{0%{box-shadow:0 0 0 0 rgba(20,180,216,.45)}100%{box-shadow:0 0 0 8px rgba(20,180,216,0)}}
 .nav .wrap>a,.nav-r a{white-space:nowrap}.nav ul{flex:none}
+/* bandeau final : le symbole Eezytrace en filigrane à droite, à la place du cercle */
+.cta-band::after{border:0;border-radius:0;width:400px;height:460px;right:-60px;bottom:-120px;background:url(eezytrace-mark-w.png) center/contain no-repeat;transform:rotate(-10deg)}
