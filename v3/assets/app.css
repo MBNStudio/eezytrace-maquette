@@ -156,3 +156,5 @@
 .dev{-webkit-mask:radial-gradient(ellipse 60% 64% at 50% 44%,#000 72%,transparent 100%);mask:radial-gradient(ellipse 60% 64% at 50% 44%,#000 72%,transparent 100%)}
 .vg-g{align-items:start!important}
 .a-kpis{margin-bottom:12px}.a-t{padding:10px 16px}.a-v{padding:18px 22px}.a-hd{margin-bottom:14px}.a-gauge{width:210px;height:210px}.a-probe{grid-template-columns:240px minmax(0,1fr)}.a-scan{height:190px}.a-sig{height:170px}
+/* fondu sur les quatre bords de la photo */
+.dev{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 80%,transparent);mask-composite:intersect}
