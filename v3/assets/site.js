@@ -1,5 +1,5 @@
 {
-const I = n => '<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#' + n + '"/></svg>';
+const I = n => '<svg class="ico" aria-hidden="true"><use href="#' + n + '"/></svg>';
 const page = document.body.dataset.page || '';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -45,7 +45,7 @@ document.body.insertAdjacentHTML('beforeend',
     clearTimeout(t);
     const p = panes.find(x => x.dataset.p === k), prev = cur;
     panes.forEach(x => { const d = order.indexOf(x.dataset.p) - order.indexOf(k); x.classList.toggle('on', x === p); x.style.transform = x === p ? 'none' : 'translateX(' + (d < 0 ? -60 : 60) + 'px)' });
-    const W = Math.max.apply(null, panes.map(x => x.offsetWidth)); panes.forEach(x => x.style.minWidth = W + 'px'); box.style.width = W + 'px'; box.style.height = p.offsetHeight + 'px';
+    const W = box._W || (box._W = Math.max.apply(null, panes.map(x => x.offsetWidth)) + 24); box.style.width = W + 'px'; box.style.height = p.offsetHeight + 'px';
     const w = W, R = mm.getBoundingClientRect(), r = a.getBoundingClientRect(), sc = mm.offsetWidth / (R.width || 1), vw = mm.offsetWidth, cx = (r.left + r.width / 2 - R.left) * sc; const cta = navEl.querySelector('.nav-cta'), cr = cta ? (cta.getBoundingClientRect().right - R.left) * sc : vw - 16; box.style.setProperty('--ax', Math.max(w / 2 + 16, cr - w / 2) + 'px');
     mm.classList.add('open'); mm.classList.toggle('morph', !!prev); cur = k; items.forEach(i => i.classList.toggle('hot', i === a)); pill(a);
   };

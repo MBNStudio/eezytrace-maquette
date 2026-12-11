@@ -238,3 +238,5 @@ a:hover .more .ico{transform:translateX(3px)}
 .nav .wrap>a,.nav-r a{white-space:nowrap}.nav ul{flex:none}
 /* bandeau final : le symbole Eezytrace en filigrane à droite, à la place du cercle */
 .cta-band::after{border:0;border-radius:0;width:400px;height:460px;right:-60px;bottom:-120px;background:url(eezytrace-mark-w.png) center/contain no-repeat;transform:rotate(-10deg)}
+.mm-cols.c2{grid-template-columns:repeat(2,max-content);gap:8px 48px}.mm-cols.c2>div{display:grid;grid-template-columns:repeat(2,max-content);column-gap:28px;align-content:start}.mm-cols.c2>div>.mm-h{grid-column:1/-1}
+.mm-p{padding-right:60px}
