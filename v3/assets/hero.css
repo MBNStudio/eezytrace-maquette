@@ -1,10 +1,10 @@
 /* Héros V3 : message à gauche, une seule animation produit à droite ; tout le message tient dans la hauteur de l'écran */
 .hx{position:relative;overflow:hidden;background:linear-gradient(180deg,#f6f9fa,#fff);height:calc(100svh - var(--hx-top,86px));min-height:520px;max-height:960px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
 .hx:before{content:"";position:absolute;width:62vw;height:62vw;right:-14vw;top:50%;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(20,180,216,.16),transparent 70%);pointer-events:none}
-.hx .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
-.hx .hx-m{max-width:720px}.hx h1{color:var(--ink);font-size:clamp(2.1rem,min(4.6vw,7.4svh),4.3rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 clamp(14px,2.4svh,24px)}
-.hx h1 span:not(.nw){display:block;color:var(--cyan-d)}
-.hx h1 .nw{white-space:nowrap}@media(max-width:420px){.hx h1 .nw{white-space:normal}}
+.hx .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
+.hx .hx-m{container-type:inline-size}.hx h1{color:var(--ink);font-size:min(4.4rem,8svh,7.3cqi);line-height:1.04;letter-spacing:-.035em;margin:0 0 clamp(14px,2.4svh,24px)}
+
+.hx h1 .l{display:block;white-space:nowrap}.hx h1 .l2{color:var(--cyan-d)}
 .hx p.sub{font-size:clamp(1rem,min(1.35vw,2.3svh),1.2rem);line-height:1.55;max-width:520px;margin:0 0 clamp(20px,3.6svh,36px);color:var(--body)}
 .hx .row{display:flex;gap:12px;flex-wrap:wrap}
 .hx .proof{display:flex;align-items:center;gap:14px;margin-top:clamp(20px,4svh,44px);font-size:.9rem;color:var(--mute)}
