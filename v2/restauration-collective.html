@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restauration collective · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/product.css">
+<style>
+.sh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.sh-v{border-radius:32px;overflow:hidden;line-height:0;box-shadow:var(--sh2)}
+.sh-v img{display:block;width:100%;height:auto;aspect-ratio:1134/814;object-fit:cover}
+.subs{margin-top:28px}
+.subs .chip{padding:9px 14px;gap:8px}
+.subs .chip .ico{width:18px;height:18px;color:var(--cyan-d)}
+@media(max-width:900px){.sh{grid-template-columns:minmax(0,1fr)}}
+
+.day{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line-d)}
+.slot{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr) minmax(0,15rem);gap:clamp(16px,3vw,40px);align-items:center;padding:26px 0;border-bottom:1px solid var(--line-d)}
+.slot time{font:800 clamp(2rem,3.6vw,2.9rem)/1 var(--disp);color:#fff;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.slot h3{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.slot h3 .ico{color:var(--cyan)}
+.slot p{margin:0;color:#b6c6d6;max-width:56ch}
+.val{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:var(--navy2);border:1px solid var(--line-d)}
+.val b{font:800 1.25rem var(--disp);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.val small{display:block;color:#8ea4b9;font-size:.76rem}
+.slot.now{background:linear-gradient(90deg,rgba(20,180,216,.12),transparent 70%);margin-inline:-24px;padding-inline:24px;border-radius:0}
+.slot.now time{color:var(--cyan)}
+@media(max-width:860px){.slot{grid-template-columns:minmax(0,1fr);gap:12px}.slot .val{max-width:320px}}
+
+.ao{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ao-l{display:grid;gap:12px}
+.ao-l div{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.ao-l .ico{color:var(--cyan-d)}
+@media(max-width:860px){.ao{grid-template-columns:minmax(0,1fr)}}
+
+.proof{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.before{display:grid;gap:18px}
+.ba{display:grid;gap:8px}
+.ba-row{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:.92rem}
+.ba-row .bar{height:16px;background:#e8eef3}
+.ba-row b{white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.ba-row .bar i{background:#9fb1c2}
+.ba-row.after .bar i{background:var(--cyan)}
+@media(max-width:860px){.proof{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="secteur">
+
+<section class="phero">
+  <div class="wrap sh">
+    <div>
+      <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Secteurs</span><span>/</span><span>Restauration collective</span></nav>
+      <h1>La sécurité alimentaire de la restauration collective, tenue sur chaque site</h1>
+      <p class="lead">Cuisine centrale, site livré, restauration sur place : Eezytrace accompagne les sociétés de restauration collective et les collectivités, du scolaire à la santé.</p>
+      <div class="row"><a class="btn btn-p" href="demo.html">Réserver une démo</a><a class="btn btn-o" href="#journee">Voir une journée type</a></div>
+      <div class="chips subs" id="sous-secteurs">
+        <span class="chip"><svg class="ico"><use href="assets/icons.svg#school"/></svg>Scolaire et universitaire</span>
+        <span class="chip"><svg class="ico"><use href="assets/icons.svg#heart"/></svg>Ehpad</span>
+        <span class="chip"><svg class="ico"><use href="assets/icons.svg#cross"/></svg>Hôpitaux</span>
+        <span class="chip"><svg class="ico"><use href="assets/icons.svg#brief"/></svg>Entreprises</span>
+        <span class="chip"><svg class="ico"><use href="assets/icons.svg#town"/></svg>Mairies et collectivités</span>
+        <span class="chip"><svg class="ico"><use href="assets/icons.svg#building"/></svg>Établissements pénitentiaires</span>
+      </div>
+    </div>
+    <div class="sh-v"><img src="assets/img/liaisons.jpg" alt="Relevé de température à cœur avec une sonde, en liaison chaude" width="1134" height="814"></div>
+  </div>
+</section>
+
+<section class="band navy" id="journee">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Une journée en cuisine centrale</span><h2>Chaque contrôle à son heure, chaque preuve au bon endroit</h2><p class="lead">Les équipes suivent leur liste du jour. Le siège voit, en temps réel, ce qui est fait et ce qui ne l'est pas.</p></div>
+    <div class="day">
+      <div class="slot"><time>06:30</time><div><h3><svg class="ico"><use href="assets/icons.svg#truck"/></svg>Réception des denrées</h3><p>Température, emballage, DLC et horaire de livraison : vos fournisseurs pilotés au quotidien, même à distance.</p></div><div class="val"><span><small>Produits frais</small><b>2,8 °C</b></span><span class="st ok">Conforme</span></div></div>
+      <div class="slot"><time>08:00</time><div><h3><svg class="ico"><use href="assets/icons.svg#sensor"/></svg>Températures des enceintes</h3><p>Chambres froides suivies à la main ou par capteurs, avec alerte en temps réel et détection des écarts entre saisies et sondes.</p></div><div class="val"><span><small>Chambre froide n°1</small><b>3,2 °C</b></span><span class="st ok">Sonde</span></div></div>
+      <div class="slot"><time>09:30</time><div><h3><svg class="ico"><use href="assets/icons.svg#flame"/></svg>Préparation et cuisson</h3><p>Températures de cuisson relevées, qualité des repas contrôlée, guidage pas à pas pour les équipes.</p></div><div class="val"><span><small>Cuisson à cœur</small><b>74 °C</b></span><span class="st ok">Conforme</span></div></div>
+      <div class="slot now"><time>10:45</time><div><h3><svg class="ico"><use href="assets/icons.svg#clock"/></svg>Refroidissement rapide</h3><p>De 63 °C à moins de 10 °C en moins de deux heures : l'application guide l'équipe et l'alerte à temps.</p></div><div class="val"><span><small>Cellule n°2 · 1 h 22</small><b>9,4 °C</b></span><span class="st ok">Dans les temps</span></div></div>
+      <div class="slot"><time>11:15</time><div><h3><svg class="ico"><use href="assets/icons.svg#snow"/></svg>Liaison froide, départ des repas</h3><p>Température au départ et à l'arrivée sur chaque site livré, fiche de liaison comprise.</p></div><div class="val"><span><small>Tournée 3</small><b>2,6 °C</b></span><span class="st ok">Conforme</span></div></div>
+      <div class="slot"><time>12:00</time><div><h3><svg class="ico"><use href="assets/icons.svg#flame"/></svg>Service et liaison chaude</h3><p>Maintien au-dessus de 63 °C jusqu'au service, sur place ou sur le site satellite.</p></div><div class="val"><span><small>Self · plat chaud</small><b>66 °C</b></span><span class="st ok">Conforme</span></div></div>
+      <div class="slot"><time>14:30</time><div><h3><svg class="ico"><use href="assets/icons.svg#tag"/></svg>Traçabilité des étiquettes</h3><p>Photo, code-barres, QR code ou saisie : débarrassez-vous des étiquettes papier, les DLC secondaires sont calculées.</p></div><div class="val"><span><small>Étiquettes du jour</small><b>38</b></span><span class="st ok">Archivées</span></div></div>
+      <div class="slot"><time>15:00</time><div><h3><svg class="ico"><use href="assets/icons.svg#spray"/></svg>Plan de nettoyage et désinfection</h3><p>Chacun sait quelle surface nettoyer, et quand. Les oublis remontent au responsable.</p></div><div class="val"><span><small>Zones du jour</small><b>11/12</b></span><span class="st warn">1 en attente</span></div></div>
+    </div>
+    <p class="note-s" style="margin-top:18px">Valeurs de démonstration.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Vos enjeux</span><h2>Ce qu'Eezytrace change pour la restauration collective</h2></div>
+    <div class="g3">
+      <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#clipboard"/></svg></span><h3>Votre PMS, exactement</h3><p>Autocontrôles réglés sur vos procédures, vos méthodes et chaque typologie de site. De nouveaux contrôles se créent à la volée quand le plan ou la réglementation évolue.</p></div>
+      <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#gauge"/></svg></span><h3>Des risques vus avant la crise</h3><p>Non-conformités non traitées, maintenance préventive, sites au comportement suspect : soyez alerté avant une panne critique, comme la prise en glace d'un évaporateur.</p></div>
+      <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#shield"/></svg></span><h3>Des saisies fiables</h3><p>Tout est horodaté et archivé. Les températures et tests d'huile sont croisés avec les thermomètres et testeurs : ni erreur, ni triche.</p></div>
+      <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#users"/></svg></span><h3>L'adhésion des équipes</h3><p>Une ergonomie pensée pour la cuisine, plusieurs langues, un guidage pas à pas et une gestion simple des non-conformités.</p></div>
+      <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#chart"/></svg></span><h3>Une émulation entre sites</h3><p>Rapports de performance mensuels, du service qualité à la direction, pour faire progresser chaque cuisine.</p></div>
+      <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#cap"/></svg></span><h3>Un déploiement accompagné</h3><p>Un expert projet dédié ; formations de groupe ou individuelles, à distance, sur site, Academy ou formation de formateurs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap ao">
+    <div><span class="kicker"><i></i>Appels d'offres</span><h2>Le digital, un argument pour remporter vos appels d'offres</h2><p class="lead">Vos donneurs d'ordre attendent de la transparence. Avec Eezytrace, vous la prouvez en un clic, et vous surprenez vos clients par votre maîtrise.</p></div>
+    <div class="ao-l">
+      <div><svg class="ico"><use href="assets/icons.svg#shield"/></svg>Historique complet des autocontrôles, prêt pour l'inspection</div>
+      <div><svg class="ico"><use href="assets/icons.svg#leaf"/></svg>Moins de papier, de gaspillage alimentaire et d'énergie</div>
+      <div><svg class="ico"><use href="assets/icons.svg#gauge"/></svg>Analyse continue du risque de chaque établissement</div>
+      <div><svg class="ico"><use href="assets/icons.svg#chart"/></svg>Rapports de performance à partager avec vos clients</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap proof">
+    <div class="quote"><span style="display:flex;align-items:center;gap:14px"><img src="assets/logos/iss.webp" alt="ISS" style="height:52px;width:auto"><span class="kicker" style="margin:0"><i></i>ISS Belgique · cuisines collectives</span></span>
+      <blockquote style="font-size:clamp(1.35rem,2.4vw,1.9rem)">« On a une traçabilité énorme, on voit exactement le nombre de non-conformités, les faiblesses des sites. »</blockquote>
+      <div class="who"><span class="av">ÉT</span><span><b>Éric Thielemans</b>Directeur des opérations, ISS Services Restauration &amp; Santé</span></div></div>
+    <div class="card before">
+      <h3 style="margin:0">Temps administratif par jour et par site</h3>
+      <div class="ba">
+        <div class="ba-row"><span>Avant</span><div class="bar"><i style="width:100%"></i></div><b>1 h à 1 h 30</b></div>
+        <div class="ba-row after"><span>Avec Eezytrace</span><div class="bar"><i style="width:20%"></i></div><b>15 à 20 min</b></div>
+      </div>
+      <p class="note-s" style="margin:0">Le temps passé à collecter les données devient du temps pour corriger et améliorer sur le terrain.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="sec-head c"><h2>Questions fréquentes en restauration collective</h2></div>
+    <div class="faq">
+      <details open><summary>Chaque cuisine peut-elle avoir ses propres contrôles ?</summary><p>Oui. Le réseau partage un cadre commun, et chaque site garde sa configuration : processus, listes de produits, zones de stockage, fréquences de contrôle.</p></details>
+      <details><summary>Combien de temps prend le déploiement ?</summary><p>Moins de 6 semaines, paramétrage sur mesure compris, avec un expert projet dédié. Les grands réseaux déploient souvent par vagues, après quelques sites pilotes.</p></details>
+      <details><summary>Comment former des équipes nombreuses et tournantes ?</summary><p>Formations de groupe ou individuelles, à distance ou sur site, formation de formateurs, et la plateforme en ligne Eezytrace Academy pour former à leur rythme les nouveaux arrivants.</p></details>
+      <details><summary>Quels équipements sont compatibles ?</summary><p>Capteurs et sondes (JRI, Holifresh, Sigfox, SOPAC…), thermomètres (ETI, Testo…), imprimantes d'étiquettes Brother et tablettes Samsung.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><div class="cta-band"><div><h2>Voyez Eezytrace dans votre cuisine centrale</h2><p>Nous préparons la démo avec vos sites, vos liaisons et votre plan de maîtrise sanitaire.</p></div><a class="btn btn-d" href="demo.html">Choisir un créneau <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div></div>
+</section>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
