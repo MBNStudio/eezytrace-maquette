@@ -204,8 +204,8 @@
     </div>
     <div class="held">
       
-<div class="try"><div class="try-b"><span class="try-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V9a2 2 0 0 1 4 0v3"/><path d="M17 12a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.6 15a2 2 0 0 1 3.3-2.3L9 14"/></svg></span><span class="try-t"><b>Testez le parcours sur la tablette ci-dessous</b><span>Touchez l'écran : chaque bouton fonctionne, comme sur le terrain.</span></span><span class="try-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div></div>
-      <div class="dev"><div class="dev-scr"><div id="app"></div></div><img class="dev-img" src="assets/img/tablette-main.webp" alt="" width="2048" height="1156"></div>
+<div class="try"><a class="try-b" href="#tablette"><span class="try-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V9a2 2 0 0 1 4 0v3"/><path d="M17 12a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.6 15a2 2 0 0 1 3.3-2.3L9 14"/></svg></span><span class="try-t"><b>Testez le parcours sur la tablette ci-dessous</b><span>Touchez l'écran : chaque bouton fonctionne, comme sur le terrain.</span></span><span class="try-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></div>
+      <div class="dev" id="tablette"><div class="dev-scr"><div id="app"></div></div><img class="dev-img" src="assets/img/tablette-main.webp" alt="" width="2048" height="1156"></div>
       <p class="hint">Touchez l'écran : la tablette est interactive.</p>
     </div>
   </div>
@@ -217,5 +217,6 @@
 
 <script src="assets/site.js"></script>
 <script src="assets/app.js"></script>
+<script>document.querySelector('.try-b').addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('tablette'),s=d.querySelector('.dev-scr')||d,r=s.getBoundingClientRect();window.scrollTo({top:window.scrollY+r.top+r.height/2-innerHeight/2,behavior:'smooth'})})</script>
 </body>
 </html>

@@ -197,3 +197,12 @@
 .try-t b{display:block;font:700 1.02rem var(--disp);color:var(--ink)}.try-t span{font-size:.88rem;color:var(--body)}
 .try-a{margin-left:6px;color:#0a7c99;animation:trya 1.6s ease-in-out infinite}.try-a svg{width:20px;height:20px}
 @keyframes trya{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+/* en-tête blanc, photo de cuisine fondue en haut et en bas */
+body[data-page=visite] .vg{background:#fff!important}
+body[data-page=visite] .vg::before,body[data-page=visite] .vg::after{display:none!important}
+.dev{-webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%)!important;mask:linear-gradient(180deg,transparent 0,#000 16%,#000 82%,transparent 100%)!important;background:transparent!important}
+.try-b{text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#0d2236,#0a1a2a)!important;border:0!important;box-shadow:0 22px 46px -22px rgba(10,28,46,.6)!important;transition:transform .25s,box-shadow .25s}
+.try-b:hover{transform:translateY(-2px);box-shadow:0 28px 56px -22px rgba(10,28,46,.7)!important}
+.try-b::before{border-color:rgba(20,180,216,.55)!important}
+.try-t b{color:#fff!important}.try-t span{color:rgba(255,255,255,.7)!important}
+.try-a{color:var(--cyan,#14b4d8)!important}
