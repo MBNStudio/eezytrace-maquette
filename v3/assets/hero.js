@@ -1,6 +1,6 @@
 (function(){
   var hx=document.querySelector('.hx');if(!hx)return;
-  function top(){hx.style.setProperty('--hx-top',Math.max(0,hx.getBoundingClientRect().top+window.scrollY)+'px')}
+  function top(){var z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1;hx.style.setProperty('--hx-top',Math.max(0,hx.offsetTop)+'px')}
   top();addEventListener('resize',top);addEventListener('load',top);
   var cards=[].slice.call(hx.querySelectorAll('.gc-card'));if(!cards.length)return;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches||location.search.indexOf('static')>-1;

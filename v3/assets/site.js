@@ -40,13 +40,13 @@ document.body.insertAdjacentHTML('beforeend',
   const mm = document.getElementById('mm'), box = mm.querySelector('.mm-box'), menu = document.getElementById('menu'), mi = menu.querySelector('.mi');
   const items = [...menu.querySelectorAll('a[data-mm]')], panes = [...mm.querySelectorAll('.mm-p')], order = Object.keys(menus);
   let cur = null, t;
-  const pill = a => { if (!a) { mi.style.opacity = 0; return } const r = a.getBoundingClientRect(), m = menu.getBoundingClientRect(); mi.style.opacity = 1; mi.style.width = r.width + 'px'; mi.style.transform = 'translateX(' + (r.left - m.left) + 'px)' };
+  const pill = a => { if (!a) { mi.style.opacity = 0; return } mi.style.opacity = 1; mi.style.width = a.offsetWidth + 'px'; mi.style.transform = 'translateX(' + a.parentNode.offsetLeft + 'px)' };
   const open = (k, a) => {
     clearTimeout(t);
     const p = panes.find(x => x.dataset.p === k), prev = cur;
     panes.forEach(x => { const d = order.indexOf(x.dataset.p) - order.indexOf(k); x.classList.toggle('on', x === p); x.style.transform = x === p ? 'none' : 'translateX(' + (d < 0 ? -60 : 60) + 'px)' });
     box.style.width = p.offsetWidth + 'px'; box.style.height = p.offsetHeight + 'px';
-    const r = a.getBoundingClientRect(), w = p.offsetWidth; box.style.setProperty('--ax', Math.min(innerWidth - w / 2 - 16, Math.max(w / 2 + 16, r.left + r.width / 2)) + 'px');
+    const w = p.offsetWidth, vw = navEl.offsetWidth, cx = a.parentNode.offsetLeft + menu.offsetLeft + a.offsetWidth / 2; box.style.setProperty('--ax', Math.min(vw - w / 2 - 16, Math.max(w / 2 + 16, cx)) + 'px');
     mm.classList.add('open'); mm.classList.toggle('morph', !!prev); cur = k; items.forEach(i => i.classList.toggle('hot', i === a)); pill(a);
   };
   const close = () => { t = setTimeout(() => { mm.classList.remove('open', 'morph'); cur = null; items.forEach(i => i.classList.remove('hot')); pill(menu.querySelector('a.on')) }, 120) };

@@ -103,6 +103,8 @@
 .slots a.all{background:var(--navy);color:#fff;place-content:center}
 @media(max-width:760px){.slots{justify-content:flex-start}}
 </style>
+<script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
+(function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
 </head>
 <body data-page="home">
 
@@ -198,7 +200,7 @@
 
 <section class="band sect">
   <div class="wrap">
-    <div class="sec-head"><h2>Votre secteur, vos contraintes, notre solution.</h2></div>
+    <div class="sec-head"><h2>Votre secteur, vos contraintes,<br><span style="color:var(--cyan-d)">notre solution.</span></h2></div>
     <div class="g4">
       <a class="card" href="restauration-collective.html"><h3>Scolaire et universitaire</h3><p>Restauration collective en cantines scolaires</p><span class="more">En savoir plus</span></a>
       <a class="card" href="restauration-collective.html"><h3>Mairies et collectivités</h3><p>Restauration collective en cantines institutionnelles</p><span class="more">En savoir plus</span></a>
@@ -210,17 +212,6 @@
       <a class="card" href="restauration-collective.html"><h3>Restauration en hôtellerie</h3><p>Restauration en hôtels</p><span class="more">En savoir plus</span></a>
     </div>
     <p style="margin-top:24px"><a class="more" href="restauration-collective.html">Et tous les autres secteurs...</a></p>
-  </div>
-</section>
-
-<section class="band tint">
-  <div class="wrap">
-    <div class="sec-head"><h2>Une solution intuitive, une équipe réactive</h2><p class="lead">Les 3 principales raisons pour lesquelles nos clients nous recommandent.</p></div>
-    <div class="why">
-      <div><strong>100% SaaS</strong><h3>Opérationnel rapidement, en fonction de vos besoins</h3><p>Pas de projet IT complexe. Eezytrace est 100% SaaS - votre solution est paramétrée sur-mesure et prête à l'emploi rapidement, en fonction de vos besoin, déploiements multi-sites inclus.</p></div>
-      <div><strong>4,8/5</strong><h3>Un interlocuteur dédié, disponible et réactif</h3><p>Chaque client a son Customer Success Manager. Notre équipe est plébiscitée par nos clients avec une note de 4,8/5 pour sa réactivité et sa pédagogie.</p></div>
-      <div><strong>100+</strong><h3>100% adapté à vos procédures, pas l'inverse</h3><p>Plus de 100 types d'autocontrôles personnalisables. Eezytrace reproduit exactement votre PMS - vos équipes retrouvent leurs repères, pas un outil générique.</p></div>
-    </div>
   </div>
 </section>
 

@@ -47,6 +47,8 @@
 .ba-row.after .bar i{background:var(--cyan)}
 @media(max-width:860px){.proof{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
+(function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
 </head>
 <body data-page="secteur">
 
