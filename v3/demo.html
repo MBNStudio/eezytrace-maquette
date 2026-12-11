@@ -92,6 +92,8 @@
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .how .card h3{display:flex;align-items:center;gap:12px}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
+.dh-x{position:fixed;top:calc(var(--nav-h,86px) + 18px);right:24px;z-index:60;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--navy);box-shadow:0 14px 30px -12px rgba(10,28,46,.5);transition:transform .25s,background .25s}.dh-x:hover{transform:rotate(90deg);background:var(--cyan);color:#fff}.dh-x .ico{width:22px;height:22px;stroke-width:2.4}
+.dh h1{max-width:13em;font-size:clamp(2.2rem,3.6vw,3.3rem)!important}
 </style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
@@ -147,11 +149,12 @@
 </svg>
 
 
+<a class="dh-x" href="index.html" onclick="if(history.length>1&&document.referrer){history.back();return false}" aria-label="Fermer et revenir au site"><svg class="ico"><use href="#close"/></svg></a>
 <section class="dh">
   <div class="wrap dh-g">
     <div class="dh-l">
       <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Demander une démo</span></nav>
-      <h1>Découvrez Eezytrace en action</h1>
+      <h1>Votre démo personnalisée d'Eezytrace</h1>
       <p class="lead">L'application HACCP Eezytrace simplifie la gestion de la sécurité alimentaire pour les professionnels de la restauration.</p>
       <ul class="ticks">
         <li>Assurer une conformité réglementaire stricte et détaillée, indispensable dans la restauration.</li>

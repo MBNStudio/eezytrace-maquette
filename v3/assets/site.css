@@ -240,3 +240,17 @@ a:hover .more .ico{transform:translateX(3px)}
 .cta-band::after{border:0;border-radius:0;width:400px;height:460px;right:-60px;bottom:-120px;background:url(eezytrace-mark-w.png) center/contain no-repeat;transform:rotate(-10deg)}
 .mm-cols.c2{grid-template-columns:repeat(2,max-content);gap:8px 48px}.mm-cols.c2>div{display:grid;grid-template-columns:repeat(2,max-content);column-gap:28px;align-content:start}.mm-cols.c2>div>.mm-h{grid-column:1/-1}
 .mm-p{padding-right:60px}
+/* visite guidée : menu fondu dans le hero, fond propre au défilement */
+body[data-page=visite] .nav:not(.scrolled){background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;border-color:transparent!important}
+body[data-page=visite] .vg{margin-top:calc(-1 * var(--nav-h,86px));padding-top:calc(var(--nav-h,86px) + 40px)!important}
+body[data-page=visite] .nav.scrolled{background:rgba(255,255,255,.86)!important;backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(10,28,46,.06),0 10px 30px -20px rgba(10,28,46,.3)}
+
+/* bandeau final, nouvelle version (toutes les pages) */
+.cta-band{grid-template-columns:minmax(0,1fr) auto!important;gap:48px!important;border-radius:36px!important;padding:clamp(40px,5vw,72px) clamp(36px,5vw,80px)!important;background:radial-gradient(70% 120% at 100% 0%,rgba(20,180,216,.55),transparent 60%),radial-gradient(60% 100% at 0% 100%,rgba(10,124,153,.5),transparent 65%),linear-gradient(135deg,#0d2236,#0a1a2a)!important;color:#fff!important;box-shadow:0 50px 90px -50px rgba(10,28,46,.7)}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.12) 1px,transparent 1.5px) 0 0/22px 22px;-webkit-mask:linear-gradient(90deg,transparent 30%,#000);mask:linear-gradient(90deg,transparent 30%,#000);pointer-events:none}
+.cta-band::after{opacity:.08!important;right:-40px!important;bottom:-140px!important}
+.cta-band h2{color:#fff!important;font-size:clamp(1.9rem,3.2vw,2.9rem)!important;max-width:none!important;margin-bottom:.35em!important}
+.cta-band p{color:rgba(255,255,255,.75)!important}
+.cta-band .btn-d,.cta-band .btn{justify-self:end;background:var(--cyan)!important;color:#04202c!important;border:0!important;padding:18px 30px!important;font-size:1.02rem!important;box-shadow:0 18px 40px -14px rgba(20,180,216,.8);transition:transform .25s,box-shadow .25s}
+.cta-band .btn-d:hover,.cta-band .btn:hover{transform:translateY(-3px);box-shadow:0 24px 50px -14px rgba(20,180,216,.95)}
+@media(max-width:760px){.cta-band{grid-template-columns:1fr!important}.cta-band .btn-d,.cta-band .btn{justify-self:start}}

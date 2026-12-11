@@ -46,6 +46,25 @@
 .ba-row .bar i{background:#9fb1c2}
 .ba-row.after .bar i{background:var(--cyan)}
 @media(max-width:860px){.proof{grid-template-columns:minmax(0,1fr)}}
+
+/* page secteur, contenu complet du site */
+.au-lg{padding:40px 0 10px;text-align:center}.au-lg p{margin:0 0 22px;color:var(--body)}
+.au-mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.au-mq>div{display:flex;gap:64px;width:max-content;animation:aumq 40s linear infinite;align-items:center}.au-mq img{height:40px;width:auto;filter:grayscale(1);opacity:.7}
+@keyframes aumq{to{transform:translateX(-50%)}}
+.rc-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rc-sc{display:grid;gap:12px;padding:24px;border-radius:22px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:.3s}.rc-sc:hover{transform:translateY(-5px);border-color:var(--cyan-m);box-shadow:0 26px 50px -30px rgba(10,28,46,.4)}
+.rc-sc b{font:700 1.08rem var(--disp)}.rc-sc em{font-style:normal;color:var(--cyan-d);font-weight:600;font-size:.9rem}
+.rc-ps{display:grid;gap:14px;margin-top:10px}
+.rc-p{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;padding:30px 34px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.rc-p h3{margin:0 0 12px;font-size:1.25rem}.rc-p p{margin:0 0 10px;font-size:.98rem}
+.rc-pn{display:grid;gap:10px;align-content:start}.rc-pn span{font:800 2.6rem/1 var(--disp);color:var(--cyan);letter-spacing:-.04em}.rc-pn .ico{width:26px;height:26px;color:var(--cyan-d)}
+.rc-api{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}.rc-api h2{margin-top:16px}
+.ac-i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(20,180,216,.16);color:var(--cyan);margin-bottom:14px}.ac-i .ico{width:22px;height:22px}
+.rc-ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rc-w{padding:30px;border-radius:24px;background:#fff;border:1px solid var(--line);position:relative}.rc-w span{position:absolute;right:24px;top:18px;font:800 3rem/1 var(--disp);color:var(--cyan-l)}
+.rc-w h3{font-size:1.15rem;margin:0 50px 12px 0}.rc-w p{margin:0;font-size:.95rem}
+@media(max-width:900px){.rc-s,.rc-ws,.rc-api{grid-template-columns:1fr}.rc-p{grid-template-columns:1fr}}
 </style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
@@ -107,66 +126,42 @@
       <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Secteurs</span><span>/</span><span>Restauration collective</span></nav>
       <h1>HACCP : Restauration Collective</h1>
       <p class="lead">Cuisine centrale, site livré, restauration sur place. De la restauration d'entreprise au scolaire, en passant par les établissements de santé ou pénitenciaires, Eezytrace accompagne les sociétés de Restauration Collective et les collectivités.</p>
-      <div class="row"><a class="btn btn-p" href="demo.html">Demander une démo</a><a class="btn btn-o" href="demo.html">Nous contacter</a></div>
-      <div class="chips subs" id="sous-secteurs">
-        <span class="chip">Scolaire et universitaire</span><span class="chip">Ehpad et Maisons de retraite</span><span class="chip">Hôpitaux</span><span class="chip">Entreprises</span><span class="chip">Mairies et Collectivités</span><span class="chip">Établissements pénitentiaires</span>
-      </div>
+      <p>Fiabilisez la sécurité alimentaire, digitalisez vos déclarations de maintenance d'équipements, diminuez vos gaspillages alimentaires, réduisez votre consommation d'énergie...</p>
+      <p><b>Et avec Eezytrace Score, découvrez l'assistant qui analyse en continu le risque de vos sites et surprenez vos clients par votre maîtrise.</b></p>
+      <div class="row"><a class="btn btn-p" href="demo.html">Nous contacter</a></div>
     </div>
     <div class="sh-v"><img src="assets/img/liaisons.jpg" alt="Relevé de température en liaison chaude" width="1134" height="814"></div>
   </div>
 </section>
 
-<section class="band navy" id="autocontroles">
-  <div class="wrap">
-    <div class="sec-head"><span class="kicker"><i></i>Sécurité alimentaire - HACCP</span><h2>Les autocontrôles les plus utilisés en Restauration Collective</h2></div>
-    <div class="ac6">
-      <div class="ac rv"><span class="ac-n">01</span><h3>Livraisons</h3><p>Contrôlez les températures de liaisons froides et chaudes.</p></div>
-      <div class="ac rv"><span class="ac-n">02</span><h3>Préparation des Produits et T°</h3><p>Relevez les températures de cuisson et controlez la qualité des repas</p></div>
-      <div class="ac rv"><span class="ac-n">03</span><h3>Plan de Nettoyage et de Désinfection</h3><p>Aidez votre personnel à savoir quelle surface doit être nettoyée et quand.</p></div>
-      <div class="ac rv"><span class="ac-n">04</span><h3>Températures des enceintes</h3><p>Surveillez les chambres froides, manuellement ou avec des capteurs automatiques. Soyez alerté en temps réel.</p></div>
-      <div class="ac rv"><span class="ac-n">05</span><h3>Réception de produit</h3><p>Emballage, DLC, horaire de livraison... Pilotez quotidiennement à distance vos fournisseurs.</p></div>
-      <div class="ac rv"><span class="ac-n">06</span><h3>Traçabilité d'Étiquettes</h3><p>Photo, Code-barre, QR Code, Saisie manuelle... Débarrassez vous de vos étiquettes.</p></div>
-    </div>
-    <p style="margin-top:28px"><a class="btn btn-o" href="https://www.eezytrace.com/ressources/bibliotheque">Voir tous les autocontrôles de la bibliothèque</a></p>
-  </div>
-</section>
+<section class="au-lg"><div class="wrap"><p>Ces acteurs de la restauration nous font confiance</p></div><div class="au-mq"><div><img src="assets/logos/buffalo-grill.webp" alt=""><img src="assets/logos/leon.webp" alt=""><img src="assets/logos/totalenergies.webp" alt=""><img src="assets/logos/iss.webp" alt=""><img src="assets/logos/boulangerie-louise.webp" alt=""><img src="assets/logos/areas.webp" alt=""><img src="assets/logos/elior.png" alt=""><img src="assets/logos/caisse-ecoles-paris-10.png" alt=""><img src="assets/logos/popeyes.webp" alt=""><img src="assets/logos/lagardere-travel-retail.webp" alt=""><img src="assets/logos/groupe-bertrand.webp" alt=""><img src="assets/logos/courtepaille.webp" alt=""><img src="assets/logos/louvre-hotels.webp" alt=""><img src="assets/logos/buffalo-grill.webp" alt=""><img src="assets/logos/leon.webp" alt=""><img src="assets/logos/totalenergies.webp" alt=""><img src="assets/logos/iss.webp" alt=""><img src="assets/logos/boulangerie-louise.webp" alt=""><img src="assets/logos/areas.webp" alt=""><img src="assets/logos/elior.png" alt=""><img src="assets/logos/caisse-ecoles-paris-10.png" alt=""><img src="assets/logos/popeyes.webp" alt=""><img src="assets/logos/lagardere-travel-retail.webp" alt=""><img src="assets/logos/groupe-bertrand.webp" alt=""><img src="assets/logos/courtepaille.webp" alt=""><img src="assets/logos/louvre-hotels.webp" alt=""></div></div></section>
 
 <section class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>Eezytrace vous aide à protéger les clients de vos établissements et à optimiser vos opérations de restauration collective</h2></div>
-    <div class="g3">
-      <div class="card"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#clipboard"/></svg></span><h3>Retrouvez exactement votre Plan de Maîtrise Sanitaire grâce à une solution flexible et sur-mesure</h3><p>Adaptez les autocontrôles HACCP digitalisés spécifiquement à vos procédures et normes d'hygiène mais aussi à vos méthodes, habitudes de travail et envies.</p></div>
-      <div class="card"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#shield"/></svg></span><h3>Maîtrisez les risques et protégez votre image de marque avec une gestion proactive</h3><p>Soyez alerté avant une panne critique, comme une prise en glace de l’évaporateur, et détectez les incohérences entre les températures saisies et celles des capteurs.</p></div>
-      <div class="card"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#layers"/></svg></span><h3>Harmonisez les bonnes pratiques HACCP au sein de votre réseau</h3><p>Harmonisez les bonnes pratiques des normes de votre méthode HACCP sur votre réseau avec des autocontrôles digitalisés adaptés à vos procédures et à chaque typologie de site.</p></div>
-      <div class="card"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#lock"/></svg></span><h3>Assurez la sécurité des saisies et évitez les erreurs avec nos solutions avancées</h3><p>Toutes les saisies d'autocontrôles sont automatiquement horodatées et archivées pour une traçabilité complète.</p></div>
-      <div class="card"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#phone"/></svg></span><h3>Assurez l'adhésion du personnel grâce à une interface simple et intuitive</h3><p>Profitez d'autocontrôles réglés sur-mesure, disponibles en plusieurs langues, avec un guidage points par points à toutes les étapes, et une gestion intuitive des non-conformités.</p></div>
-      <div class="card"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#users"/></svg></span><h3>Optez pour un un déploiement efficace grâce à des professionnels expérimentés</h3><p>En plus des formations, bénéficiez de l'accompagnement d'un expert projet Eezytrace dédié pour assurer une mise en œuvre optimale et personnalisée dans vos cuisines et cantines.</p></div>
+    <div class="sec-head"><h2>Des solutions adaptées à votre secteur</h2></div>
+    <div class="rc-s">
+      <a class="rc-sc rv" href="#"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#heart"/></svg></span><b>Ehpad et Maisons de retraites</b><em>Voir la solution pour le secteur →</em></a>
+      <a class="rc-sc rv" href="#"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#brief"/></svg></span><b>Entreprise</b><em>Voir la solution pour le secteur →</em></a>
+      <a class="rc-sc rv" href="#"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#school"/></svg></span><b>Scolaire et universitaire</b><em>Voir la solution pour le secteur →</em></a>
+      <a class="rc-sc rv" href="#"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></span><b>Hôpitaux</b><em>Voir la solution pour le secteur →</em></a>
     </div>
   </div>
 </section>
 
 <section class="band tint">
-  <div class="wrap ao">
-    <div><span class="kicker"><i></i>Pourquoi le secteur fait appel à nous</span><h2>Le digital est incontournable pour remporter les Appels d'Offres et répondre au besoin de transparence</h2><p class="lead">Exigée par les clients, la digitalisation des autocontrôles fait désormais partie du quotidien des cuisines collectives. Elle permet de démontrer une volonté de maîtriser ses processus, de fiabiliser sa sécurité alimentaire, et de considérer ses employés. L'automatisation des reportings auprès des clients (ou auprès des administrés) répond au besoin de transparence.</p></div>
-    <div class="ao-l">
-      <div>Sérénité d'esprit</div>
-      <div>Moins de papier, de gaspillage alimentaire et d'énergie</div>
-      <div>Analyse de risque automatique</div>
-    </div>
+  <div class="wrap">
+    <div class="sec-head"><h2>Eezytrace vous aide à protéger les clients de vos établissements et à optimiser vos opérations de restauration collective</h2><p class="lead">Avec Eezytrace, facilitez la gestion de la restauration collective en fiabilisant les autocontrôles HACCP et en assurant les règles d'hygiène et la sécurité sanitaire des repas. Notre application offre un paramétrage sur-mesure, des notifications personnalisées, un accompagnement humain et une maintenance évolutive. Simplicité d’utilisation et efficacité sont nos maîtres mots pour un service de restauration serein et conforme aux normes alimentaires.</p></div>
+    <div class="rc-ps"><article class="rc-p rv"><div class="rc-pn"><span>01</span><svg class="ico" aria-hidden="true"><use href="#clipboard"/></svg></div><div><h3>Retrouvez exactement votre Plan de Maîtrise Sanitaire grâce à une solution flexible et sur-mesure</h3><p>Simplifiez et améliorez la gestion de votre Plan de Maîtrise Sanitaire en le digitalisant sur-mesure avec notre solution flexible. Adaptez les autocontrôles HACCP digitalisés spécifiquement à vos procédures et normes d'hygiène mais aussi à vos méthodes, habitudes de travail et envies.</p><p>Notre solution pour la restauration collective est complète et évolutive. Elle vous permet de sélectionner les modules (sécurité alimentaire, opérations, production, RH, admin, etc.) dont vous avez besoin mais aussi de créer de nouveaux autocontrôles à la volée selon l'évolution de votre Plan de Maîtrise Sanitaire ou des réglementations au fil du temps, garantissant ainsi une adaptation parfaite aux besoins actuels et futurs de votre établissement.</p></div></article><article class="rc-p rv"><div class="rc-pn"><span>02</span><svg class="ico" aria-hidden="true"><use href="#shield"/></svg></div><div><h3>Maîtrisez les risques et protégez votre image de marque avec une gestion proactive</h3><p>Protégez l'image de votre marque de restauration collective et maîtrisez les risques pour les clients grâce à une gestion proactive et une surveillance précise.</p><p>Visualisez en un coup d'œil la bonne réalisation des autocontrôles et identifiez rapidement les non-conformités non traitées. Suivez les contrôles de maintenance préventive des équipements et détectez automatiquement les sites à risque ou ceux qui présentent des comportements suspects. Soyez alerté avant une panne critique, comme une prise en glace de l’évaporateur, et détectez les incohérences entre les températures saisies et celles des capteurs. Tracez l'absentéisme des équipes pour anticiper les problèmes et maintenir une gestion rigoureuse.</p></div></article><article class="rc-p rv"><div class="rc-pn"><span>03</span><svg class="ico" aria-hidden="true"><use href="#layers"/></svg></div><div><h3>Harmonisez les bonnes pratiques HACCP au sein de votre réseau</h3><p>Harmonisez les bonnes pratiques des normes de votre méthode HACCP sur votre réseau avec des autocontrôles digitalisés adaptés à vos procédures et à chaque typologie de site. Bénéficiez de l'expertise d'un chef de projet dédié Eezytrace pour garantir une mise en place optimale dans vos établissements hospitaliers.</p><p>Notre solution de sécurité alimentaire vous permet d'unifier la qualité de vos repas, de vos produits et de vos pratiques d'hygiène, assurant ainsi une cohérence dans votre service d'alimentation auprès des patients et une efficacité accrues dans toutes vos opérations.</p></div></article><article class="rc-p rv"><div class="rc-pn"><span>04</span><svg class="ico" aria-hidden="true"><use href="#chart"/></svg></div><div><h3>Gérez votre réseau en toute sérénité avec un suivi précis des opérations sur sites</h3><p>Améliorez la qualité de votre réseau grâce à notre application HACCP et nos outils de pilotage. Pilotez globalement la sûreté alimentaire pour les malades et le personnel via un seul outil pour une gestion optimale et simplifiée.</p><p>Notre application de restauration collective accompagne le personnel sur le terrain et en cuisine à chaque étape avec des aides contextuelles, des tâches à faire, des seuils de température, et des contrôles adaptés au profil.</p><p>Grâce à nos rapports et tableaux de bord adaptés aux différents départements, du service Qualité à la Direction, visualisez en un coup d'œil la bonne réalisation des autocontrôles (règles d'hygiène dans les locaux, conservation des aliments, réception des produits, livraison des repas, liaison froide et chaude, processus de production, etc.) et identifiez les non-conformités non traitées.</p><p>Détectez automatiquement les établissements à risque pour initier des actions proactives. Allez jusqu'à stimuler une émulation positive entre les sites et cuisines avec des rapports mensuels de performance.</p></div></article><article class="rc-p rv"><div class="rc-pn"><span>05</span><svg class="ico" aria-hidden="true"><use href="#lock"/></svg></div><div><h3>Assurez la sécurité des saisies et évitez les erreurs avec nos solutions avancées</h3><p>Sécurisez vos saisies et évitez la triche ou les erreurs grâce à nos fonctionnalités avancées.</p><p>Toutes les saisies d'autocontrôles sont automatiquement horodatées et archivées pour une traçabilité complète. Garantissez que les températures ou tests d'huile de friture saisis sont exacts en les croisant avec les mesures des thermomètres à pic, infra-rouge ou testeurs d'huile. Bénéficiez du calcul des DLC secondaires et détectez les incohérences entre les températures saisies manuellement et celles enregistrées par les capteurs, assurant ainsi une sécurité optimale de vos données.</p></div></article><article class="rc-p rv"><div class="rc-pn"><span>06</span><svg class="ico" aria-hidden="true"><use href="#phone"/></svg></div><div><h3>Assurez l'adhésion du personnel grâce à une interface simple et intuitive</h3><p>Obtenez l'adhésion du personnel aux procédures et normes de votre méthode HACCP et vos principes sanitaires en garantissant une ergonomie optimisée pour les personnels en cuisine grâce aux principes ergonomiques d'Eezytrace.</p><p>Profitez d'autocontrôles réglés sur-mesure, disponibles en plusieurs langues, avec un guidage points par points à toutes les étapes, et une gestion intuitive des non-conformités. Facilitez le travail et les opérations quotidiennes en cuisine avec une aide contextuelle et des alertes pour les tâches d'hygiène, le nettoyage des locaux, le refroidissement rapide, la liaison froide ou chaude des plats, les DLC des denrées alimentaires, etc.</p></div></article><article class="rc-p rv"><div class="rc-pn"><span>07</span><svg class="ico" aria-hidden="true"><use href="#bell"/></svg></div><div><h3>Anticipez les risques et évitez la fermeture d'un établissement grâce à la maîtrise des risques</h3><p>Prévenez la fermeture des locaux, qu'elle soit administrative ou préventive, en assurant le respect des obligations et des normes d'hygiène et de sécurité alimentaire. Grâce à notre solution, visualisez en un coup d'œil la réalisation des autocontrôles de votre plan HACCP et identifiez les non-conformités non traitées. Déclarez et suivez les contrôles de maintenance préventive, et détectez automatiquement les sites à risque pour initier des mesures proactives.</p><p>En surveillant les comportements non conformes et l'absentéisme des équipes, vous anticipez les problèmes critiques et dangers avant qu'ils n'affectent votre entreprise, votre groupe et votre marque. Accédez facilement à l'historique des auto-contrôles et aux rapports pour garantir votre conformité lors des audits ou d'un contrôle sanitaire.</p></div></article><article class="rc-p rv"><div class="rc-pn"><span>08</span><svg class="ico" aria-hidden="true"><use href="#users"/></svg></div><div><h3>Optez pour un un déploiement efficace grâce à des professionnels expérimentés</h3><p>Garantissez une mise en place efficace en choisissant un partenaire qui a mené avec succès de nombreux projets de déploiements d'envergure en restauration collective. Adaptez la formation à votre organisation avec des options variées pour tous les professionnels : formations de groupe ou individuelles, plateforme d'e-learning Eezytrace Academy, formation à distance, formation sur place (sur site, dans l'établissement, etc.) ou formation de formateurs.</p><p>En plus des formations, bénéficiez de l'accompagnement d'un expert projet Eezytrace dédié pour assurer une mise en œuvre optimale et personnalisée dans vos cuisines et cantines.</p></div></article></div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap proof">
-    <div class="quote"><span style="display:flex;align-items:center;gap:14px"><img src="assets/logos/iss.webp" alt="ISS" style="height:52px;width:auto"></span>
-      <blockquote style="font-size:clamp(1.35rem,2.4vw,1.9rem)">"On a une traçabilité énorme, on voit exactement le nombre de non-conformités, les faiblesses des sites."</blockquote>
-      <p class="who-l">Éric Thielemans, Directeur des Opérations, ISS Services Restauration &amp; Santé</p></div>
-    <div class="card before">
-      <h3 style="margin:0">Un gain de temps massif pour les équipes terrain : de 1h à 1h30 de gestion administrative par jour à 15-20 minutes.</h3>
-      <div class="ba">
-        <div class="ba-row"><span>Avant</span><div class="bar"><i style="width:100%"></i></div><b>1h à 1h30</b></div>
-        <div class="ba-row after"><span>Avec Eezytrace</span><div class="bar"><i style="width:20%"></i></div><b>15-20 minutes</b></div>
-      </div>
+  <div class="wrap">
+    <div class="sec-head c"><h2>Les résultats obtenus</h2></div>
+    <div class="g3">
+      <div class="card rc-r"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#shield"/></svg></span><h3>Sérénité d'esprit</h3><p>vis à vis des intoxications alimentaires grâce à la bonne application des pratiques d’hygiène et des normes de votre méthode HACCP dans vos établissements.</p></div>
+      <div class="card rc-r"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#leaf"/></svg></span><h3>Moins de papier, de gaspillage alimentaire et d'énergie</h3><p>Cahiers d'autocontrôles HACCP, traçabilité des étiquettes produit, procédures papier, identification des pertes énergétiques, DLC des denrées alimentaires...</p></div>
+      <div class="card rc-r"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#gauge"/></svg></span><h3>Analyse de risque automatique</h3><p>Transformez votre méthode de gestion de risque en mettant en place l'assistant et son système d'analyse en continu la conformité de chaque site et établissement.</p></div>
     </div>
   </div>
 </section>
@@ -183,7 +178,29 @@
 </section>
 
 <section class="band">
-  <div class="wrap"><div class="cta-band"><div><h2>L'application HACCP de référence des acteurs de la restauration collective</h2><p>Eezytrace vous aide à prendre le contrôle des risques et à sécuriser votre activité en prévenant les incidents autour des principes sanitaires.</p></div><a class="btn btn-d" href="demo.html">Demander une démo</a></div></div>
+  <div class="wrap rc-api">
+    <div><span class="badge"><svg class="ico" aria-hidden="true"><use href="#api"/></svg></span><h2>Intégrez vos outils et optimisez vos procédures avec nos API sur-mesure</h2></div>
+    <div><p class="lead">Profitez des passerelles entre vos outils préférés avec nos API disponibles ou sur-mesure. Intégrez les données de vos autocontrôles Eezytrace dans vos outils, mettez à jour votre paramétrage Eezytrace directement depuis les systèmes internes de votre entreprise ou de votre structure, récupérez les mesures et alertes de vos capteurs, etc.</p><p>Besoin d'une API spécifique ? Nos experts développent des systèmes et solutions sur-mesure pour répondre à vos besoins, garantissant une intégration fluide et personnalisée.</p></div>
+  </div>
+</section>
+
+<section class="band navy" id="autocontroles">
+  <div class="wrap">
+    <div class="sec-head"><h2>Les autocontrôles les plus utilisés en Restauration Collective</h2><span class="kicker"><i></i>Sécurité alimentaire - HACCP</span></div>
+    <div class="ac6"><div class="ac rv"><span class="ac-i"><svg class="ico" aria-hidden="true"><use href="#truck"/></svg></span><h3>Livraisons</h3><p>Contrôlez les températures de liaisons froides et chaudes.</p></div><div class="ac rv"><span class="ac-i"><svg class="ico" aria-hidden="true"><use href="#flame"/></svg></span><h3>Préparation des Produits et T°</h3><p>Relevez les températures de cuisson et controlez la qualité des repas</p></div><div class="ac rv"><span class="ac-i"><svg class="ico" aria-hidden="true"><use href="#spray"/></svg></span><h3>Plan de Nettoyage et de Désinfection</h3><p>Aidez votre personnel à savoir quelle surface doit être nettoyée et quand.</p></div><div class="ac rv"><span class="ac-i"><svg class="ico" aria-hidden="true"><use href="#snow"/></svg></span><h3>Températures des enceintes</h3><p>Surveillez les chambres froides, manuellement ou avec des capteurs automatiques. Soyez alerté en temps réel.</p></div><div class="ac rv"><span class="ac-i"><svg class="ico" aria-hidden="true"><use href="#clipboard"/></svg></span><h3>Réception de produit</h3><p>Emballage, DLC, horaire de livraison... Pilotez quotidiennement à distance vos fournisseurs.</p></div><div class="ac rv"><span class="ac-i"><svg class="ico" aria-hidden="true"><use href="#tag"/></svg></span><h3>Traçabilité d'Étiquettes</h3><p>Photo, Code-barre, QR Code, Saisie manuelle... Débarrassez vous de vos étiquettes.</p></div></div>
+    <p style="margin-top:28px"><a class="btn btn-o" href="https://www.eezytrace.com/ressources/bibliotheque">Voir tous les autocontrôles de la bibliothèque</a></p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Pourquoi le secteur fait appel à nous</span></div>
+    <div class="rc-ws"><div class="rc-w rv"><span>1</span><h3>Le système historique des autocontrôles papier et de la gestion massive des visites sur site n'a plus de sens à leurs yeux</h3><p>Nos clients ont fait depuis bien longtemps le constat que baser sa conformité sur des autocontrôles sur papier, et des visites sur sites massives et à l'aveugle n'est plus acceptable. Le gaspillage du papier, la non considération des équipes, le gaspillage en déplacement humain et la pollution associée... Tous ces efforts pour finalement être aveugle des pratiques quotidiennes de chaque site.</p></div><div class="rc-w rv"><span>2</span><h3>Le temps passé par les équipes à vérifier la conformité des pratiques est du temps en moins pour réaliser son métier</h3><p>L'un des objectifs du digital est d'améliorer le quotidien des équipes, leur faire gagner du temps, et rendre toutes les actions quotidiennes de suivi de la conformité plus efficace et agréable. C'est ainsi plus de temps et d'énergie passés à produire et servir des repas de qualité.</p></div><div class="rc-w rv"><span>3</span><h3>La sécurité alimentaire / HACCP, le gaspillage, l'éco-responsabilité et la considération des employés sont des sujets critiques</h3><p>Garantir la santé de ses convives, gaspiller moins, supprimer le papier, réduire les déplacements inutiles, permettre aux employés de travailler dans des conditions agréables, lutter contre le turn-over. Ces enjeux sont tels qu'il devenait critique pour nos clients d'agir.</p></div><div class="rc-w rv"><span>4</span><h3>Le digital est incontournable pour remporter les Appels d'Offres et répondre au besoin de transparence</h3><p>Exigée par les clients, la digitalisation des autocontrôles fait désormais partie du quotidien des cuisines collectives. Elle permet de démontrer une volonté de maîtriser ses processus, de fiabiliser sa sécurité alimentaire, et de considérer ses employés. L'automatisation des reportings auprès des clients (ou auprès des administrés) répond au besoin de transparence.</p></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><div class="cta-band"><div><h2>L'application HACCP de référence des acteurs de la restauration collective</h2><p>Protégez votre marque avec Eezytrace en assurant la conformité avec vos propres normes, tout en répondant aux exigences et obligations de la DDPP et à chaque obligation de la réglementation en restauration collective. Grâce à un suivi rigoureux de la matière première, des aliments et des plats, identifiez les points critiques et maîtrisez les dangers pour garantir la santé des convives dans vos locaux.</p><p style="margin-top:10px">Eezytrace vous aide à prendre le contrôle des risques et à sécuriser votre activité en prévenant les incidents autour des principes sanitaires. Assurez la qualité et la sécurité alimentaire et renforcez l'image de marque de votre entreprise.</p></div><a class="btn btn-d" href="demo.html">Demander une démo</a></div></div>
 </section>
 
 <script src="assets/site.js"></script>

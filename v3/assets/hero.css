@@ -427,3 +427,16 @@ body[data-page=home] .hx{box-sizing:border-box}
 .quotes .brand{width:fit-content!important;display:flex!important}
 .band.sect::after{opacity:.16!important;filter:none!important;background-image:url(eezytrace-mark-w.png);-webkit-mask:url(eezytrace-mark-w.png) center/contain no-repeat;mask:url(eezytrace-mark-w.png) center/contain no-repeat;background:#14b4d8!important}
 .band.sect{background:radial-gradient(60% 70% at 85% 30%,rgba(20,180,216,.22),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(10,124,153,.14),transparent 70%),linear-gradient(170deg,#e4f5fa,#f1fafc 45%,#dff1f7)!important}
+/* témoignages v2 : bouton à liseré, auteur sur deux lignes */
+.quotes .q-ft{align-items:center}
+.quotes .q-go{padding:12px 22px!important;background:transparent!important;border:1.5px solid rgba(20,180,216,.7);color:#bfeaf5!important;font-weight:600;letter-spacing:.01em}
+.quotes .q-card:hover .q-go,.quotes .q-go:hover{background:transparent!important;border-color:#fff;color:#fff!important}
+.quotes .who-l small{display:block;line-height:1.35}
+/* simulateur plus compact */
+.gs-in{padding:clamp(22px,3vw,38px)!important;gap:14px!important}
+.gs-in h2{font-size:clamp(1.5rem,2.2vw,2rem)!important}
+.gs-r label{margin-bottom:8px!important}
+.gs-out{padding:clamp(22px,3vw,38px)!important;gap:12px!important}
+.gs-m{padding:12px 16px!important}
+.gs-m b{font-size:clamp(1.6rem,2.6vw,2.3rem)!important}
+.gc.float .gc-card{animation-delay:calc(var(--i) * .7s)!important;animation-fill-mode:both}
