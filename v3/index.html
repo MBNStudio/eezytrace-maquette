@@ -233,15 +233,26 @@
   </div>
 </section>
 
-<section class="band vsim">
-  <div class="wrap sim-g">
-    <div class="rv">
-      <p class="sim-k"><span></span>Visite guidée</p>
-      <h2>Vous souhaitez découvrir l'application HACCP Eezytrace ?</h2>
-      <p class="lead">Eezytrace est simple d'utilisation, et s'adapte exactement à vos pratiques. Faites un contrôle à réception, comme vos équipes en cuisine.</p>
-      <a class="btn btn-d" href="visite.html">Ouvrir la visite guidée</a>
+<section class="band gs" id="simulateur">
+  <div class="wrap">
+    <div class="gs-box">
+      <div class="gs-in">
+        <p class="gs-k"><span></span>Simulateur</p>
+        <h2>Combien de temps votre réseau peut-il libérer ?</h2>
+        <p class="gs-l">Jusqu'à 9000€ de temps libéré par site et par an.</p>
+        <div class="gs-r"><label for="g-s">Nombre de sites <output id="go-s">120</output></label><input type="range" id="g-s" min="1" max="1000" value="120"><small><span>1</span><span>1 000</span></small></div>
+        <div class="gs-r"><label for="g-h">Heures libérées par site et par an <output id="go-h">600 h</output></label><input type="range" id="g-h" min="100" max="700" step="10" value="600"><small><span>100 h</span><span>700 h</span></small></div>
+        <div class="gs-r"><label for="g-c">Coût horaire chargé <output id="go-c">15 €</output></label><input type="range" id="g-c" min="10" max="40" value="15"><small><span>10 €</span><span>40 €</span></small></div>
+      </div>
+      <div class="gs-out" aria-live="polite">
+        <span class="gs-glow"></span>
+        <div class="gs-m"><span class="gs-ic"><svg class="ico" aria-hidden="true"><use href="#clock"/></svg></span><span>Temps rendu à vos équipes chaque année</span><b id="gr-h">72 000 h</b></div>
+        <div class="gs-m"><span class="gs-ic"><svg class="ico" aria-hidden="true"><use href="#chart"/></svg></span><span>soit une valeur de</span><b class="eu" id="gr-e">1 080 000 €</b></div>
+        <p class="gs-calc" id="gr-calc"><b>120 sites</b> × 600 h × 15 € de l'heure</p>
+        <a class="btn gs-go" href="demo.html">Vérifier ce calcul en démo <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="gs-n">Découvrez en 30 minutes comment gagner 600h par an par site.</p>
+      </div>
     </div>
-    <div class="sim-f"><iframe src="visite.html?embed&amp;static" title="Visite guidée de l'application Eezytrace" loading="lazy"></iframe></div>
   </div>
 </section>
 
@@ -300,6 +311,10 @@
 
 <script src="assets/site.js"></script>
 <script src="assets/hero.js"></script>
+<script>(function(){var f=function(n){return Math.round(n).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')},s=document.getElementById('g-s'),h=document.getElementById('g-h'),c=document.getElementById('g-c');if(!s)return;
+function p(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+function k(){var S=+s.value,H=+h.value,C=+c.value;document.getElementById('go-s').textContent=f(S);document.getElementById('go-h').textContent=f(H)+' h';document.getElementById('go-c').textContent=C+' €';document.getElementById('gr-h').textContent=f(S*H)+' h';document.getElementById('gr-e').textContent=f(S*H*C)+' €';document.getElementById('gr-calc').innerHTML='<b>'+f(S)+(S>1?' sites':' site')+'</b> × '+f(H)+' h × '+C+' € de l\'heure';[s,h,c].forEach(p)}
+[s,h,c].forEach(function(r){r.addEventListener('input',k)});k()})();</script>
 <script>
 {
   /* prochains créneaux */

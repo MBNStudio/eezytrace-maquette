@@ -51,7 +51,7 @@
 .aside p{font-size:.95rem}
 .mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media(max-width:960px){.art{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
-</style>
+.ch-g{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr)!important}</style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
 </head>
@@ -111,7 +111,7 @@
     <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Témoignages et Études de cas</span><span>/</span><span>TotalEnergies</span></nav>
     <div class="ch-g">
       <div><div class="who-co"><span class="co-logo"><img src="assets/logos/totalenergies.webp" alt="TotalEnergies"></span></div>
-        <h1>TotalEnergies choisit Eezytrace pour la sécurité alimentaire de ses stations dans le monde</h1>
+        <h1 style="font-size:clamp(2rem,3.4vw,3.1rem);max-width:none">TotalEnergies choisit Eezytrace pour la sécurité alimentaire de ses stations dans le monde</h1>
         <p class="lead">Chez TotalEnergies, santé et sécurité riment avec engagement. Maîtriser la sécurité alimentaire et faciliter les opérations quotidiennes de ses collaborateurs sont des priorités pour la compagnie qui a déployé sur son réseau de stations- services la solution digitale Eezytrace, en partenariat avec SGS, leader mondial de la certification, de l'inspection et de l'analyse.</p></div>
       <div class="facts" aria-label="Le projet en bref">
         <div><b>2019</b><span>Nous avons donc lancé fin 2019 le projet Dig'EAT avec un panel de 12 fournisseurs.</span></div>

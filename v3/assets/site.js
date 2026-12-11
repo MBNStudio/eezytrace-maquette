@@ -106,3 +106,4 @@ document.querySelectorAll('[data-grid]').forEach(g => {
 
 window.EZ = { I, reduce };
 }
+(function(){var n=document.getElementById('nav');if(!n)return;document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');function f(){n.classList.toggle('scrolled',scrollY>8)}f();addEventListener('scroll',f,{passive:true})})();

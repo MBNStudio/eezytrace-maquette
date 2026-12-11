@@ -19,8 +19,11 @@
   }
   var go=function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start)};
   if(document.readyState==='complete')go();else addEventListener('load',go);
-  /* reflet qui passe de carte en carte */
-  var n=0;setTimeout(function(){setInterval(function(){cards.forEach(function(c){c.classList.remove('hi')});void cards[0].offsetWidth;cards[n%cards.length].classList.add('hi');n++},3200)},2400);
+  /* après l'entrée : léger flottement, surbrillance qui passe d'une carte à l'autre, ou sur la carte survolée */
+  var n=0,hov=null,box=hx.querySelector('.gc');
+  function hi(c){cards.forEach(function(x){x.classList.toggle('hi',x===c)})}
+  setTimeout(function(){box.classList.add('float');setInterval(function(){if(hov)return;hi(cards[n%cards.length]);n++},3000)},2200);
+  cards.forEach(function(c,i){c.addEventListener('mouseenter',function(){hov=c;hi(c);n=i+1});c.addEventListener('mouseleave',function(){hov=null})});
 })();
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||location.search.indexOf('static')>-1){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})})();
@@ -29,7 +32,7 @@ function go(i){if(i===cur)return;cur=i;lock=Date.now()+250;cs.forEach(function(c
 /* survol : on attend que le curseur se pose, et on ignore les survols pendant que les cartes changent de largeur (sinon elles se renvoient la main et tremblent) */
 cs.forEach(function(c,i){c.addEventListener('mouseenter',function(){user=true;clearTimeout(ht);(function h(){var w=lock-Date.now();if(w>0&&cur!==i){ht=setTimeout(h,w);return}if(c.matches(':hover'))go(i)})()});c.addEventListener('click',function(){user=true;clearTimeout(ht);go(i)});c.addEventListener('focus',function(){go(i)})});
 box.addEventListener('mouseleave',function(){user=false;clearTimeout(ht)});
-if(location.search.indexOf('static')<0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(!user)go((cur+1)%cs.length)},4500);})();
+if(location.search.indexOf('static')<0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io2=new IntersectionObserver(function(e){if(e[0].isIntersecting){io2.disconnect();setInterval(function(){if(!user)go((cur+1)%cs.length)},4500)}},{threshold:.6});io2.observe(box)}})();
 (function(){var box=document.querySelector('[data-cf]');if(!box)return;function lw(){var n=box.children.length,g=16,tot=box.clientWidth-g*(n-1);box.style.setProperty('--lw',(tot*1.9/(n-1+1.9))+'px')}lw();addEventListener('resize',lw)})();
 (function(){var tl=document.querySelector('[data-tl]');if(!tl)return;var it=[].slice.call(tl.querySelectorAll('.tl-i')),vs=[].slice.call(tl.querySelectorAll('.tl-v')),cur=0,tm,still=location.search.indexOf('static')>-1||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function go(i){cur=i;it.forEach(function(b,j){b.classList.toggle('on',j===i)});vs.forEach(function(v,j){v.classList.toggle('on',j===i)});clearTimeout(tm);if(!still&&!tl.hasAttribute('data-paused'))tm=setTimeout(function(){go((cur+1)%it.length)},7000)}
