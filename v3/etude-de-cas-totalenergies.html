@@ -51,7 +51,7 @@
 .aside p{font-size:.95rem}
 .mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media(max-width:960px){.art{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
-.ch-g{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr)!important}</style>
+.ch-g{grid-template-columns:1fr!important}.ch-g h1,.ch-g .lead{max-width:900px}</style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
 </head>
@@ -113,12 +113,10 @@
       <div><div class="who-co"><span class="co-logo"><img src="assets/logos/totalenergies.webp" alt="TotalEnergies"></span></div>
         <h1 style="font-size:clamp(2rem,3.4vw,3.1rem);max-width:none">TotalEnergies choisit Eezytrace pour la sécurité alimentaire de ses stations dans le monde</h1>
         <p class="lead">Chez TotalEnergies, santé et sécurité riment avec engagement. Maîtriser la sécurité alimentaire et faciliter les opérations quotidiennes de ses collaborateurs sont des priorités pour la compagnie qui a déployé sur son réseau de stations- services la solution digitale Eezytrace, en partenariat avec SGS, leader mondial de la certification, de l'inspection et de l'analyse.</p></div>
-      <div class="facts" aria-label="Le projet en bref">
-        <div><b>2019</b><span>Nous avons donc lancé fin 2019 le projet Dig'EAT avec un panel de 12 fournisseurs.</span></div>
-        <div><b>3</b><span>Après une phase de tests, avec 3 d'entre eux dans 3 pays différents</span></div>
-      </div>
     </div>
     <div class="kfig">
+      <div><b>2019</b><span>Nous avons donc lancé fin 2019 le projet Dig'EAT avec un panel de 12 fournisseurs.</span></div>
+      <div><b>3</b><span>Après une phase de tests, avec 3 d'entre eux dans 3 pays différents</span></div>
       <div><b>2h</b><span>En station, les équipes gagnent un temps précieux, 2h par jour</span></div>
       <div><b>1 clic</b><span>Désormais, nous pouvons analyser la performance HACCP des stations en un seul clic et en temps réel.</span></div>
     </div>
