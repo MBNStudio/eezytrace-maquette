@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/app.css">
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
 <style>
@@ -117,6 +118,7 @@
 .tile.go:after{inset:-7px;border-radius:24px}
 .row2{border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 #eef3f6}
 .cta2{border-radius:16px;height:52px;box-shadow:0 14px 28px -16px var(--cyan)}
+.vg-g{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important}.vg-steps li.on{opacity:1;background:#fff;border-color:var(--cyan-m);box-shadow:0 20px 40px -26px rgba(10,28,46,.35);transform:translateX(6px)}.vg-steps li.on i{background:var(--cyan);border-color:var(--cyan);color:#fff}.held{padding:0 0 40px}.vg h1{font-size:clamp(1.9rem,3vw,2.8rem)}
 </style>
 <script>if(location.search.indexOf('embed')>-1){document.documentElement.classList.add('embed');window.__noZoom=1}</script>
 <style>.embed,.embed body{background:transparent!important}.embed .nav,.embed footer,.embed .foot,.embed .vg-g>div:first-child,.embed .band,.embed #mm{display:none!important}.embed .vg{padding:0;background:transparent}.embed .vg-g{grid-template-columns:1fr}.embed .wrap{max-width:none;padding:0 8%}.embed,.embed body{zoom:1!important}.embed .held{padding:20px 0 70px}</style>
@@ -176,42 +178,14 @@
   <div class="wrap vg-g">
     <div>
       <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Visite guidée</span></nav>
-      <h1>Découvrez ce que fait une application HACCP au quotidien, geste par geste.</h1>
+      <h1>Découvrez l'application HACCP Eezytrace</h1>
       <p class="lead">Eezytrace est simple d'utilisation, et s'adapte exactement à vos pratiques.</p>
-      <ol class="vg-steps" id="steps">
-        <li class="on"><i>1</i><div><b>L'utilisateur est guidé et sait ce qu'il a à faire.</b><span>Contrôle à réception guidé</span></div></li>
-        <li><i>2</i><div><b>Inspection des emballages</b><span>Intégrité, absence de souillures, conformité visuelle.</span></div></li>
-        <li><i>3</i><div><b>Mesure des températures</b><span>Prise de température à réception avec sonde ou thermomètre connecté.</span></div></li>
-        <li><i>4</i><div><b>Suivi des anomalies et actions correctives automatisées</b><span>Choisir une action corrective prédéfinie (refus, retour, tri, etc.)</span></div></li>
-        <li><i>5</i><div><b>Tous les éléments sont enregistrés, horodatés et accessibles à tout moment.</b><span>Synchronisation automatique des données</span></div></li>
-      </ol>
+      <ol class="vg-steps" id="steps"><li data-step="home" class="on"><i>1</i><div><b>Tâches à faire et rappels automatiques</b><span>Ce qui reste à réaliser s'affiche sur la tablette.</span></div></li><li data-step="r1"><i>2</i><div><b>Autocontrôles guidés étape par étape</b><span>Vos équipes suivent un parcours de saisie balisé. Rien ne s'oublie, même avec du personnel nouveau.</span></div></li><li data-step="r2"><i>3</i><div><b>Seuils et calculs automatiques</b><span>Les valeurs attendues sont contrôlées à la saisie. Hors seuil, la non-conformité est déclenchée sans intervention.</span></div></li><li data-step="nc"><i>4</i><div><b>Déclaration de non-conformité</b><span>Une non-conformité se déclare en quelques secondes depuis le terrain, avec photo et commentaire.</span></div></li><li data-step="r3"><i>5</i><div><b>Reconnaissance d'étiquettes par IA</b><span>La photo de l'étiquette est lue automatiquement. Les informations produit sont extraites sans saisie manuelle.</span></div></li><li data-step="r4"><i>6</i><div><b>Validation par signature</b><span>Les enregistrements sensibles se clôturent par une signature à l'écran, avec identification de l'opérateur.</span></div></li></ol>
     </div>
     <div class="held">
       
-      <div class="tab"><div class="scr">
-        <div class="ios"><span>9:41</span><span>100 %<i class="bt"></i></span></div>
-        <div class="bar"><button class="back" id="back" type="button">‹ Accueil</button><img src="assets/eezytrace-logo.png" alt="Eezytrace"><span class="sync"><i></i>En ligne</span></div>
-        <div class="view on" data-v="0"><h3>Autocontrôles</h3><div class="tiles"><button class="tile go" style="--c:#0a7c99" data-go="1"><svg class="ico" aria-hidden="true"><use href="#truck"/></svg>Contrôle à réception</button><button class="tile dim" style="--c:#14b4d8" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#thermo"/></svg>Relevés de température</button><button class="tile dim" style="--c:#109e78" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#spray"/></svg>Plan de nettoyage et désinfection</button><button class="tile dim" style="--c:#7c4fc0" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#tag"/></svg>Traçabilité</button><button class="tile dim" style="--c:#2f6fd6" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#snow"/></svg>Liaisons froides et chaudes</button><button class="tile dim" style="--c:#e8930c" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#flame"/></svg>Huiles de friture</button></div></div>
-        <div class="view" data-v="1"><h3>Contrôle à réception</h3>
-          <div class="chk">
-            <div class="row2">Vérification du transport<span class="okko"><button class="ok">OK</button><button class="ko">KO</button></span></div>
-            <div class="row2">Inspection des emballages<span class="okko"><button class="ok">OK</button><button class="ko">KO</button></span></div>
-            <div class="row2">Étiquetage des produits<span class="okko"><button class="ok">OK</button><button class="ko">KO</button></span></div>
-          </div>
-          <button class="cta2" id="n1" disabled>Mesure des températures</button></div>
-        <div class="view" data-v="2"><h3>Mesure des températures</h3>
-          <div class="probe"><div class="gauge" id="gauge"><b id="gtxt">Sonde connectée</b></div>
-            <div class="two"><button id="tok">Température conforme</button><button class="bad" id="tko">Température élevée</button></div></div></div>
-        <div class="view" data-v="3"><h3>Non-conformité</h3>
-          <div class="nc">Température élevée</div>
-          <p style="margin:0;font-size:.9rem">Choisir une action corrective prédéfinie</p>
-          <div class="acts"><button>Refus</button><button>Retour</button><button>Tri</button></div>
-          <label class="mail"><input type="checkbox" checked>Envoyer automatiquement un e-mail au fournisseur concerné</label>
-          <button class="cta2" id="n3" disabled>Enregistrer</button></div>
-        <div class="view" data-v="4"><div class="fin"><span class="tick">✓</span><h3>Contrôle à réception enregistré</h3><p>Tous les éléments sont enregistrés, horodatés et accessibles à tout moment.</p><span class="sync"><i></i>Synchronisation automatique des données</span><button class="cta2" id="again" style="margin-top:12px;padding:0 24px">Recommencer la visite</button></div></div>
-      </div></div>
-      
-      <p class="hint" id="hint">Touchez « Contrôle à réception » pour commencer</p>
+      <div class="dev"><div class="dev-scr"><div id="app"></div></div><img class="dev-img" src="assets/img/tablette-mains.webp" alt="" width="1400" height="1113"></div>
+      <p class="hint">Touchez l'écran : la tablette est interactive.</p>
     </div>
   </div>
 </section>
@@ -221,28 +195,6 @@
 </section>
 
 <script src="assets/site.js"></script>
-<script>
-(function(){
-  var vs=[].slice.call(document.querySelectorAll('.view')),st=[].slice.call(document.querySelectorAll('#steps li')),back=document.getElementById('back'),hint=document.getElementById('hint'),cur=0;
-  var hints=['Touchez « Contrôle à réception » pour commencer','Répondez OK ou KO à chaque point','Simulez la mesure de la sonde','Choisissez une action corrective','Visite terminée'];
-  function step(n){st.forEach(function(l,i){l.classList.toggle('on',i===n);l.classList.toggle('done',i<n)})}
-  function go(n){vs.forEach(function(v,i){v.classList.toggle('on',i===n);v.classList.toggle('out',i<n)});cur=n;back.style.visibility=n>0&&n<4?'visible':'hidden';hint.textContent=hints[n];step(n)}
-  document.querySelector('[data-go]').addEventListener('click',function(){go(1)});
-  back.addEventListener('click',function(){reset()});
-  var rows=[].slice.call(document.querySelectorAll('.okko'));
-  rows.forEach(function(r){r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('n1').disabled=!rows.every(function(x){return x.querySelector('.on')})})})});
-  document.getElementById('n1').addEventListener('click',function(){go(2);probe()});
-  var g=document.getElementById('gauge'),gt=document.getElementById('gtxt');
-  function probe(){var t0=null;g.style.setProperty('--pc','var(--cyan)');gt.textContent='Sonde connectée';function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400);g.style.setProperty('--pp',(k*100)+'%');if(k<1)requestAnimationFrame(f);else gt.textContent='Mesure reçue'}requestAnimationFrame(f)}
-  document.getElementById('tok').addEventListener('click',function(){g.style.setProperty('--pc','var(--ok)');setTimeout(function(){go(4);done()},350)});
-  document.getElementById('tko').addEventListener('click',function(){g.style.setProperty('--pc','var(--bad)');setTimeout(function(){go(3)},350)});
-  var acts=[].slice.call(document.querySelectorAll('.acts button'));
-  acts.forEach(function(b){b.addEventListener('click',function(){acts.forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('n3').disabled=false})});
-  document.getElementById('n3').addEventListener('click',function(){go(4);done()});
-  function done(){document.querySelector('[data-go]').classList.add('ok');st.forEach(function(l){l.classList.add('done');l.classList.remove('on')})}
-  function reset(){rows.forEach(function(r){r.querySelectorAll('button').forEach(function(x){x.classList.remove('on')})});acts.forEach(function(x){x.classList.remove('on')});document.getElementById('n1').disabled=true;document.getElementById('n3').disabled=true;g.style.setProperty('--pp','0%');go(0)}
-  document.getElementById('again').addEventListener('click',function(){document.querySelector('[data-go]').classList.remove('ok');reset()});
-})();
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>
