@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plateforme · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/product.css">
+<style>
+.phero.navy{padding-bottom:clamp(40px,5vw,64px)}
+.ph-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
+@media(max-width:860px){.ph-g{grid-template-columns:minmax(0,1fr)}}
+.tour{background:linear-gradient(180deg,var(--navy) 0,var(--navy) 50%,#fff 50%)}
+.tour-box{background:#fff;border-radius:30px;box-shadow:var(--sh2);overflow:hidden}
+.tour [role=tablist]{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tour [role=tab]{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:12px 22px;border:0;border-bottom:3px solid transparent;background:#fff;font:600 .98rem var(--text);color:var(--body);cursor:pointer;white-space:nowrap}
+.tour [role=tab] .ico{width:20px;height:20px}
+.tour [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--cyan);background:var(--soft)}
+.mod{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);padding:clamp(28px,4vw,52px);align-items:center}
+.mod:not([hidden]){animation:slin .45s ease-out}
+.mod h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:800}
+.mod-v{background:var(--soft);border-radius:22px;overflow:hidden;line-height:0}
+.mod-v img{display:block;width:100%;height:auto;aspect-ratio:1134/814;object-fit:cover}
+.mod-v .panel{width:100%}
+@media(max-width:900px){.mod{grid-template-columns:minmax(0,1fr)}}
+.two-ph{display:flex;gap:18px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.two-ph .phone{width:228px}
+.fld{display:grid;gap:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:.78rem}
+.fld small{color:var(--mute);font-size:.7rem}
+.fld b{font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.tbl th{font:600 .74rem var(--text);color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 10px;border-bottom:1px solid #eef2f6;white-space:nowrap}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.gauge-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;width:100%}
+.gauge-b .dial{width:170px;height:170px;margin:0}
+.gauge-b .dial b{font-size:2.6rem}
+.ins{display:grid;gap:10px}
+.ins div{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.86rem;line-height:1.45}
+.ins .tico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+@media(max-width:560px){.gauge-b{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.hbar{display:grid;gap:12px;font-size:.84rem}
+.hbar div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.6em;gap:12px;align-items:center}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hbar .bar{height:14px}
+.hbar .bar i{background:var(--cyan)}
+.hbar .bar i.hi{background:var(--navy)}
+.aud{display:grid;gap:10px;width:100%}
+.aud-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:.86rem}
+.course{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.86rem}
+.course .bar{margin-top:6px}
+
+.pms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pms-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0}
+.pms-f b{display:block;font:800 clamp(2rem,3.4vw,2.8rem)/1 var(--disp);color:var(--ink);letter-spacing:-.03em}
+.pms-f span{font-size:.92rem}
+.lib{display:flex;flex-wrap:wrap;gap:10px}
+.lib span{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font:600 .95rem var(--text);color:var(--ink)}
+.lib .ico{color:var(--cyan-d);width:20px;height:20px}
+@media(max-width:860px){.pms{grid-template-columns:minmax(0,1fr)}}
+
+.hub{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:center}
+.hub-col{display:grid;gap:14px}
+.hub-c{display:grid;gap:6px;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.hub-c h4{display:flex;align-items:center;gap:10px;margin:0}
+.hub-c h4 .ico{color:var(--cyan-d)}
+.hub-c p{margin:0;font-size:.92rem}
+.hub-mid{position:relative;display:grid;place-items:center;width:clamp(200px,22vw,280px);padding:0 28px}
+.hub-mid::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,transparent 8px 14px);animation:dash 1.2s linear infinite;background-size:28px 2px}
+@keyframes dash{to{background-position:28px 0}}
+.hub-core{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;background:var(--navy);box-shadow:0 0 0 14px rgba(20,180,216,.12),0 0 0 28px rgba(20,180,216,.06)}
+.hub-core img{width:64%;filter:brightness(0) invert(1)}
+@media(max-width:900px){.hub{grid-template-columns:minmax(0,1fr)}.hub-mid{width:200px;margin:28px auto}.hub-mid::before{display:none}}
+
+.dsi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dsi .card h3{display:flex;gap:12px;align-items:center}
+.dsi .card h3 .ico{color:var(--cyan)}
+.dsi .todo{border-style:dashed;background:transparent}
+.dsi .todo p{color:#8ea4b9}
+@media(max-width:960px){.dsi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.dsi{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="plateforme">
+
+<section class="phero navy">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Plateforme</span></nav>
+    <div class="ph-g">
+      <div><h1>Une plateforme, de la cuisine au siège</h1></div>
+      <div><p class="lead">Application terrain, Espace Manager, Score, analyse, audits et formation : tout ce qu'il faut pour maîtriser la sécurité alimentaire d'un réseau, au même endroit.</p>
+        <div class="row"><a class="btn btn-p" href="demo.html">Réserver une démo</a><a class="btn btn-o" href="offres.html">Comparer les offres</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tour" id="visite">
+  <div class="wrap">
+    <div class="tour-box" data-tabs>
+      <div role="tablist" aria-label="Modules">
+        <button role="tab" aria-selected="true" aria-controls="terrain" id="t-terrain"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>Application terrain</button>
+        <button role="tab" aria-selected="false" aria-controls="manager" id="t-manager"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#layout"/></svg>Espace Manager</button>
+        <button role="tab" aria-selected="false" aria-controls="score" id="t-score"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#gauge"/></svg>Eezytrace Score</button>
+        <button role="tab" aria-selected="false" aria-controls="explore" id="t-explore"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>Explore</button>
+        <button role="tab" aria-selected="false" aria-controls="audits" id="t-audits"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#clipboard"/></svg>Audits</button>
+        <button role="tab" aria-selected="false" aria-controls="academy" id="t-academy"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#cap"/></svg>Academy</button>
+      </div>
+
+      <div class="mod" role="tabpanel" id="terrain" aria-labelledby="t-terrain">
+        <div><h3>L'application que vos équipes adoptent dès le premier jour</h3><p>Sur tablette ou smartphone, chaque équipe suit sa liste du jour, avec des aides contextuelles, des seuils de température et des contrôles adaptés à son profil.</p>
+          <ul class="ticks"><li>Traçabilité, températures, réception, nettoyage, liaisons, huiles de friture</li><li>Étiquettes en photo, code-barres ou QR code ; DLC secondaires calculées</li><li>Fonctionne hors connexion, disponible en 18 langues</li></ul></div>
+        <div class="mod-v"><img src="assets/img/application.jpg" alt="Écrans de l'application terrain Eezytrace" loading="lazy" width="1134" height="814"></div>
+      </div>
+
+      <div class="mod" role="tabpanel" id="manager" aria-labelledby="t-manager" hidden>
+        <div><h3>Tout le réseau sous les yeux, site par site</h3><p>Tableaux de bord mono et multi-sites, non-conformités, messages, alertes et gestion documentaire : l'Espace Manager donne au siège une vision centrale de ce qui est fait sur le terrain.</p>
+          <ul class="ticks"><li>Comptes et profils illimités</li><li>Historique complet, prêt pour les audits et les contrôles sanitaires</li><li>Rapports mensuels de performance par site</li></ul></div>
+        <div class="mod-v"><img src="assets/img/tableaux-de-bord.jpg" alt="Widgets des tableaux de bord mono et multi-sites de l'Espace Manager" loading="lazy" width="1134" height="814"></div>
+      </div>
+
+      <div class="mod" role="tabpanel" id="score" aria-labelledby="t-score" hidden>
+        <div><h3>Identifiez automatiquement vos sites à risque</h3><p>Eezytrace Score analyse chaque jour des milliers de données terrain pour classer vos sites et détecter les points de faiblesse cachés, sans attendre la prochaine inspection.</p>
+          <ul class="ticks"><li>Évaluation automatique et continue du risque de chaque site</li><li>Rapports de synthèse automatiques</li><li>Moins d'inspections, plus d'efficacité</li></ul>
+          <p class="note-s" style="margin-top:18px">Inclus dans l'offre Smart.</p></div>
+        <div class="mod-v"><img src="assets/img/score.jpg" alt="Écran Eezytrace Score : détail des risques" loading="lazy" width="1134" height="814"></div>
+      </div>
+
+      <div class="mod" role="tabpanel" id="explore" aria-labelledby="t-explore" hidden>
+        <div><h3>Analysez vos données, trouvez les frictions récurrentes</h3><p>Explore croise les autocontrôles de tout le réseau pour faire ressortir les processus qui posent problème, par site, par région ou par période.</p>
+          <ul class="ticks"><li>Tableaux de bord à la demande</li><li>Comparaison entre sites et entre régions</li><li>Inclus dans l'offre Smart, en option avec Premium</li></ul></div>
+        <div class="mod-v"><img src="assets/img/explore.jpg" alt="Module Eezytrace Explore" loading="lazy" width="1134" height="814"></div>
+      </div>
+
+      <div class="mod" role="tabpanel" id="audits" aria-labelledby="t-audits" hidden>
+        <div><h3>Vos audits et vos autocontrôles sur une seule plateforme</h3><p>Créez vos grilles sur mesure, identifiez les non-conformités et suivez les plans d'action, au même endroit que tous vos autocontrôles. Plus besoin d'un outil séparé.</p>
+          <ul class="ticks"><li>Grilles d'inspection personnalisées</li><li>Rapports d'audit externes intégrés</li><li>Plans d'action suivis jusqu'à la clôture</li></ul></div>
+        <div class="mod-v"><img src="assets/img/audit.jpg" alt="Module Audit de l'application Eezytrace" loading="lazy" width="1134" height="814"></div>
+      </div>
+
+      <div class="mod" role="tabpanel" id="academy" aria-labelledby="t-academy" hidden>
+        <div><h3>Des équipes formées à leur rythme</h3><p>Eezytrace Academy forme vos collaborateurs en ligne pour maîtriser l'outil et garantir la rigueur au quotidien, avec un suivi par site.</p>
+          <ul class="ticks"><li>Parcours en ligne, à distance ou sur site</li><li>Formation de formateurs pour les grands réseaux</li><li>800 collaborateurs formés en 5 mois chez un de nos clients</li></ul></div>
+        <div class="mod-v"><img src="assets/img/academy.jpg" alt="Eezytrace Academy, formation en ligne" loading="lazy" width="1134" height="814"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap pms">
+    <div><span class="kicker"><i></i>Paramétrage sur mesure</span><h2>Votre plan de maîtrise sanitaire, exactement</h2>
+      <p class="lead">Vocabulaire, situations de travail, fréquences et périmètres : Eezytrace reprend vos procédures telles qu'elles sont, et les fait évoluer à distance, sans déplacement ni interruption de service.</p>
+      <div class="pms-f"><div><b>100+</b><span>types d'autocontrôles</span></div><div><b>90 %</b><span>des besoins couverts sans développement</span></div><div><b>1 sem.</b><span>de mise en service par site, au plus</span></div></div></div>
+    <div class="lib">
+      <span><svg class="ico"><use href="assets/icons.svg#tag"/></svg>Traçabilité</span>
+      <span><svg class="ico"><use href="assets/icons.svg#thermo"/></svg>Relevés de température</span>
+      <span><svg class="ico"><use href="assets/icons.svg#truck"/></svg>Contrôle à réception</span>
+      <span><svg class="ico"><use href="assets/icons.svg#spray"/></svg>Plan de nettoyage et désinfection</span>
+      <span><svg class="ico"><use href="assets/icons.svg#snow"/></svg>Liaison froide</span>
+      <span><svg class="ico"><use href="assets/icons.svg#flame"/></svg>Liaison chaude</span>
+      <span><svg class="ico"><use href="assets/icons.svg#clock"/></svg>Refroidissement rapide</span>
+      <span><svg class="ico"><use href="assets/icons.svg#flame"/></svg>Huiles de friture</span>
+      <span><svg class="ico"><use href="assets/icons.svg#clipboard"/></svg>Checklists et audits</span>
+      <span><svg class="ico"><use href="assets/icons.svg#calendar"/></svg>DLC secondaires</span>
+      <span><svg class="ico"><use href="assets/icons.svg#sensor"/></svg>Maintenance des équipements</span>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="integrations">
+  <div class="wrap">
+    <div class="sec-head c"><span class="kicker"><i></i>Matériel et intégrations</span><h2>Branchée sur votre matériel et vos logiciels</h2><p class="lead">Les mesures remontent seules, les données repartent vers vos outils. Zéro double saisie.</p></div>
+    <div class="hub">
+      <div class="hub-col">
+        <div class="hub-c"><h4><svg class="ico"><use href="assets/icons.svg#sensor"/></svg>Capteurs et sondes</h4><p>JRI, Holifresh, MyDevices, Sigfox, SOPAC</p></div>
+        <div class="hub-c"><h4><svg class="ico"><use href="assets/icons.svg#thermo"/></svg>Thermomètres</h4><p>ETI, Cooper Atkins, Testo</p></div>
+        <div class="hub-c"><h4><svg class="ico"><use href="assets/icons.svg#printer"/></svg>Imprimantes et tablettes</h4><p>Brother, Samsung</p></div>
+      </div>
+      <div class="hub-mid"><div class="hub-core"><img src="assets/eezytrace-logo.png" alt="Eezytrace"></div></div>
+      <div class="hub-col">
+        <div class="hub-c"><h4><svg class="ico"><use href="assets/icons.svg#api"/></svg>Logiciels métiers</h4><p>Inpulse, Easylis, Adoria, Fullsoon, votre ERP</p></div>
+        <div class="hub-c"><h4><svg class="ico"><use href="assets/icons.svg#shield"/></svg>Audit et laboratoires</h4><p>SGS, NSF</p></div>
+        <div class="hub-c"><h4><svg class="ico"><use href="assets/icons.svg#chart"/></svg>Vos indicateurs</h4><p>KPI personnalisés dans Power BI, API ouvertes</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="dsi">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Sécurité et DSI</span><h2>Les réponses que votre DSI attend, au même endroit</h2><p class="lead">Un SaaS qui s'intègre proprement et se documente. Les cartes en pointillés sont à compléter avec vos équipes.</p></div>
+    <div class="dsi">
+      <div class="card"><h3><svg class="ico"><use href="assets/icons.svg#api"/></svg>Intégrations</h3><p>API ouvertes ou sur mesure : vos outils lisent les autocontrôles et mettent à jour le paramétrage.</p></div>
+      <div class="card"><h3><svg class="ico"><use href="assets/icons.svg#key"/></svg>Accès et profils</h3><p>Comptes et profils illimités, contrôles et tableaux de bord adaptés à chaque profil, du terrain à la direction.</p></div>
+      <div class="card"><h3><svg class="ico"><use href="assets/icons.svg#shield"/></svg>Intégrité des saisies</h3><p>Saisies horodatées et archivées, croisées avec les mesures des sondes et des capteurs pour écarter erreurs et oublis.</p></div>
+      <div class="card"><h3><svg class="ico"><use href="assets/icons.svg#offline"/></svg>Hors connexion</h3><p>L'application continue de fonctionner sans réseau : un critère décisif pour Areas au moment de choisir sa solution.</p></div>
+      <div class="card todo"><h3><svg class="ico"><use href="assets/icons.svg#globe"/></svg>Hébergement des données</h3><p>Pays, hébergeur, certifications : à compléter.</p></div>
+      <div class="card todo"><h3><svg class="ico"><use href="assets/icons.svg#lock"/></svg>Sauvegardes et réversibilité</h3><p>Fréquence, restauration, export des données en fin de contrat : à compléter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap g2" style="align-items:center;gap:clamp(32px,5vw,72px)">
+    <div><span class="kicker"><i></i>Accompagnement</span><h2>Une équipe à vos côtés, pas seulement un logiciel</h2><p class="lead">Chaque client a son Customer Success Manager. Notre équipe est notée 4,8/5 par nos clients pour sa réactivité et sa pédagogie.</p></div>
+    <ul class="ticks" style="font-size:1.05rem">
+      <li>Un chef de projet dédié pour le déploiement</li>
+      <li>Formations de groupe ou individuelles, à distance ou sur site, et formation de formateurs</li>
+      <li>Modifications du paramétrage sur simple demande</li>
+      <li>Plus de 50 nouveautés par an, sans surcoût ni migration</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><div class="cta-band"><div><h2>Voyez la plateforme sur vos propres processus</h2><p>Nous préparons la démo avec vos autocontrôles et votre nombre de sites.</p></div><a class="btn btn-d" href="demo.html">Choisir un créneau <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div></div>
+</section>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const box = document.querySelector('.tour-box'), ids = ['terrain', 'manager', 'score', 'explore', 'audits', 'academy'];
+  const go = () => { const i = ids.indexOf(location.hash.slice(1)); if (i > -1) { box._set(i); document.getElementById('visite').scrollIntoView() } };
+  addEventListener('hashchange', go); go();
+}
+</script>
+</body>
+</html>

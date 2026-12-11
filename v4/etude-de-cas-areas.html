@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Étude de cas Areas · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ch{padding:clamp(56px,7vw,96px) 0 0}
+.ch-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end}
+.ch h1{font-size:clamp(2.1rem,4.4vw,3.6rem)}
+.who-co{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.co-logo{display:inline-flex;align-items:center;padding:2px 10px;border-radius:14px;background:#fff}
+.co-logo img{height:62px;width:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-d);border:1px solid var(--line-d);border-radius:20px;overflow:hidden}
+.facts div{background:var(--navy2);padding:18px 20px}
+.facts b{display:block;font:800 1.5rem/1.1 var(--disp);color:#fff;white-space:nowrap}
+.facts span{font-size:.86rem;color:#a9bccf}
+.kfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,72px);background:var(--cyan);border-radius:28px 28px 0 0;color:var(--navy)}
+.kfig div{padding:clamp(22px,3vw,36px);border-left:1px solid rgba(10,28,46,.15)}
+.kfig div:first-child{border-left:0}
+.kfig b{display:block;font:800 clamp(2.2rem,4.2vw,3.4rem)/1 var(--disp);letter-spacing:-.035em;white-space:nowrap}
+.kfig span{display:block;margin-top:10px;font-weight:500;color:#0c3247;font-size:.98rem}
+@media(max-width:860px){.ch-g{grid-template-columns:minmax(0,1fr)}.kfig{grid-template-columns:repeat(2,minmax(0,1fr))}.kfig div:nth-child(3){border-left:0}.kfig div:nth-child(n+3){border-top:1px solid rgba(10,28,46,.15)}}
+
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:8px}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:38px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--navy))}
+.stn{position:relative;display:grid;align-content:start;justify-items:center;text-align:center;gap:10px}
+.stn i{display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:#fff;border:6px solid var(--cyan);color:var(--navy);box-shadow:var(--sh)}
+.stn i .ico{width:30px;height:30px}
+.stn:last-child i{background:var(--navy);border-color:var(--navy);color:#fff;font:800 1.3rem var(--disp)}
+.stn b{font:800 1.08rem var(--disp);color:var(--ink)}
+.stn span{font-size:.9rem;color:var(--mute);max-width:16ch}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);gap:0}.route::before{left:39px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,var(--cyan),var(--navy))}.stn{grid-template-columns:82px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;column-gap:20px;padding:8px 0}.stn i{grid-row:span 2}.stn span{max-width:none}}
+
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:clamp(32px,6vw,88px);align-items:start}
+.art-b{max-width:44rem;font-size:1.08rem;line-height:1.7}
+.art-b h2{font-size:clamp(1.6rem,2.6vw,2.15rem);margin-top:1.8em}
+.art-b h2:first-child{margin-top:0}
+.pull{margin:2em 0;padding:clamp(24px,3vw,36px);border-radius:24px;background:var(--navy);color:#c8d6e3}
+.pull blockquote{margin:0 0 16px;font:700 clamp(1.25rem,2.2vw,1.6rem)/1.4 var(--disp);color:#fff;letter-spacing:-.01em}
+.pull small{font-size:.92rem;color:#8ea4b9}
+.art-b blockquote.inl{margin:1.4em 0;padding-left:22px;border-left:0;position:relative;font-style:normal;color:var(--ink)}
+.art-b blockquote.inl::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:4px;background:var(--cyan)}
+.aside{position:sticky;top:110px;display:grid;gap:16px}
+.aside .card{padding:24px}
+.aside h4{margin-bottom:6px}
+.aside p{font-size:.95rem}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media(max-width:960px){.art{grid-template-columns:minmax(0,1fr)}.aside{position:static}}
+</style>
+</head>
+<body data-page="client">
+
+<section class="ch navy">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Clients</span><span>/</span><span>Areas</span></nav>
+    <div class="ch-g">
+      <div><div class="who-co"><span class="co-logo"><img src="assets/logos/areas.webp" alt="Areas"></span><span class="chip">Voyage et loisirs</span></div>
+        <h1>550 points de vente, un seul plan de maîtrise sanitaire</h1>
+        <p class="lead">Aéroports, gares, autoroutes, parcs de loisirs : Areas a choisi Eezytrace pour standardiser ses autocontrôles et voir, depuis le siège, ce qui se passe sur chaque site.</p></div>
+      <div class="facts" aria-label="Areas en bref">
+        <div><b>1 900</b><span>points de vente dans le monde</span></div>
+        <div><b>3e</b><span>acteur mondial du travel catering</span></div>
+        <div><b>5 500</b><span>collaborateurs en France</span></div>
+        <div><b>121 M</b><span>repas servis par an en France</span></div>
+      </div>
+    </div>
+    <div class="kfig">
+      <div><b>550</b><span>points de vente déployés en France</span></div>
+      <div><b>8 h</b><span>par mois et par site rendues aux clients et aux équipes</span></div>
+      <div><b>25 000</b><span>feuilles de papier en moins chaque mois</span></div>
+      <div><b>112</b><span>encadrants formés à distance</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Le déploiement</span><h2>Une quinzaine de sites pilotes, puis un marché après l'autre</h2></div>
+    <div class="route">
+      <div class="stn"><i><svg class="ico"><use href="assets/icons.svg#clipboard"/></svg></i><b>Pilote</b><span>Une quinzaine de sites pour affiner les autocontrôles</span></div>
+      <div class="stn"><i><svg class="ico"><use href="assets/icons.svg#truck"/></svg></i><b>Autoroutes</b><span>Aires de service</span></div>
+      <div class="stn"><i><svg class="ico"><use href="assets/icons.svg#star"/></svg></i><b>Loisirs</b><span>Parcs et structures de loisirs</span></div>
+      <div class="stn"><i><svg class="ico"><use href="assets/icons.svg#building"/></svg></i><b>Gares</b><span>Restauration ferroviaire</span></div>
+      <div class="stn"><i><svg class="ico"><use href="assets/icons.svg#plane"/></svg></i><b>Aéroports</b><span>Restauration aéroportuaire</span></div>
+      <div class="stn"><i>550</i><b>Tout le réseau</b><span>Les mêmes enregistrements partout</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap art">
+    <article class="art-b">
+      <h2>Le défi : des process uniformes et une vision centrale</h2>
+      <p>Areas est une entreprise internationale de restauration dans les aéroports, les gares, sur les autoroutes et dans les structures de loisirs. Sur un réseau aussi étendu, chaque marché a son historique et ses habitudes.</p>
+      <blockquote class="inl">« Notre problématique était d'avoir une uniformité de nos process et des enregistrements. Mais aussi d'avoir une vision centrale, depuis le siège, de ce qui est fait sur site. »</blockquote>
+      <p>Même avec un plan de maîtrise sanitaire commun, les autocontrôles différaient d'un site à l'autre, et les nouveaux n'étaient pas toujours suivis par tous. L'audit externe, ponctuel, ne suffisait plus : il fallait suivre en temps réel les enregistrements faits, ou non faits, sur chaque point de vente.</p>
+
+      <h2>Le choix : une solution réellement sur mesure</h2>
+      <p>Areas a mis plusieurs solutions en concurrence. Eezytrace est ressortie favorite.</p>
+      <div class="pull"><blockquote>« Il y a des raisons techniques simples, comme la possibilité de travailler hors connexion, mais surtout un grand avantage pour une structure comme la nôtre : sa flexibilité. La solution s'adapte pile à l'image de ce que l'on veut. »</blockquote><small>Mickaël Pactat, responsable sûreté alimentaire et RSE, Areas</small></div>
+
+      <h2>Le déploiement : progressif, et accompagné</h2>
+      <p>Une quinzaine de sites pilotes ont permis de corriger et de perfectionner les autocontrôles avant d'équiper le reste du réseau, marché par marché : autoroutes, loisirs, gares, aéroports. Eezytrace a formé à distance 112 encadrants (responsables de site, directeurs régionaux, directeurs de marché, référents qualité), qui ont formé à leur tour les équipes sur site.</p>
+      <blockquote class="inl">« L'application elle-même est ludique et facile à prendre en main. La solution a reçu un accueil très positif de la part de nos équipes. »</blockquote>
+
+      <h2>Les résultats : du temps rendu, des risques visibles</h2>
+      <p>Avec les données en temps réel, le responsable sûreté alimentaire analyse les indicateurs de chaque site et corrige les écarts à distance, en se déplaçant beaucoup moins.</p>
+      <blockquote class="inl">« Fini le temps passé à imprimer des documents, à les relier, à les classer, à les stocker… Environ 8 h par mois par site peuvent de nouveau être dédiées à nos clients et nos équipes. »</blockquote>
+      <p>La suppression des cahiers d'hygiène et des plannings de nettoyage papier économise plus de 25 000 feuilles par mois sur l'ensemble des sites. La relation humaine a compté aussi : un Customer Success Manager unique suit le projet, avec des points très réguliers.</p>
+      <div class="pull"><blockquote>« Il est évident que nous avons totalement amélioré notre maîtrise des risques. Eezytrace est pour nous un outil sécurisant. »</blockquote><small>Mickaël Pactat, responsable sûreté alimentaire et RSE, Areas</small></div>
+
+      <h2>La suite : la surveillance automatisée du réseau</h2>
+      <p>Prochaine étape pour Areas : Eezytrace Score, pour passer à la détection automatique des sites à risque.</p>
+      <p class="note-s">Étude de cas publiée en décembre 2022, reprise du site actuel.</p>
+    </article>
+    <aside class="aside">
+      <div class="card"><h4>En bref</h4>
+        <p><b style="color:var(--ink)">Secteur :</b> restauration du voyage et des loisirs</p>
+        <p><b style="color:var(--ink)">Périmètre :</b> 550 points de vente en France</p>
+        <p style="margin:0"><b style="color:var(--ink)">Modules :</b></p>
+        <div class="mk-chips"><span class="chip">Application terrain</span><span class="chip">Espace Manager</span><span class="chip">Formations</span><span class="chip">Score, en cours</span></div></div>
+      <div class="card" style="background:var(--navy);border-color:var(--navy);color:#c8d6e3"><h4 style="color:#fff">Un réseau comparable ?</h4><p>Voyons ensemble comment déployer Eezytrace sur vos sites.</p><a class="btn btn-p" href="demo.html" style="width:100%">Réserver une démo</a></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><div class="cta-band"><div><h2>Votre réseau mérite la même visibilité</h2><p>30 minutes en visio pour voir Eezytrace sur votre contexte.</p></div><a class="btn btn-d" href="demo.html">Choisir un créneau <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div></div>
+</section>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

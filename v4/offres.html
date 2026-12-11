@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offres · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.phero{padding-bottom:clamp(32px,4vw,48px)}
+.guide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.g-q{padding:clamp(24px,3.5vw,40px);display:grid;gap:24px}
+.g-q fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.g-q legend{font:700 1.05rem var(--disp);color:var(--ink);margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 .94rem var(--text);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opts label:hover span{border-color:#9fb1c2}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.g-r{background:var(--navy);color:#c8d6e3;padding:clamp(24px,3.5vw,40px);display:grid;align-content:center;gap:12px}
+.g-r small{color:#8ea4b9;font-size:.9rem}
+.g-r strong{font:800 clamp(2.4rem,4.4vw,3.4rem)/1 var(--disp);color:#fff;letter-spacing:-.03em}
+.g-r p{margin:0}
+.g-r .btn{justify-self:start;margin-top:10px}
+@media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}}
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:32px 28px;border-radius:26px;border:1.5px solid var(--line);background:#fff;transition:border-color .25s,box-shadow .25s,transform .25s}
+.plan h3{font-size:1.6rem;font-weight:800;margin:0}
+.plan .tag{font-weight:600;color:var(--ink)}
+.plan .ticks{font-size:.96rem;align-content:start}
+.plan .flag{position:absolute;top:-14px;left:26px;padding:5px 12px;border-radius:999px;background:var(--sun);color:#3a2a00;font:700 .82rem var(--disp);opacity:0;transform:translateY(4px);transition:.25s}
+.plan.rec{border-color:var(--cyan);box-shadow:0 24px 48px -24px rgba(20,180,216,.6);transform:translateY(-4px)}
+.plan.rec .flag{opacity:1;transform:none}
+.plan.dark{background:var(--navy);border-color:var(--navy);color:#c8d6e3}
+.plan.dark h3,.plan.dark .tag{color:#fff}
+.plan.dark .ticks li::before{background-color:#123a55}
+.plan.dark.rec{border-color:var(--cyan)}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.cmp-w{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:#fff}
+.cmp{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
+.cmp th,.cmp td{padding:16px 20px;border-bottom:1px solid #edf1f5;text-align:left}
+.cmp thead th{position:sticky;top:0;background:#fff;font:800 1.05rem var(--disp);color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.cmp thead th:not(:first-child),.cmp td:not(:first-child){text-align:center;width:16%}
+.cmp tbody th{font:800 .98rem var(--disp);color:var(--ink);background:var(--soft);padding-block:12px}
+.cmp tbody tr:last-child td{border-bottom:0}
+.y,.n,.o{display:inline-grid;place-items:center}
+.y{width:28px;height:28px;border-radius:50%;background:var(--cyan-l);color:var(--cyan-d)}
+.y .ico{width:16px;height:16px;stroke-width:3}
+.n{color:#a3b2c0;font-weight:600}
+.o{padding:3px 10px;border-radius:999px;background:#fdf1dc;color:#7a4a00;font:600 .8rem var(--text)}
+.cmp .hl{background:rgba(20,180,216,.06)}
+@media(max-width:600px){.cmp th,.cmp td{padding:12px 10px;font-size:.88rem}}
+
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.extra{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="offres">
+
+<section class="phero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Offres</span></nav>
+    <div class="sec-head" style="margin-bottom:clamp(32px,4vw,48px)"><h1>Une offre pour chaque niveau d'exigence</h1><p class="lead">Toutes nos offres s'adaptent à votre réseau. Répondez à trois questions : nous vous indiquons celle qui vous correspond.</p></div>
+    <form class="guide" id="guide">
+      <div class="g-q">
+        <fieldset><legend>Combien de sites gérez-vous ?</legend><div class="opts">
+          <label><input type="radio" name="sites" value="1"><span>1 site</span></label>
+          <label><input type="radio" name="sites" value="20" checked><span>2 à 20</span></label>
+          <label><input type="radio" name="sites" value="200"><span>21 à 200</span></label>
+          <label><input type="radio" name="sites" value="1000"><span>Plus de 200</span></label></div></fieldset>
+        <fieldset><legend>Vos procédures</legend><div class="opts">
+          <label><input type="radio" name="pms" value="std"><span>Les autocontrôles standards de mon secteur</span></label>
+          <label><input type="radio" name="pms" value="own" checked><span>Notre propre PMS, à reproduire</span></label></div></fieldset>
+        <fieldset><legend>Comment voulez-vous piloter le risque ?</legend><div class="opts">
+          <label><input type="radio" name="risk" value="see" checked><span>Suivre la réalisation des contrôles</span></label>
+          <label><input type="radio" name="risk" value="auto"><span>Détecter automatiquement les sites à risque</span></label></div></fieldset>
+      </div>
+      <div class="g-r" aria-live="polite"><small>Notre conseil</small><strong id="g-name">Premium</strong><p id="g-why">Votre PMS reproduit sur mesure, avec un Customer Success Manager dédié.</p><a class="btn btn-p" href="demo.html" id="g-go">En parler en démo</a></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <div class="plans" id="plans">
+      <div class="plan" data-plan="Essential"><span class="flag">Conseillée pour vous</span><div><h3>Essential</h3><p class="tag" style="margin:6px 0 0">La solution prête à l'emploi</p></div><p style="margin:0">Pour démarrer vite avec les autocontrôles de votre secteur.</p>
+        <ul class="ticks"><li>Autocontrôles de votre secteur</li><li>Application mobile</li><li>1 accès à l'Espace Manager</li><li>Assistance par email</li></ul>
+        <a class="btn btn-o" href="demo.html">Nous contacter</a></div>
+      <div class="plan" data-plan="Premium"><span class="flag">Conseillée pour vous</span><div><h3>Premium</h3><p class="tag" style="margin:6px 0 0">Le sur-mesure pour les réseaux</p></div><p style="margin:0">Pour faire entrer tout votre réseau dans le digital, à l'image de votre PMS.</p>
+        <ul class="ticks"><li>Paramétrage sur mesure</li><li>Accès illimités à l'Espace Manager</li><li>Customer Success Manager dédié</li><li>Assistance par email et téléphone</li></ul>
+        <a class="btn btn-p" href="demo.html">Demander une démo</a></div>
+      <div class="plan dark" data-plan="Smart"><span class="flag">Conseillée pour vous</span><div><h3>Smart</h3><p class="tag" style="margin:6px 0 0">Automatisez votre maîtrise des risques</p></div><p style="margin:0">Tout Premium, avec la détection automatique des sites à risque.</p>
+        <ul class="ticks"><li>Tous les avantages de l'offre Premium</li><li>Eezytrace Score</li><li>Module Explore</li><li>Rapports de synthèse automatiques</li></ul>
+        <a class="btn btn-p" href="demo.html">Demander une démo</a></div>
+    </div>
+    <p class="note-s" style="text-align:center;margin-top:22px">Offres sur devis, adaptées à la taille de votre réseau. Facturation annuelle.</p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="sec-head"><h2>Comparez les fonctionnalités</h2><p class="lead">Ce que comprend chaque offre, ligne par ligne.</p></div>
+    <div class="cmp-w"><table class="cmp" id="cmp"><thead><tr><th scope="col">Fonctionnalités</th><th scope="col">Essential</th><th scope="col">Premium</th><th scope="col">Smart</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap extra">
+    <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#users"/></svg></span><h3>Adhérent SCA ?</h3><p>Une offre Eezytrace est réservée aux adhérents SCA. Parlez-en à notre équipe lors de votre démo.</p><a class="more" href="demo.html">Prendre rendez-vous <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>
+    <div class="card"><span class="badge"><svg class="ico"><use href="assets/icons.svg#plug"/></svg></span><h3>Programme partenaires</h3><p>Vous souhaitez proposer Eezytrace à vos propres clients ? Découvrez l'Eezytrace Partners Program.</p><a class="more" href="demo.html">Nous écrire <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="sec-head c"><h2>Questions sur les offres</h2><p class="lead">Elles concernent les offres Premium et Smart.</p></div>
+    <div class="faq">
+      <details open><summary>Quel est le mode de facturation ?</summary><p>L'abonnement est facturé annuellement, terme à échoir, par prélèvement ou virement bancaire.</p></details>
+      <details><summary>Quelle est la durée d'un contrat ?</summary><p>Les offres Premium et Smart fonctionnent avec un engagement de 36 mois.</p></details>
+      <details><summary>Mon paramétrage peut-il évoluer ?</summary><p>Oui. Nous réalisons sur simple demande, et à volonté, les modifications de vos autocontrôles qui concernent l'ensemble de vos sites, pour tous les modules choisis.</p></details>
+      <details><summary>Le matériel est-il fourni ?</summary><p>Tablettes Android, thermomètres, capteurs et imprimantes d'étiquettes sont proposés en option avec les offres Premium et Smart.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><div class="cta-band"><div><h2>Prêt à adopter la Smart Compliance ?</h2><p>Digitalisez vos autocontrôles. Automatisez votre maîtrise des risques.</p></div><a class="btn btn-d" href="demo.html">Choisir un créneau <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div></div>
+</section>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const Y = 'y', N = 'n', O = 'o';
+  const rows = [
+    ['Application'],
+    ['Autocontrôles de votre secteur', Y, Y, Y],
+    ['Données propres à chaque site : utilisateurs, listes, fournisseurs, équipements', N, Y, Y],
+    ['Paramétrage de vos autocontrôles et modifications dans le temps', N, Y, Y],
+    ['Matériel : tablette Android, thermomètre, capteurs, imprimante d\'étiquettes', N, O, O],
+    ['Espace Manager'],
+    ['Historique des données', Y, Y, Y],
+    ['Non-conformités, messages, alertes, gestion documentaire', Y, Y, Y],
+    ['Comptes et profils illimités', N, Y, Y],
+    ['Tableaux de bord pour le suivi quotidien', N, Y, Y],
+    ['Accompagnement'],
+    ['Assistance par email', Y, Y, Y],
+    ['Assistance par téléphone', N, Y, Y],
+    ['Formations', N, O, O],
+    ['Business intelligence'],
+    ['Module Explore', N, O, Y],
+    ['Tableaux de bord à la demande', N, O, O],
+    ['Eezytrace Score'],
+    ['Évaluation automatique du risque de vos sites', N, N, Y],
+    ['Rapports de synthèse automatiques', N, N, Y]
+  ];
+  const cell = v => v === Y ? '<span class="y" aria-label="Inclus">' + EZ.I('check') + '</span>' : v === O ? '<span class="o">Option</span>' : '<span class="n" aria-label="Non inclus">—</span>';
+  const tb = document.querySelector('#cmp tbody');
+  tb.innerHTML = rows.map(r => r.length === 1 ? '<tr><th colspan="4" scope="rowgroup">' + r[0] + '</th></tr>' : '<tr><td>' + r[0] + '</td>' + r.slice(1).map((v, i) => '<td data-i="' + i + '">' + cell(v) + '</td>').join('') + '</tr>').join('');
+
+  const f = document.getElementById('guide'), plans = [...document.querySelectorAll('.plan')];
+  const why = {
+    Essential: 'Les autocontrôles de votre secteur, prêts à l\'emploi, pour démarrer vite.',
+    Premium: 'Votre PMS reproduit sur mesure, avec un Customer Success Manager dédié.',
+    Smart: 'Tout Premium, et Eezytrace Score pour repérer seul les sites à risque.'
+  };
+  const pick = () => {
+    const d = new FormData(f), s = +d.get('sites'), own = d.get('pms') === 'own', auto = d.get('risk') === 'auto';
+    const p = auto ? 'Smart' : (own || s > 20) ? 'Premium' : 'Essential';
+    document.getElementById('g-name').textContent = p;
+    document.getElementById('g-why').textContent = why[p];
+    plans.forEach(x => x.classList.toggle('rec', x.dataset.plan === p));
+    const col = ['Essential', 'Premium', 'Smart'].indexOf(p);
+    tb.querySelectorAll('td[data-i]').forEach(td => td.classList.toggle('hl', +td.dataset.i === col));
+    try { sessionStorage.setItem('ez-plan', p) } catch (e) {}
+  };
+  f.addEventListener('change', pick); f.addEventListener('submit', e => e.preventDefault()); pick();
+}
+</script>
+</body>
+</html>
