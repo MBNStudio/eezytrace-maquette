@@ -206,3 +206,20 @@ body[data-page=home]{--nav-bg:#eaf5f8}
 .card.sc:hover{border-color:var(--cyan-m);box-shadow:0 18px 36px -24px rgba(10,28,46,.35);transform:translateY(-2px)}
 .card.sc:hover .sc-a{background:var(--cyan);color:#fff;transform:translateX(3px)}
 .card.sc{display:flex!important;flex-direction:row!important;align-items:center!important}
+/* cinq cartes v2 : hauteur identique, aucun texte ne se recompose pendant l'animation (deux contenus à largeur fixe qui se croisent en fondu) */
+.cf{height:clamp(500px,40vw,560px);min-height:0;align-items:stretch}
+.cf-c{align-self:stretch;flex:1 1 0;transform:none!important;filter:none!important;opacity:1;padding:0;transition:flex-grow .6s cubic-bezier(.4,0,.2,1),box-shadow .6s;will-change:flex-grow}
+.cf-c.on{flex-grow:1.9}
+.cf-c:hover:not(.on){opacity:1}
+.cf-s,.cf-l{position:absolute;top:0;bottom:0;left:0;display:flex;flex-direction:column;padding:clamp(20px,2vw,30px);transition:opacity .35s}
+.cf-s{right:0;background:linear-gradient(180deg,#1b3047,#13263a)}
+.cf-l{width:var(--lw,480px);opacity:0;pointer-events:none}
+.cf-c.on .cf-s{opacity:0;transition-delay:0s}
+.cf-c.on .cf-l{opacity:1;transition-delay:.25s;pointer-events:auto}
+.cf-s h3{font-size:clamp(1rem,1.3vw,1.25rem);color:#dfe8f0}
+.cf-s .cf-img{margin-top:auto;aspect-ratio:1;opacity:.7}
+.cf-l .cf-img{aspect-ratio:16/10}
+.cf-l p{-webkit-line-clamp:unset!important;display:block}
+.cf-c .cf-img img{transform:none!important}
+.cf-c:not(.on):hover .cf-s{background:linear-gradient(180deg,#22405e,#183049)}
+@media(max-width:900px){.cf{height:auto}.cf-c{min-height:520px}.cf-s{display:none}.cf-l{opacity:1;width:auto;right:0;position:relative}}
