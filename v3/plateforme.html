@@ -87,6 +87,32 @@
 </style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
+<style>
+.ft-tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ft-t{display:flex;flex-direction:column;gap:8px;padding:26px;border-radius:24px;border:1px solid var(--line);background:#fff;color:var(--body);text-decoration:none;transition:border-color .25s,box-shadow .25s,transform .25s}
+.ft-t b{font:800 1.15rem/1.3 var(--disp);color:var(--ink);letter-spacing:-.015em;margin-top:6px}
+.ft-t em{font-style:normal;font-weight:600;color:var(--cyan-d);margin-top:auto;padding-top:8px}
+.ft-t:hover{border-color:var(--cyan-m);box-shadow:0 24px 50px -30px rgba(10,28,46,.35);transform:translateY(-3px)}
+.ft-t.on{background:var(--navy);border-color:var(--navy);color:#b6c6d6}.ft-t.on b{color:#fff}.ft-t.on em{color:var(--cyan)}
+.ft-ti{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--cyan-l);color:var(--cyan-d)}.ft-t.on .ft-ti{background:var(--cyan);color:#fff}
+.ft-ti .ico,.ft-ci .ico{width:22px;height:22px}
+.ft-hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.ft-hd h2{margin:0 0 10px}
+.ft-cat{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:600;color:var(--ink)}.ft-cat .ico{width:18px;height:18px;color:var(--cyan-d)}
+.ft-cat span{min-width:26px;height:22px;padding:0 8px;border-radius:22px;background:var(--cyan);color:#fff;font-size:.78rem;display:grid;place-items:center}
+.ft-s{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:14px;background:#fff;border:1px solid var(--line);min-width:320px}
+.ft-s .ico{width:18px;height:18px;color:var(--mute)}.ft-s input{border:0;outline:0;font:inherit;flex:1;background:transparent}
+.ft-s:focus-within{border-color:var(--cyan)}
+.ft-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ft-c{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:20px;border-radius:20px;background:#fff;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.ft-c:hover{border-color:var(--cyan-m);box-shadow:0 18px 36px -26px rgba(10,28,46,.35)}
+.ft-ci{grid-row:span 2;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--cyan-l);color:var(--cyan-d)}
+.ft-c h3{margin:2px 0 6px;font-size:1rem}.ft-c p{margin:0;font-size:.92rem;line-height:1.5}
+.ft-c[hidden]{display:none}
+.ft-ct{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 32px;border-radius:24px;border:1px solid var(--line);background:var(--soft)}
+.ft-ct h3{margin:0 0 4px}.ft-ct p{margin:0}
+@media(max-width:900px){.ft-tg,.ft-g{grid-template-columns:minmax(0,1fr)}.ft-s{min-width:0;width:100%}}
+</style>
 </head>
 <body data-page="plateforme">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -150,103 +176,22 @@
   </div>
 </section>
 
-<section class="tour" id="visite">
+<section class="band ft-th">
   <div class="wrap">
-    <div class="tour-box" data-tabs>
-      <div role="tablist" aria-label="Modules">
-        <button role="tab" aria-selected="true" aria-controls="terrain" id="t-terrain"><svg class="ico" aria-hidden="true"><use href="#phone"/></svg>Application HACCP</button>
-        <button role="tab" aria-selected="false" aria-controls="manager" id="t-manager"><svg class="ico" aria-hidden="true"><use href="#layout"/></svg>Espace Manager</button>
-        <button role="tab" aria-selected="false" aria-controls="score" id="t-score"><svg class="ico" aria-hidden="true"><use href="#gauge"/></svg>Eezytrace Score</button>
-        <button role="tab" aria-selected="false" aria-controls="explore" id="t-explore"><svg class="ico" aria-hidden="true"><use href="#search"/></svg>Explore</button>
-        <button role="tab" aria-selected="false" aria-controls="audits" id="t-audits"><svg class="ico" aria-hidden="true"><use href="#clipboard"/></svg>Audits</button>
-        <button role="tab" aria-selected="false" aria-controls="academy" id="t-academy"><svg class="ico" aria-hidden="true"><use href="#cap"/></svg>Academy</button>
-      </div>
-
-      <div class="mod" role="tabpanel" id="terrain" aria-labelledby="t-terrain">
-        <div><h3>La solution de digitalisation d'autocontrôles que vous recherchiez</h3><p>L'application mobile d'Eezytrace accompagne vos équipes sur le terrain à chaque instant, les soulage du papier, et simplifie leur quotidien. Démontrez à vos équipes que leur action quotidienne est clé dans votre enjeu d'excellence.</p>
-          <ul class="ticks"><li>Eezytrace est simple d'utilisation, et s'adapte exactement à vos pratiques.</li><li>Eezytrace aide à détecter automatiquement les non-conformités et affiche quelles actions correctives sont à mener.</li><li>La solution fonctionne 100% offline. Y compris pour les objets connectés.</li></ul></div>
-        <div class="mod-v"><img src="assets/img/application.jpg" alt="Écrans de l'application terrain Eezytrace" loading="lazy" width="1134" height="814"></div>
-      </div>
-      <div class="mod" role="tabpanel" id="manager" aria-labelledby="t-manager" hidden>
-        <div><h3>Vous méritez de vrais outils de pilotage</h3><p>Accédez rapidement aux autocontrôles, assurez le suivi opérationnel quotidien, et analysez automatiquement l'ensemble de vos sites et leur comportement.</p>
-          <ul class="ticks"><li>Tableau de Bord Multisites</li><li>Tableau de Bord Monosite</li><li>Vous êtes alerté en cas de soucis et pouvez suivre facilement les statuts des non-conformités : en cours, à traiter, traitées.</li></ul></div>
-        <div class="mod-v"><img src="assets/img/tableaux-de-bord.jpg" alt="Tableaux de bord de l'Espace Manager" loading="lazy" width="1134" height="814"></div>
-      </div>
-      <div class="mod" role="tabpanel" id="score" aria-labelledby="t-score" hidden>
-        <div><h3>Eezytrace Score : anticipez les risques, pilotez vos performances</h3><p>Améliorer la sécurité alimentaire ne peut plus reposer uniquement sur des inspections ponctuelles. Eezytrace Score transforme les millions de données de votre réseau en indicateurs exploitables, pour identifier les écarts, classer vos sites et guider vos actions.</p>
-          <ul class="ticks"><li>Classement automatique des sites selon leur niveau de conformité</li><li>Détection des déviations par rapport aux bonnes pratiques</li><li>Tendance des performances dans le temps</li></ul></div>
-        <div class="mod-v"><img src="assets/img/score.jpg" alt="Écran Eezytrace Score" loading="lazy" width="1134" height="814"></div>
-      </div>
-      <div class="mod" role="tabpanel" id="explore" aria-labelledby="t-explore" hidden>
-        <div><h3>Eezytrace Explore : analysez vos données HACCP pour détecter les points de friction</h3><p>Eezytrace Explore transforme vos données HACCP en indicateurs clairs pour améliorer vos performances. Vous identifiez les points faibles et agissez plus vite.</p>
-          <ul class="ticks"><li>Non-conformités : repérez les anomalies récurrentes ou mal traitées</li><li>Tâches : identifiez les zones où les actions HACCP sont délaissées</li><li>Fournisseurs : suivez leur fiabilité et anticipez les problèmes de qualité de service</li></ul></div>
-        <div class="mod-v"><img src="assets/img/explore.jpg" alt="Module Eezytrace Explore" loading="lazy" width="1134" height="814"></div>
-      </div>
-      <div class="mod" role="tabpanel" id="audits" aria-labelledby="t-audits" hidden>
-        <div><h3>Module Audit HACCP &amp; Qualité</h3><p>Créez vos grilles d'audit, réalisez vos inspections terrain, suivez vos plans d'action et générez des rapports exploitables, le tout dans un module intégré à votre application HACCP.</p>
-          <ul class="ticks"><li>Définissez vos chapitres, thèmes, questions et types de réponses</li><li>Ajuster les pondérations pour refléter vos points critiques</li><li>Organisez votre parc de sites ou d'unités à auditer</li></ul></div>
-        <div class="mod-v"><img src="assets/img/audit.jpg" alt="Module Audit Eezytrace" loading="lazy" width="1134" height="814"></div>
-      </div>
-      <div class="mod" role="tabpanel" id="academy" aria-labelledby="t-academy" hidden>
-        <div><h3>Eezytrace Academy : formez plus vite, gagnez en sérénité</h3><p>Maîtriser les outils du quotidien est la première étape pour garantir rigueur et sérénité. Eezytrace Academy répond à ce besoin avec une plateforme de formation en ligne intégrée, pensée pour rendre vos équipes immédiatement opérationnelles, quelle que soit leur ancienneté ou leur fonction.</p>
-          <ul class="ticks"><li>Formation 100% en ligne, en accès illimité</li><li>Modules courts, pratiques et conçus pour ancrer les bons réflexes</li><li>Certificat individuel délivré à la fin du parcours</li></ul></div>
-        <div class="mod-v"><img src="assets/img/academy.jpg" alt="Eezytrace Academy" loading="lazy" width="1134" height="814"></div>
-      </div>
-    </div>
+    <div class="ft-tg"><a class="ft-t on" href="#toutes"><span class="ft-ti"><svg class="ico" aria-hidden="true"><use href="#clipboard"/></svg></span><b>Vos équipes sont guidées</b><span>Des autocontrôles pas à pas et des étiquettes vérifiées par IA.</span><em>Voir les fonctionnalités →</em></a><a class="ft-t" href="#toutes"><span class="ft-ti"><svg class="ico" aria-hidden="true"><use href="#search"/></svg></span><b>Vos audits sur tablette</b><span>Vos audits et vos plans d'action, depuis la tablette.</span></a><a class="ft-t" href="#toutes"><span class="ft-ti"><svg class="ico" aria-hidden="true"><use href="#plug"/></svg></span><b>Vos outils connectés</b><span>GPAO, capteurs IoT, imprimantes : zéro double saisie.</span></a><a class="ft-t" href="#toutes"><span class="ft-ti"><svg class="ico" aria-hidden="true"><use href="#gauge"/></svg></span><b>Vos risques en un clic</b><span>Des tableaux de bord multisites pour repérer vos sites à risque.</span></a><a class="ft-t" href="#toutes"><span class="ft-ti"><svg class="ico" aria-hidden="true"><use href="#layers"/></svg></span><b>Vos données circulent</b><span>Données centralisées, exports automatiques et APIs ouvertes.</span></a><a class="ft-t" href="#toutes"><span class="ft-ti"><svg class="ico" aria-hidden="true"><use href="#users"/></svg></span><b>Vous n'êtes jamais seuls</b><span>Un CSM dédié et la formation via Eezytrace Academy.</span></a></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap pms">
-    <div><span class="kicker"><i></i>Paramétrage sur-mesure</span><h2>Eezytrace s'adapte à votre entreprise, pas l'inverse.</h2>
-      <p class="lead">Chaque autocontrôle à réaliser est personnalisé pour vous : donnée à saisir (liste, quantité, température, poids, date, OK/KO, photos...), enchainement des écrans, fréquence souhaitée...</p>
-      <div class="pms-f"><div><b>100+</b><span>Plus de 100 types d'autocontrôles personnalisables.</span></div><div><b>6 semaines</b><span>Eezytrace est opérationnelle en moins de 6 semaines, paramétrage sur-mesure inclus.</span></div></div></div>
-    <div class="lib">
-      <span>Autocontrôles</span><span>Traçabilité</span><span>Relevés de température</span><span>Contrôle à réception</span><span>Plan de nettoyage et désinfection</span><span>Liaisons froides et chaudes</span><span>Fonctionnalités illimitées</span>
-    </div>
-  </div>
-</section>
-
-<section class="band tint" id="integrations">
+<section class="band tint" id="toutes">
   <div class="wrap">
-    <div class="sec-head c"><span class="kicker"><i></i>API &amp; Intégrations</span><h2>Connectez Eezytrace à vos outils sans tout reconstruire</h2><p class="lead">Synchronisez vos données entre Eezytrace et votre système d'information. Zéro double saisie, zéro shadow IT, une donnée centralisée et fiable pour toute l'organisation.</p></div>
-    <div class="hub">
-      <div class="hub-col">
-        <div class="hub-c"><h4>Capteurs de température</h4><p>JRI, Holifresh, MyDevices, Sigfox, SOPAC...</p></div>
-        <div class="hub-c"><h4>Thermomètres</h4><p>ETI, Cooper Atkins, Testo...</p></div>
-        <div class="hub-c"><h4>Imprimantes d'étiquettes</h4><p>Brother...</p></div>
-      </div>
-      <div class="hub-mid"><div class="hub-core"><img src="assets/eezytrace-logo.png" alt="Eezytrace"></div></div>
-      <div class="hub-col">
-        <div class="hub-c"><h4>Logiciels métiers</h4><p>Inpulse, Easylis, Adoria, Fullsoon...</p></div>
-        <div class="hub-c"><h4>Partenaires d'audit et de laboratoire</h4><p>SGS, NSF...</p></div>
-        <div class="hub-c"><h4>Tablettes et smartphones Samsung</h4><p>Tablettes et smartphones Samsung sont aussi pris en charge.</p></div>
-      </div>
-    </div>
+    <div class="ft-hd"><div><h2>Toutes les fonctionnalités et modules</h2><p class="ft-cat"><svg class="ico" aria-hidden="true"><use href="#clipboard"/></svg>Vos outils d'autocontrôle <span id="ftn">26</span></p></div>
+      <label class="ft-s"><svg class="ico" aria-hidden="true"><use href="#search"/></svg><input type="search" id="fts" placeholder="Rechercher une fonctionnalité" aria-label="Rechercher une fonctionnalité"></label></div>
+    <div class="ft-g" id="ftg"><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#users"/></svg></span><h3>Pointage des convives</h3><p>Le suivi de fréquentation est intégré à l'application, sans outil supplémentaire.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#bell"/></svg></span><h3>Déclaration de non-conformité</h3><p>Une non-conformité se déclare en quelques secondes depuis le terrain, avec photo et commentaire.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg></span><h3>Zones identifiées par photo</h3><p>Vos zones et surfaces sont illustrées pour éviter toute ambiguïté sur ce qui doit être nettoyé.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#video"/></svg></span><h3>Protocoles accessibles au poste</h3><p>Le protocole de nettoyage et désinfection est consultable en un geste, en PDF ou en vidéo, sur le lieu de travail.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#spray"/></svg></span><h3>Plans de nettoyage guidés</h3><p>Chaque zone et surface est déclarée avec sa fréquence attendue. Ce qui n'a pas été fait se voit immédiatement.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#leaf"/></svg></span><h3>Allergènes et valeurs nutritionnelles</h3><p>Les mentions obligatoires sont portées sur l'étiquette à partir de la fiche produit.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#search"/></svg></span><h3>Reconnaissance d'étiquettes par IA</h3><p>La photo de l'étiquette est lue automatiquement. Les informations produit sont extraites sans saisie manuelle.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#tag"/></svg></span><h3>Numéros de lot générés</h3><p>Les lots de production sont numérotés automatiquement, sans ressaisie ni risque de doublon.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#calendar"/></svg></span><h3>Suivi des dates en rayon</h3><p>Les contrôles de dates en linéaire sont digitalisés, avec relevé des retraits et des démarques.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#clock"/></svg></span><h3>Gestion des DLC</h3><p>Les dates limites sont calculées et suivies par produit, avec alerte à l'approche de l'échéance.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#layers"/></svg></span><h3>Traçabilité par ingrédient</h3><p>La traçabilité descend au niveau de l'ingrédient, pas seulement du produit fini.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#printer"/></svg></span><h3>Traçabilité par scan de code-barres</h3><p>Vos équipes scannent le produit, les données remontent seules. EAN8, EAN13, EAN128 et poids-prix variable pris en charge.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#flame"/></svg></span><h3>Contrôle des huiles de friture</h3><p>Le suivi de la qualité des bains est intégré aux autocontrôles, avec alerte au seuil de remplacement.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#bell"/></svg></span><h3>Alerte sonore de fin de cycle</h3><p>Un signal sonore avertit vos équipes en fin de cycle. Le contrôle n'est pas oublié.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#thermo"/></svg></span><h3>Remise en température assistée</h3><p>Les températures et durées sont contrôlées à chaque étape de la remise en température.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#snow"/></svg></span><h3>Refroidissement rapide assisté</h3><p>Le cycle est suivi pas à pas avec relevés aux étapes clés. La conformité de la cellule est démontrable.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#key"/></svg></span><h3>Identification de l'opérateur</h3><p>Chaque saisie est rattachée à son auteur par code d'accès. Vous savez qui a fait quoi, et quand.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#gauge"/></svg></span><h3>Seuils et calculs automatiques</h3><p>Les valeurs attendues sont contrôlées à la saisie. Hors seuil, la non-conformité est déclenchée sans intervention.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#offline"/></svg></span><h3>Saisie hors connexion</h3><p>Vos équipes continuent de saisir même sans réseau. Les données remontent automatiquement dès que la connexion revient.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#chart"/></svg></span><h3>Historique consultable et filtrable</h3><p>Tous les enregistrements restent accessibles depuis la tablette comme depuis l'Espace Manager, avec des filtres avancés.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#play"/></svg></span><h3>Aide contextuelle en vidéo</h3><p>Le mode opératoire est accessible depuis l'écran de saisie. Vos équipes trouvent la réponse sans quitter leur poste.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#check"/></svg></span><h3>Validation par signature</h3><p>Les enregistrements sensibles se clôturent par une signature à l'écran, avec identification de l'opérateur.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#phone"/></svg></span><h3>Preuve par photo, audio ou commentaire</h3><p>Un contrôle peut exiger une photo, un message vocal ou une note libre. La preuve est horodatée et rattachée à l'enregistrement.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#calendar"/></svg></span><h3>Fréquences de contrôle paramétrables</h3><p>Vous définissez la périodicité attendue de chaque contrôle, site par site. La plateforme calcule ce qui est dû et ce qui est en retard.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg></span><h3>Tâches à faire et rappels automatiques</h3><p>Ce qui reste à réaliser s'affiche sur la tablette. Les relances partent par email ou SMS tant que la tâche n'est pas faite.</p></article><article class="ft-c"><span class="ft-ci"><svg class="ico" aria-hidden="true"><use href="#clipboard"/></svg></span><h3>Autocontrôles guidés étape par étape</h3><p>Vos équipes suivent un parcours de saisie balisé. Rien ne s'oublie, même avec du personnel nouveau.</p></article></div>
   </div>
 </section>
 
-<section class="band navy" id="dsi">
-  <div class="wrap">
-    <div class="sec-head"><span class="kicker"><i></i>Sécurité</span><h2>Ne vous souciez plus de la sauvegarde des données.</h2><p class="lead">La connexion internet fonctionne ? Eezytrace s'occupe de synchroniser et sécuriser automatiquement vos données.</p></div>
-    <div class="dsi">
-      <div class="card"><h3>Hébergement</h3><p>EEWORX gère le stockage et la sécurité des données via Google Cloud Platform dans leur Data Center en Belgique.</p></div>
-      <div class="card"><h3>API</h3><p>Notre API permet de transférer automatiquement les données d'Eezytrace dans votre Système d'Information.</p></div>
-      <div class="card"><h3>Profils utilisateurs</h3><p>Les profils sont créés sur-mesure, en fonction de vos besoins. L'objectif est d'afficher uniquement ce dont chaque utilisateur a besoin.</p></div>
-      <div class="card"><h3>Synchronisation automatique des données</h3><p>La connexion internet est défaillante ? Keep calm and trust Eezytrace. La solution fonctionne 100% offline. Y compris pour les objets connectés.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap g2" style="align-items:center;gap:clamp(32px,5vw,72px)">
-    <div><span class="kicker"><i></i>Accompagnement</span><h2>Vous allez adorer votre projet digital</h2><p class="lead">Vous êtes accompagné à chaque étape, de la personnalisation initiale de la solution, jusqu'aux déploiements puis aux évolutions de vos pratiques.</p></div>
-    <ul class="ticks" style="font-size:1.05rem">
-      <li>Un Customer Success Manager vous est dédié pour vous accompagner dans la digitalisation de vos procédures, le déploiement de la solution, et pendant toute la vie du contrat.</li>
-      <li>Sur site, à distance, avec des vidéos... Nous formons vos utilisateurs ou vos formateurs, en fonction des habitudes de votre entreprise.</li>
-      <li>Déploiement de sites pilotes puis déploiement à grande échelle.</li>
-    </ul>
-  </div>
+<section class="band" style="padding-bottom:0">
+  <div class="wrap"><div class="ft-ct"><div><h3>Contactez-nous</h3><p>Vous souhaitez découvrir comment Eezytrace peut s'adapter à votre PMS ?</p></div><a class="btn btn-o" href="demo.html">Nous contacter</a></div></div>
 </section>
 
 <section class="band" style="padding-top:0">
@@ -254,12 +199,7 @@
 </section>
 
 <script src="assets/site.js"></script>
-<script>
-{
-  const box = document.querySelector('.tour-box'), ids = ['terrain', 'manager', 'score', 'explore', 'audits', 'academy'];
-  const go = () => { const i = ids.indexOf(location.hash.slice(1)); if (i > -1) { box._set(i); document.getElementById('visite').scrollIntoView() } };
-  addEventListener('hashchange', go); go();
-}
-</script>
+<script>(function(){var q=document.getElementById('fts'),cs=[].slice.call(document.querySelectorAll('.ft-c')),n=document.getElementById('ftn');function N(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+q.addEventListener('input',function(){var v=N(q.value),k=0;cs.forEach(function(c){var ok=!v||N(c.textContent).indexOf(v)>-1;c.hidden=!ok;if(ok)k++});n.textContent=k})})();</script>
 </body>
 </html>
