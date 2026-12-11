@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réserver une démo · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.dh{background:var(--navy);padding:clamp(48px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.dh-g{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,64px);align-items:start}
+.dh-l{color:#c8d6e3;padding-top:12px}
+.dh-l h1{color:#fff;font-size:clamp(2.2rem,4.4vw,3.5rem)}
+.dh-l .lead{color:#c8d6e3}
+.dh-l .ticks{margin:28px 0}
+.dh-l .ticks li{color:#e6eef5}
+.dh-l .ticks li::before{background-color:#123a55}
+.rate{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--navy2);border:1px solid var(--line-d);font-size:.92rem}
+.rate b{flex:none;font:800 1.5rem var(--disp);color:#fff}
+@media(max-width:960px){.dh-g{grid-template-columns:minmax(0,1fr)}}
+
+.bk{background:#fff;border-radius:28px;box-shadow:var(--sh2);overflow:hidden;color:var(--body)}
+.bk-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 28px;border-bottom:1px solid var(--line)}
+.bk-h h2{font-size:1.25rem;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--mute)}
+.meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.meta .ico{width:18px;height:18px;color:var(--cyan-d)}
+.steps{display:flex;gap:6px;padding:14px 28px;background:var(--soft);border-bottom:1px solid var(--line);font-size:.86rem;flex-wrap:wrap}
+.steps span{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-weight:500}
+.steps span i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e3eaf0;font:700 .75rem var(--disp);font-style:normal;color:var(--body)}
+.steps span.on{color:var(--ink);font-weight:600}
+.steps span.on i{background:var(--cyan);color:var(--navy)}
+.steps span.done i{background:var(--ok);color:#fff}
+.steps span+span::before{content:"";width:18px;height:1.5px;background:var(--line);margin-right:2px}
+
+.cal-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13.5rem);min-height:430px}
+.cal{padding:22px 24px 24px}
+.cal-n{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-n b{font:800 1.12rem var(--disp);color:var(--ink);text-transform:capitalize}
+.cal-n button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.cal-n button:disabled{opacity:.35;cursor:default}
+.cal-n .ico{width:18px;height:18px;stroke-width:2.4}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dow span{font:600 .78rem var(--text);color:var(--mute);padding:6px 0}
+.days button,.days span{aspect-ratio:1;max-height:52px;border-radius:12px;border:0;background:none;font:600 .98rem var(--text);color:#b3c0cc;display:grid;place-items:center;position:relative;font-variant-numeric:tabular-nums}
+.days button{color:var(--ink);background:var(--cyan-l);cursor:pointer;transition:background .15s}
+.days button::after{content:"";position:absolute;bottom:7px;width:5px;height:5px;border-radius:50%;background:var(--cyan-d)}
+.days button:hover{background:var(--cyan-m)}
+.days button[aria-pressed=true]{background:var(--navy);color:#fff}
+.days button[aria-pressed=true]::after{background:var(--cyan)}
+.days .today{box-shadow:inset 0 0 0 1.5px #c9d5df}
+.tz{margin:14px 0 0;font-size:.84rem;color:var(--mute);display:flex;gap:6px;align-items:center}
+.tz .ico{width:16px;height:16px}
+.sl{border-left:1px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:8px;max-height:470px;overflow-y:auto}
+.sl h3{font-size:.98rem;margin:0 0 6px;text-transform:capitalize}
+.sl button{min-height:46px;border-radius:12px;border:1.5px solid var(--cyan);background:#fff;color:var(--cyan-d);font:700 .98rem var(--disp);cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums}
+.sl button:hover{background:var(--cyan-l)}
+.sl .pick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sl .pick button:first-child{background:var(--navy);border-color:var(--navy);color:#fff}
+.sl .pick button:last-child{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+.sl .empty{color:var(--mute);font-size:.92rem;margin:auto 0;text-align:center}
+@media(max-width:720px){.cal-g{grid-template-columns:minmax(0,1fr)}.sl{border-left:0;border-top:1px solid var(--line);max-height:none}.sl .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));gap:8px}}
+
+.frm{padding:24px 28px 28px;display:grid;gap:16px}
+.recap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:var(--cyan-l);color:#075c72;font-weight:600}
+.recap b{color:var(--navy)}
+.recap button{border:0;background:none;font:700 .92rem var(--text);color:var(--cyan-d);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}}
+.fl{display:grid;gap:6px}
+.fl label{font:600 .9rem var(--text);color:var(--ink)}
+.fl label em{font-style:normal;color:var(--mute);font-weight:400}
+.fl input,.fl select,.fl textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid #cfdae3;background:#fff;font:16px var(--text);color:var(--ink)}
+.fl textarea{min-height:84px;resize:vertical}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 4px rgba(20,180,216,.18)}
+.fl .err{display:none;color:#b42328;font-size:.84rem}
+.fl.bad input{border-color:#e0464b}
+.fl.bad .err{display:block}
+.consent{font-size:.82rem;color:var(--mute);margin:0}
+.ok-v{padding:40px 28px 32px;display:grid;justify-items:center;text-align:center;gap:10px}
+.ok-v .tick{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.ok-v .tick .ico{width:38px;height:38px;stroke-width:2.6}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.ok-v h2{font-size:1.7rem;margin:10px 0 0}
+.ok-card{width:min(440px,100%);margin-top:12px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);text-align:left;display:grid;gap:10px}
+.ok-card div{display:flex;gap:12px;align-items:center;font-size:.95rem}
+.ok-card .ico{color:var(--cyan-d)}
+.sim-n{margin-top:14px;padding:10px 14px;border-radius:12px;background:#fdf1dc;color:#7a4a00;font-size:.86rem}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.how .card h3{display:flex;align-items:center;gap:12px}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="demo">
+
+<section class="dh">
+  <div class="wrap dh-g">
+    <div class="dh-l">
+      <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Réserver une démo</span></nav>
+      <h1>Choisissez votre créneau. Nous préparons la démo.</h1>
+      <p class="lead">Pas d'échange de mails pour caler une date : le rendez-vous est confirmé tout de suite.</p>
+      <ul class="ticks">
+        <li>30 minutes en visio avec un expert Eezytrace</li>
+        <li>Une démo sur votre contexte : secteur, nombre de sites, outils actuels</li>
+        <li>Le calcul du temps que votre réseau peut libérer</li>
+        <li>Sans engagement</li>
+      </ul>
+      <div class="rate"><b>4,8/5</b><span>Note donnée par nos clients à notre équipe pour sa réactivité et sa pédagogie</span></div>
+    </div>
+
+    <div class="bk" id="bk">
+      <div class="bk-h"><h2>Démo Eezytrace</h2><div class="meta"><span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg>30 min</span><span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#video"/></svg>Visio</span><span><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#check"/></svg>Gratuit, sans engagement</span></div></div>
+      <div class="steps" aria-hidden="true"><span id="st1" class="on"><i>1</i>Créneau</span><span id="st2"><i>2</i>Vos informations</span><span id="st3"><i>3</i>Confirmation</span></div>
+
+      <div id="v1" class="cal-g">
+        <div class="cal">
+          <div class="cal-n"><button type="button" id="prev" aria-label="Mois précédent"><svg class="ico"><use href="assets/icons.svg#chev-l"/></svg></button><b id="month" aria-live="polite"></b><button type="button" id="next" aria-label="Mois suivant"><svg class="ico"><use href="assets/icons.svg#chev-r"/></svg></button></div>
+          <div class="dow" aria-hidden="true"><span>lun.</span><span>mar.</span><span>mer.</span><span>jeu.</span><span>ven.</span><span>sam.</span><span>dim.</span></div>
+          <div class="days" id="days"></div>
+          <p class="tz"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#globe"/></svg>Heure de Paris</p>
+        </div>
+        <div class="sl" id="sl"></div>
+      </div>
+
+      <form id="v2" class="frm" hidden novalidate>
+        <div class="recap"><span>Votre démo : <b id="rc"></b></span><button type="button" id="back">Modifier</button></div>
+        <div class="f2">
+          <div class="fl"><label for="fn">Prénom</label><input id="fn" name="fn" autocomplete="given-name" required><span class="err">Indiquez votre prénom.</span></div>
+          <div class="fl"><label for="ln">Nom</label><input id="ln" name="ln" autocomplete="family-name" required><span class="err">Indiquez votre nom.</span></div>
+        </div>
+        <div class="fl"><label for="em">Email professionnel</label><input id="em" name="em" type="email" autocomplete="email" required><span class="err" id="em-err">Indiquez une adresse email professionnelle valide.</span></div>
+        <div class="f2">
+          <div class="fl"><label for="co">Entreprise</label><input id="co" name="co" autocomplete="organization" required><span class="err">Indiquez votre entreprise.</span></div>
+          <div class="fl"><label for="ns">Nombre de sites</label><input id="ns" name="ns" type="number" min="1" inputmode="numeric" required><span class="err">Indiquez un nombre de sites.</span></div>
+        </div>
+        <div class="f2">
+          <div class="fl"><label for="ro">Votre fonction</label><select id="ro" name="ro"><option>Direction générale</option><option selected>Qualité, hygiène, sécurité alimentaire</option><option>Opérations</option><option>DSI</option><option>Achats</option><option>Autre</option></select></div>
+          <div class="fl"><label for="se">Secteur</label><select id="se" name="se"><option>Restauration collective</option><option>Restauration commerciale</option><option>Voyage et loisirs</option><option>Hôtellerie</option><option>Distribution, stations-service</option><option>Métiers de bouche, industrie</option></select></div>
+        </div>
+        <div class="fl"><label for="cc">Inviter des collègues <em>(facultatif)</em></label><input id="cc" name="cc" placeholder="adresses séparées par des virgules"></div>
+        <div class="fl"><label for="ms">Ce que vous voulez voir en priorité <em>(facultatif)</em></label><textarea id="ms" name="ms"></textarea></div>
+        <p class="consent">Vos informations servent uniquement à préparer et organiser cette démonstration.</p>
+        <button class="btn btn-p" type="submit" style="width:100%">Confirmer ma démo</button>
+      </form>
+
+      <div id="v3" class="ok-v" hidden aria-live="polite">
+        <span class="tick"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#check"/></svg></span>
+        <h2>C'est confirmé, <span id="ok-n"></span></h2>
+        <p style="margin:0;max-width:34em">Votre invitation part vers <b id="ok-e" style="color:var(--ink)"></b>, avec le lien de la visio.</p>
+        <div class="ok-card">
+          <div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#calendar"/></svg><b id="ok-d" style="color:var(--ink)"></b></div>
+          <div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#video"/></svg>30 minutes en visio avec un expert Eezytrace</div>
+          <div><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#building"/></svg><span id="ok-c"></span></div>
+        </div>
+        <p class="sim-n">Simulation : dans cette maquette, rien n'est envoyé ni enregistré.</p>
+        <button class="btn btn-o" type="button" id="again" style="margin-top:6px">Recommencer la démonstration</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(24px,3vw,40px)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Comment se passe votre démo</h2></div>
+    <div class="how">
+      <div class="card"><h3><span class="badge" style="margin:0"><svg class="ico"><use href="assets/icons.svg#clipboard"/></svg></span>Avant</h3><p>Nous lisons vos réponses et préparons la démo avec les autocontrôles de votre secteur et la taille de votre réseau.</p></div>
+      <div class="card"><h3><span class="badge" style="margin:0"><svg class="ico"><use href="assets/icons.svg#video"/></svg></span>Pendant</h3><p>30 minutes pour voir l'application terrain, l'Espace Manager et le Score sur des cas proches des vôtres, et poser vos questions.</p></div>
+      <div class="card"><h3><span class="badge" style="margin:0"><svg class="ico"><use href="assets/icons.svg#mail"/></svg></span>Après</h3><p>Une proposition adaptée à votre réseau, et votre calcul de temps libéré, vérifié sur vos chiffres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="faq">
+      <details open><summary>La démo est-elle payante ?</summary><p>Non. Elle est gratuite et sans engagement.</p></details>
+      <details><summary>Puis-je inviter des collègues ?</summary><p>Oui, ajoutez leurs adresses dans le formulaire : ils reçoivent la même invitation. Direction, qualité, opérations ou DSI : la démo s'adapte aux personnes présentes.</p></details>
+      <details><summary>Le créneau ne me convient plus ?</summary><p>L'invitation contient un lien pour le déplacer ou l'annuler, en un clic.</p></details>
+    </div>
+  </div>
+</section>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const DAYS = 45, HOL = ['2026-12-25', '2027-01-01', '2027-04-05', '2027-05-01', '2027-05-08', '2027-05-13', '2027-05-24'];
+  const BASE = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00'];
+  const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const last = new Date(today); last.setDate(last.getDate() + DAYS);
+  const open = d => d > today && d <= last && d.getDay() % 6 !== 0 && !HOL.includes(key(d));
+  const slotsOf = d => { let s = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate(); const r = () => (s = s * 16807 % 2147483647) / 2147483647; return BASE.filter(() => r() > .42) };
+  const longD = d => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  let view = new Date(today.getFullYear(), today.getMonth(), 1), day = null, time = null;
+  const m = location.hash.match(/^#(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) { const d = new Date(+m[1], +m[2] - 1, +m[3]); if (open(d)) { day = d; view = new Date(d.getFullYear(), d.getMonth(), 1) } }
+  if (!day) { const d = new Date(today); do d.setDate(d.getDate() + 1); while (!open(d)); day = d; view = new Date(d.getFullYear(), d.getMonth(), 1) }
+
+  const drawCal = () => {
+    $('month').textContent = view.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    $('prev').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+    $('next').disabled = new Date(view.getFullYear(), view.getMonth() + 1, 1) > last;
+    const pad = (view.getDay() + 6) % 7, n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    let h = '<span></span>'.repeat(pad);
+    for (let i = 1; i <= n; i++) {
+      const d = new Date(view.getFullYear(), view.getMonth(), i), t = d.getTime() === today.getTime() ? ' today' : '';
+      h += open(d) && slotsOf(d).length
+        ? '<button type="button" class="' + t.trim() + '" data-k="' + key(d) + '" aria-pressed="' + (day && key(day) === key(d)) + '" aria-label="' + longD(d) + ', ' + slotsOf(d).length + ' créneaux">' + i + '</button>'
+        : '<span class="' + t.trim() + '" aria-hidden="true">' + i + '</span>';
+    }
+    $('days').innerHTML = h;
+  };
+  const drawSlots = () => {
+    if (!day) { $('sl').innerHTML = '<p class="empty">Choisissez un jour pour voir les créneaux.</p>'; return }
+    $('sl').innerHTML = '<h3>' + longD(day) + '</h3><div class="times" style="display:grid;gap:8px">' + slotsOf(day).map(t => t === time
+      ? '<div class="pick"><button type="button" disabled>' + t + '</button><button type="button" id="go">Suivant</button></div>'
+      : '<button type="button" data-t="' + t + '">' + t + '</button>').join('') + '</div>';
+  };
+  const step = n => {
+    [1, 2, 3].forEach(i => { $('v' + i).hidden = i !== n; $('st' + i).className = i === n ? 'on' : i < n ? 'done' : '' });
+    if (n > 1) $('bk').scrollIntoView({ block: 'nearest' });
+  };
+
+  $('prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); drawCal() };
+  $('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); drawCal() };
+  $('days').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [y, mo, d] = b.dataset.k.split('-'); day = new Date(+y, mo - 1, +d); time = null; drawCal(); drawSlots(); if (matchMedia('(max-width:720px)').matches) $('sl').scrollIntoView({ behavior: EZ.reduce ? 'auto' : 'smooth', block: 'start' }) };
+  $('sl').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'go') { $('rc').textContent = longD(day) + ' à ' + time.replace(':', ' h '); step(2); $('fn').focus(); return }
+    if (b.dataset.t) { time = b.dataset.t; drawSlots(); $('go').focus() }
+  };
+  $('back').onclick = () => step(1);
+
+  try { const s = JSON.parse(sessionStorage.getItem('ez-sim') || 'null'); if (s && s.sites) $('ns').value = s.sites } catch (e) {}
+  try { const p = sessionStorage.getItem('ez-plan'); if (p) $('ms').value = 'Offre envisagée : ' + p } catch (e) {}
+
+  const FREE = /@(gmail|googlemail|hotmail|outlook|live|yahoo|icloud|me|orange|free|sfr|laposte|wanadoo|aol|proton|protonmail)\./i;
+  const check = el => {
+    const v = el.value.trim(); let ok = !!v;
+    if (el.id === 'em') { ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) && !FREE.test(v); $('em-err').textContent = FREE.test(v) ? 'Utilisez votre adresse professionnelle, pas une adresse personnelle.' : 'Indiquez une adresse email professionnelle valide.' }
+    if (el.id === 'ns') ok = +v >= 1;
+    el.closest('.fl').classList.toggle('bad', !ok); return ok;
+  };
+  const req = ['fn', 'ln', 'em', 'co', 'ns'].map($);
+  req.forEach(el => el.addEventListener('blur', () => { if (el.value) check(el) }));
+  $('v2').addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = req.filter(el => !check(el));
+    if (bad.length) { bad[0].focus(); return }
+    $('ok-n').textContent = $('fn').value.trim();
+    $('ok-e').textContent = $('em').value.trim();
+    $('ok-d').textContent = longD(day).replace(/^./, c => c.toUpperCase()) + ' à ' + time.replace(':', ' h ');
+    $('ok-c').textContent = $('co').value.trim() + ' · ' + $('ns').value + ' site' + (+$('ns').value > 1 ? 's' : '');
+    step(3);
+  });
+  $('again').onclick = () => { time = null; $('v2').reset(); drawSlots(); step(1) };
+
+  drawCal(); drawSlots();
+}
+</script>
+</body>
+</html>

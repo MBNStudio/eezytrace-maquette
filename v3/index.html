@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette Eezytrace</title>
+<meta name="claude:search" content="Maquette de refonte du site d'Eezytrace, plateforme de pilotage de la sécurité alimentaire HACCP pour les réseaux de restauration multi-sites. Six pages navigables : accueil, plateforme, secteur restauration collective, offres, étude de cas Areas et réservation de démo avec calendrier. Vidéo en accueil entourée d'un anneau de fonctionnalités, images produit, simulateur de temps libéré.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/product.css">
+<link rel="stylesheet" href="assets/hero.css">
+<style>
+.lband{background:#fff;padding:clamp(36px,4.5vw,52px) 0;border-bottom:1px solid var(--line)}
+.lband p{text-align:center;color:var(--mute);margin:0 0 28px}
+.lband p b{color:var(--ink)}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marq-t{display:flex;width:max-content;animation:marq 48s linear infinite}
+.marq:hover .marq-t{animation-play-state:paused}
+.marq-g{display:flex;align-items:center;gap:clamp(40px,5vw,72px);padding-right:clamp(40px,5vw,72px)}
+.marq img{width:auto;max-width:180px;object-fit:contain;flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marq{-webkit-mask-image:none;mask-image:none}.marq-t{width:auto;animation:none}.marq-g{flex-wrap:wrap;justify-content:center;gap:28px 48px;padding:0 24px}.marq-g[aria-hidden]{display:none}}
+.trust{background:var(--navy);padding:8px 0 clamp(56px,7vw,88px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,5vw,56px)}
+.figs div{padding:28px 24px 0;border-left:1px solid var(--line-d)}
+.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font:800 clamp(2.2rem,4vw,3.3rem)/1 var(--disp);color:#fff;letter-spacing:-.03em;white-space:nowrap}
+.figs span{display:block;margin-top:10px;color:#a9bccf;font-size:.98rem}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0;padding-left:0}}
+
+.flow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.flow [role=tablist]{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;text-align:left;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;position:relative;overflow:hidden}
+.step .badge{margin:0}
+.step .h{display:block;font:700 1.2rem/1.25 var(--disp);color:var(--ink);letter-spacing:-.01em;margin:2px 0 6px}
+.step .p{display:block;font-size:.97rem}
+.step[aria-selected=true]{border-color:var(--ink);box-shadow:var(--sh)}
+.step[aria-selected=true]::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--cyan);animation:prog 5.5s linear forwards}
+[data-user] .step::after{display:none}
+@keyframes prog{from{width:0}to{width:100%}}
+.flow-v{background:var(--navy);border-radius:28px;padding:clamp(14px,2vw,22px);display:grid;place-items:center;position:relative;overflow:hidden}
+.flow-v .shot{display:block;width:100%;height:auto;aspect-ratio:1134/814;object-fit:cover;border-radius:18px}
+.flow-v::before{content:"";position:absolute;inset:auto -20% -50% -20%;height:80%;background:radial-gradient(closest-side,rgba(20,180,216,.35),transparent)}
+.flow-v [role=tabpanel]{position:relative;width:100%;display:grid;place-items:center}
+.flow-v [role=tabpanel]:not([hidden]){animation:slin .5s ease-out}
+.alert-c{width:min(380px,100%);display:grid;gap:12px}
+.alert-c .toast{position:static;width:auto}
+.assign{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#123a55;color:#dce6ef;font-size:.86rem}
+.assign .av{width:34px;height:34px;font-size:.8rem}
+.score-c{width:min(420px,100%);background:#fff;border-radius:20px;padding:22px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}}
+
+.roles [role=tablist]{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-bottom:32px}
+.roles [role=tab]{min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:transparent;font:600 .98rem var(--text);color:var(--body);cursor:pointer}
+.roles [role=tab][aria-selected=true]{background:var(--ink);color:#fff}
+.role{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4vw,52px)}
+.role h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:800;margin-bottom:14px}
+.role-p{background:var(--navy);border-radius:20px;padding:28px;color:#c8d6e3;display:grid;align-content:space-between;gap:20px}
+.role-p strong{display:block;font:800 clamp(2.6rem,4.5vw,3.6rem)/1 var(--disp);color:#fff;letter-spacing:-.03em}
+.role-p blockquote{margin:0;font:600 1.08rem/1.5 var(--disp);color:#fff}
+.role-p small{color:#8ea4b9;font-size:.86rem}
+@media(max-width:860px){.role{grid-template-columns:minmax(0,1fr)}}
+
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:stretch}
+.sim-in{display:grid;gap:26px;align-content:center}
+.rng label{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:#fff;margin-bottom:10px}
+.rng output{font:800 1.15rem var(--disp);color:var(--cyan);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rng input{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.rng input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--cyan) var(--p,50%),#24496a var(--p,50%))}
+.rng input::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--cyan) var(--p,50%),#24496a var(--p,50%))}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:6px solid var(--cyan);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.rng input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid var(--cyan)}
+.rng small{display:flex;justify-content:space-between;color:#7f97ad;font-size:.8rem}
+.sim-out{background:#fff;border-radius:28px;padding:clamp(28px,4vw,44px);color:var(--body);display:grid;gap:6px;align-content:center}
+.sim-out .big{font:800 clamp(2.6rem,5.4vw,4.4rem)/1 var(--disp);color:var(--ink);letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim-out .mid{font:800 clamp(1.6rem,2.8vw,2.2rem)/1.1 var(--disp);color:var(--cyan-d);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim-out .calc{margin:18px 0 22px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:.92rem;font-variant-numeric:tabular-nums}
+.sim-out .calc b{color:var(--ink)}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+
+.res{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.res span{font:700 .85rem var(--disp);padding:7px 12px;border-radius:10px;background:var(--cyan-l);color:#075c72}
+.q-card{display:grid;gap:22px;align-content:space-between}
+.q-card .brand{display:flex;align-items:center;gap:12px;height:64px;font:700 1rem var(--disp);color:var(--mute)}
+.q-card .brand img{width:auto;max-width:170px}
+
+.sect a.card{display:grid;gap:4px;padding:24px}
+.sect .badge{margin-bottom:12px}
+.sect h3{font-size:1.08rem;margin:0}
+.sect p{font-size:.92rem;margin:0;color:var(--mute)}
+
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.why>div{border-top:2px solid var(--ink);padding-top:22px}
+.why strong{display:block;font:800 2.4rem/1 var(--disp);color:var(--cyan-d);letter-spacing:-.03em;margin-bottom:14px}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+
+.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.slots a{display:grid;gap:2px;min-width:116px;padding:12px 16px;border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;font-size:.82rem;box-shadow:0 10px 24px -14px rgba(5,18,32,.6);transition:transform .2s}
+.slots a:hover{transform:translateY(-2px)}
+.slots a b{font:800 1.1rem var(--disp)}
+.slots a.all{background:var(--navy);color:#fff;place-content:center}
+@media(max-width:760px){.slots{justify-content:flex-start}}
+</style>
+</head>
+<body data-page="home">
+
+<section class="hx" aria-label="Eezytrace">
+  <div class="wrap">
+    <div class="hx-m">
+      <h1>Pilotez votre sécurité alimentaire. <span>Protégez votre marque.</span></h1>
+      <p class="sub">La qualité de tous vos sites, sous contrôle et en temps réel. Du relevé en cuisine à la décision au siège, sur une seule plateforme.</p>
+      <div class="row"><a class="btn btn-d" href="demo.html">Choisir un créneau de démo</a><a class="btn btn-o" href="plateforme.html">Voir la plateforme</a></div>
+      <div class="proof"><span><b>60 000 utilisateurs</b> de la restauration</span><img src="assets/logos/totalenergies.webp" alt="TotalEnergies"><img src="assets/logos/areas.webp" alt="Areas"><img src="assets/logos/elior.png" alt="Elior"></div>
+    </div>
+    <div class="hv" aria-hidden="true">
+      <div class="hv-card">
+        <div class="hv-top"><div><b>Chambre froide 1</b>Site 17 · Cuisine centrale</div><span class="hv-live"><i></i>En direct</span></div>
+        <div class="hv-temp"><div class="hv-gauge"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><b>3,2°</b></div>
+          <div class="hv-meta"><small>Sonde connectée</small><strong>Température</strong><span class="hv-st">Conforme</span></div></div>
+        <div class="hv-steps">
+          <div class="hv-step"><span class="ic">1</span><div>Écart détecté<small>Relevé automatique, 10 h 42</small></div></div>
+          <div class="hv-step"><span class="ic">2</span><div>Responsable de site alerté<small>Action corrective ouverte</small></div></div>
+          <div class="hv-step"><span class="ic">3</span><div>Correction tracée et archivée<small>Preuve disponible pour l’inspection</small></div></div>
+        </div>
+        <div class="hv-foot"><span>Score du réseau</span><b><span class="hv-score">91</span><em class="hv-delta"></em></b></div>
+        <p class="hv-note">Données de démonstration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lband" aria-label="Références">
+  <div class="wrap"><p><b>Plus de 60 000 utilisateurs</b> de la restauration nous font confiance</p></div>
+  <div class="marq">
+    <div class="marq-t"><div class="marq-g"><img src="assets/logos/totalenergies.webp" alt="TotalEnergies" style="height:68px" loading="lazy"><img src="assets/logos/iss.webp" alt="ISS" style="height:52px" loading="lazy"><img src="assets/logos/areas.webp" alt="Areas" style="height:72px" loading="lazy"><img src="assets/logos/elior.png" alt="Elior" style="height:58px" loading="lazy"><img src="assets/logos/buffalo-grill.webp" alt="Buffalo Grill" style="height:40px" loading="lazy"><img src="assets/logos/leon.webp" alt="Léon" style="height:42px" loading="lazy"><img src="assets/logos/popeyes.webp" alt="Popeyes" style="height:30px" loading="lazy"><img src="assets/logos/intermarche.webp" alt="Intermarché" style="height:34px" loading="lazy"><img src="assets/logos/lagardere-travel-retail.webp" alt="Lagardère Travel Retail" style="height:40px" loading="lazy"><img src="assets/logos/courtepaille.webp" alt="Courtepaille" style="height:46px" loading="lazy"><img src="assets/logos/groupe-bertrand.webp" alt="Groupe Bertrand" style="height:56px" loading="lazy"><img src="assets/logos/louvre-hotels.webp" alt="Louvre Hotels Group" style="height:30px" loading="lazy"><img src="assets/logos/boulangerie-louise.webp" alt="Boulangerie Louise" style="height:58px" loading="lazy"><img src="assets/logos/caisse-ecoles-paris-10.png" alt="Caisse des écoles du 10e" style="height:56px" loading="lazy"></div><div class="marq-g" aria-hidden="true"><img src="assets/logos/totalenergies.webp" alt="" style="height:68px" loading="lazy"><img src="assets/logos/iss.webp" alt="" style="height:52px" loading="lazy"><img src="assets/logos/areas.webp" alt="" style="height:72px" loading="lazy"><img src="assets/logos/elior.png" alt="" style="height:58px" loading="lazy"><img src="assets/logos/buffalo-grill.webp" alt="" style="height:40px" loading="lazy"><img src="assets/logos/leon.webp" alt="" style="height:42px" loading="lazy"><img src="assets/logos/popeyes.webp" alt="" style="height:30px" loading="lazy"><img src="assets/logos/intermarche.webp" alt="" style="height:34px" loading="lazy"><img src="assets/logos/lagardere-travel-retail.webp" alt="" style="height:40px" loading="lazy"><img src="assets/logos/courtepaille.webp" alt="" style="height:46px" loading="lazy"><img src="assets/logos/groupe-bertrand.webp" alt="" style="height:56px" loading="lazy"><img src="assets/logos/louvre-hotels.webp" alt="" style="height:30px" loading="lazy"><img src="assets/logos/boulangerie-louise.webp" alt="" style="height:58px" loading="lazy"><img src="assets/logos/caisse-ecoles-paris-10.png" alt="" style="height:56px" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Chiffres clés">
+  <div class="wrap">
+    <div class="figs">
+      <div><b>60 000</b><span>utilisateurs au quotidien</span></div>
+      <div><b>80 M</b><span>d'autocontrôles par an</span></div>
+      <div><b>18</b><span>langues dans l'application</span></div>
+      <div><b>50+</b><span>nouveautés chaque année</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Le produit en action</span><h2>Du relevé en cuisine à la décision au siège</h2><p class="lead">Vos équipes saisissent, Eezytrace vérifie et alerte, le siège pilote. Personne ne court après l'information.</p></div>
+    <div class="flow" data-tabs data-auto="5500">
+      <div role="tablist" aria-label="Étapes">
+        <button class="step" role="tab" aria-selected="true" aria-controls="f1" id="t-f1"><span class="badge"><svg class="ico"><use href="assets/icons.svg#phone"/></svg></span><span><span class="h">Sur le terrain, en quelques gestes</span><span class="p">Températures, réceptions, nettoyage : l'équipe suit sa liste du jour sur tablette, sondes connectées comprises, même hors connexion.</span></span></button>
+        <button class="step" role="tab" aria-selected="false" aria-controls="f2" id="t-f2"><span class="badge"><svg class="ico"><use href="assets/icons.svg#bell"/></svg></span><span><span class="h">Une dérive ? Le bon responsable est prévenu</span><span class="p">La non-conformité déclenche l'alerte et l'action corrective, suivies jusqu'à la clôture.</span></span></button>
+        <button class="step" role="tab" aria-selected="false" aria-controls="f3" id="t-f3"><span class="badge"><svg class="ico"><use href="assets/icons.svg#gauge"/></svg></span><span><span class="h">Le siège voit où regarder</span><span class="p">Eezytrace Score classe vos sites chaque jour et fait ressortir ceux qui ont besoin de vous.</span></span></button>
+      </div>
+      <div class="flow-v">
+        <div role="tabpanel" id="f1" aria-labelledby="t-f1">
+          <img class="shot" src="assets/img/terrain-reception.jpg" alt="Contrôle à réception sur tablette avec l'application Eezytrace" loading="lazy" width="1134" height="814">
+        </div>
+        <div role="tabpanel" id="f2" aria-labelledby="t-f2" hidden>
+          <img class="shot" src="assets/img/actions-correctives.jpg" alt="Écran Eezytrace : non-conformité et actions correctives" loading="lazy" width="1134" height="814">
+        </div>
+        <div role="tabpanel" id="f3" aria-labelledby="t-f3" hidden>
+          <img class="shot" src="assets/img/score.jpg" alt="Écran Eezytrace Score : détail des risques par site" loading="lazy" width="1134" height="814">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint roles">
+  <div class="wrap" data-tabs>
+    <div class="sec-head"><span class="kicker"><i></i>Un message pour chaque décideur</span><h2>Ce que chacun vient chercher dans Eezytrace</h2><p class="lead">Le responsable qualité utilise l'outil, la direction signe, la DSI valide. Chacun trouve sa réponse, sur le même parcours.</p></div>
+    <div role="tablist" aria-label="Profils">
+      <button role="tab" aria-selected="true" aria-controls="r1" id="t-r1">Direction générale</button>
+      <button role="tab" aria-selected="false" aria-controls="r2" id="t-r2">Responsable qualité</button>
+      <button role="tab" aria-selected="false" aria-controls="r3" id="t-r3">Opérations</button>
+      <button role="tab" aria-selected="false" aria-controls="r4" id="t-r4">DSI</button>
+    </div>
+    <div class="role" role="tabpanel" id="r1" aria-labelledby="t-r1">
+      <div><h3>Protégez la marque, sans multiplier les audits</h3><p>Une crise sanitaire naît rarement là où tout le monde regarde. Eezytrace rend visible chaque site, chaque jour, pour décider avant l'incident.</p>
+        <ul class="ticks"><li>Vision consolidée de la conformité de tout le réseau</li><li>Détection automatique des sites à risque</li><li>Preuves prêtes en cas de contrôle ou d'appel d'offres</li></ul></div>
+      <div class="role-p"><blockquote>« Nous pouvons maintenant identifier les sites en difficulté et mener des plans d'actions avant qu'un incident ne se produise. »</blockquote><small>Denys Hayer, responsable sécurité alimentaire, TotalEnergies</small></div>
+    </div>
+    <div class="role" role="tabpanel" id="r2" aria-labelledby="t-r2" hidden>
+      <div><h3>Votre PMS, exactement, sur tous les sites</h3><p>Vos intitulés, vos fréquences, vos seuils : Eezytrace reproduit votre plan de maîtrise sanitaire, et le fait évoluer à distance, sans interrompre le service.</p>
+        <ul class="ticks"><li>Plus de 100 types d'autocontrôles paramétrables</li><li>Non-conformités et actions correctives suivies jusqu'à la clôture</li><li>Moins de déplacements, des écarts corrigés à distance</li></ul></div>
+      <div class="role-p"><strong>90 %</strong><span>des besoins couverts par le simple paramétrage, sans développement spécifique.</span><small>Chiffre Eezytrace, à partir des projets clients</small></div>
+    </div>
+    <div class="role" role="tabpanel" id="r3" aria-labelledby="t-r3" hidden>
+      <div><h3>Des équipes qui agissent, au lieu de remplir des cahiers</h3><p>Une application que les équipes prennent en main dès le premier jour, dans leur langue, avec des aides contextuelles à chaque étape.</p>
+        <ul class="ticks"><li>Tâches du jour, rappels et seuils de température</li><li>18 langues pour les équipes multilingues</li><li>Formation en ligne avec Eezytrace Academy</li></ul></div>
+      <div class="role-p"><strong>15 à 20 min</strong><span>de temps administratif par jour, contre 1 h à 1 h 30 auparavant.</span><small>ISS Belgique</small></div>
+    </div>
+    <div class="role" role="tabpanel" id="r4" aria-labelledby="t-r4" hidden>
+      <div><h3>Un SaaS qui s'intègre proprement à votre système d'information</h3><p>Zéro double saisie, une donnée centralisée et fiable pour toute l'organisation.</p>
+        <ul class="ticks"><li>API ouvertes et intégrations sur mesure</li><li>Connecteurs Inpulse, Easylis, Adoria, Fullsoon</li><li>Saisies horodatées et archivées, application utilisable hors connexion</li></ul></div>
+      <div class="role-p">
+        <span style="display:flex;gap:12px;align-items:center;color:#fff;font:700 1.1rem var(--disp)"><svg class="ico" style="color:var(--cyan)"><use href="assets/icons.svg#lock"/></svg>Sécurité et hébergement</span>
+        <span>Hébergement des données, sauvegardes, droits d'accès, réversibilité : une page dédiée répond aux questions de votre DSI et de vos juristes.</span>
+        <a class="btn btn-p" href="plateforme.html#dsi" style="justify-self:start">Lire la page sécurité</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band navy">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Simulateur</span><h2>Combien de temps votre réseau peut-il libérer ?</h2><p class="lead">Trois réglages, un résultat immédiat. Nous le vérifions avec vous, sur vos chiffres, pendant la démo.</p></div>
+    <div class="sim">
+      <div class="sim-in">
+        <div class="rng"><label for="s-sites">Nombre de sites <output id="o-sites" for="s-sites">120</output></label><input type="range" id="s-sites" min="1" max="1000" value="120"><small><span>1</span><span>1 000</span></small></div>
+        <div class="rng"><label for="s-h">Heures libérées par site et par an <output id="o-h" for="s-h">600 h</output></label><input type="range" id="s-h" min="100" max="700" step="10" value="600"><small><span>100 h</span><span>700 h</span></small></div>
+        <div class="rng"><label for="s-c">Coût horaire chargé <output id="o-c" for="s-c">15 €</output></label><input type="range" id="s-c" min="10" max="40" value="15"><small><span>10 €</span><span>40 €</span></small></div>
+      </div>
+      <div class="sim-out" aria-live="polite">
+        <span>Temps rendu à vos équipes chaque année</span>
+        <span class="big" id="r-h">72 000 h</span>
+        <span style="margin-top:10px">soit une valeur de</span>
+        <span class="mid" id="r-e">1 080 000 €</span>
+        <div class="calc" id="r-calc"><b>120 sites</b> × 600 h × 15 € de l'heure</div>
+        <a class="btn btn-d" href="demo.html" id="r-go" style="justify-self:start">Vérifier ce calcul en démo <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+        <p class="note-s" style="margin:14px 0 0">Hypothèses d'Eezytrace par défaut : 600 h par site et par an, 15 € de l'heure, soit 9 000 € par site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;gap:24px;max-width:none;flex-wrap:wrap"><div style="max-width:720px"><span class="kicker"><i></i>Ils ont déployé Eezytrace</span><h2>Des résultats mesurés par nos clients</h2></div><a class="btn btn-o" href="etude-de-cas-areas.html">Toutes les études de cas</a></div>
+    <div class="g3">
+      <div class="card q-card"><div class="quote"><span class="brand"><img src="assets/logos/iss.webp" alt="ISS" style="height:48px"><span>Belgique</span></span><blockquote>« Les instances sanitaires, lorsqu'elles voient le système, se disent : on aimerait bien que tout le monde ait le même système que vous. »</blockquote></div>
+        <div><div class="res"><span>De 90 % de collecte à 90 % d'action</span><span>Temps administratif divisé par 4 à 6</span></div><div class="who" style="margin-top:18px"><span class="av">ÉT</span><span><b>Éric Thielemans</b>Directeur des opérations, ISS Services Restauration &amp; Santé</span></div></div></div>
+      <div class="card q-card"><div class="quote"><span class="brand"><img src="assets/logos/totalenergies.webp" alt="TotalEnergies" style="height:66px"></span><blockquote>« Nous pouvons maintenant identifier les sites en difficulté et mener des plans d'actions avant qu'un incident ne se produise. »</blockquote></div>
+        <div><div class="res"><span>600 h par an gagnées par site</span><span>Tout le réseau analysé en 1 clic</span></div><div class="who" style="margin-top:18px"><span class="av">DH</span><span><b>Denys Hayer</b>Responsable sécurité alimentaire</span></div></div></div>
+      <a class="card q-card" href="etude-de-cas-areas.html"><div class="quote"><span class="brand"><img src="assets/logos/areas.webp" alt="Areas" style="height:70px"></span><blockquote>« Il est évident que nous avons totalement amélioré notre maîtrise des risques. Eezytrace est pour nous un outil sécurisant. »</blockquote></div>
+        <div><div class="res"><span>550 points de vente</span><span>25 000 feuilles de papier en moins par mois</span></div><div class="who" style="margin-top:18px"><span class="av">MP</span><span><b>Mickaël Pactat</b>Responsable sûreté alimentaire et RSE</span></div><span class="more">Lire l'étude de cas <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band tint sect">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Votre secteur, vos contraintes</span><h2>Une solution réglée sur votre métier</h2></div>
+    <div class="g4">
+      <a class="card" href="restauration-collective.html#sous-secteurs"><span class="badge"><svg class="ico"><use href="assets/icons.svg#school"/></svg></span><h3>Scolaire et universitaire</h3><p>Cantines et cuisines centrales</p></a>
+      <a class="card" href="restauration-collective.html#sous-secteurs"><span class="badge"><svg class="ico"><use href="assets/icons.svg#heart"/></svg></span><h3>Ehpad et maisons de retraite</h3><p>Des convives fragiles, zéro écart</p></a>
+      <a class="card" href="restauration-collective.html#sous-secteurs"><span class="badge"><svg class="ico"><use href="assets/icons.svg#cross"/></svg></span><h3>Hôpitaux</h3><p>Patients, personnel, régimes</p></a>
+      <a class="card" href="restauration-collective.html#sous-secteurs"><span class="badge"><svg class="ico"><use href="assets/icons.svg#brief"/></svg></span><h3>Entreprises</h3><p>Restaurants d'entreprise et administrations</p></a>
+      <a class="card" href="restauration-collective.html#sous-secteurs"><span class="badge"><svg class="ico"><use href="assets/icons.svg#town"/></svg></span><h3>Mairies et collectivités</h3><p>Cantines institutionnelles</p></a>
+      <a class="card" href="etude-de-cas-areas.html"><span class="badge"><svg class="ico"><use href="assets/icons.svg#plane"/></svg></span><h3>Voyage et loisirs</h3><p>Aéroports, gares, autoroutes, parcs</p></a>
+      <a class="card" href="restauration-collective.html"><span class="badge"><svg class="ico"><use href="assets/icons.svg#flame"/></svg></span><h3>Restauration commerciale</h3><p>Chaînes, franchises, brasseries</p></a>
+      <a class="card" href="restauration-collective.html"><span class="badge"><svg class="ico"><use href="assets/icons.svg#building"/></svg></span><h3>Hôtellerie</h3><p>Restauration en hôtels</p></a>
+    </div>
+    <div class="chips" style="margin-top:24px"><span class="chip">Grande distribution</span><span class="chip">Stations-service</span><span class="chip">Métiers de bouche</span><span class="chip">Industrie</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker"><i></i>Pourquoi nos clients nous recommandent</span><h2>Une solution intuitive, une équipe réactive</h2></div>
+    <div class="why">
+      <div><strong>&lt; 6 semaines</strong><h3>Opérationnel rapidement</h3><p>Pas de projet IT complexe : 100 % SaaS, paramétrage sur mesure et déploiement multi-sites compris.</p></div>
+      <div><strong>1 interlocuteur</strong><h3>Un Customer Success Manager dédié</h3><p>Formations, assistance, évolutions du paramétrage : une personne qui connaît votre réseau.</p></div>
+      <div><strong>100+</strong><h3>Adapté à vos procédures, pas l'inverse</h3><p>Plus de 100 types d'autocontrôles : vos équipes retrouvent leurs repères, pas un outil générique.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="sec-head c"><h2>Questions fréquentes</h2></div>
+    <div class="faq">
+      <details open><summary>Combien de temps faut-il pour déployer Eezytrace ?</summary><p>Eezytrace est opérationnelle en moins de 6 semaines, paramétrage sur mesure compris. La solution est 100 % SaaS : aucune installation lourde. Un Customer Success Manager dédié accompagne le déploiement et la formation des équipes.</p></details>
+      <details><summary>Peut-on reproduire exactement notre plan de maîtrise sanitaire ?</summary><p>Oui. Plus de 100 types d'autocontrôles personnalisables reprennent vos intitulés, vos fréquences et vos seuils. Les évolutions se font à distance, sans interruption de service.</p></details>
+      <details><summary>Eezytrace s'intègre-t-elle à nos outils ?</summary><p>Oui : API ouvertes et intégrations sur mesure avec vos logiciels métiers (Inpulse, Easylis, Adoria, Fullsoon…), votre ERP, vos partenaires d'audit et laboratoires (SGS, NSF…). Capteurs (JRI, Holifresh, Sigfox, SOPAC…), thermomètres (ETI, Testo…) et imprimantes d'étiquettes (Brother) remontent leurs mesures automatiquement.</p></details>
+      <details><summary>Quels autocontrôles peut-on digitaliser ?</summary><p>Tous : traçabilité, températures des enceintes, liaisons froides et chaudes, contrôles à réception, plans de nettoyage et de désinfection, huiles de friture, audits et checklists.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="cta-band">
+      <div><h2>Voyez Eezytrace sur votre réseau</h2><p>30 minutes en visio. Choisissez votre créneau, nous préparons la démo sur votre contexte.</p></div>
+      <div class="slots" id="slots"></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/site.js"></script>
+<script src="assets/hero.js"></script>
+<script>
+{
+  /* simulateur */
+  const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0');
+  const s = document.getElementById('s-sites'), h = document.getElementById('s-h'), c = document.getElementById('s-c');
+  const paint = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+  const calc = () => {
+    const S = +s.value, H = +h.value, C = +c.value;
+    document.getElementById('o-sites').textContent = fmt(S);
+    document.getElementById('o-h').textContent = fmt(H) + ' h';
+    document.getElementById('o-c').textContent = C + ' €';
+    document.getElementById('r-h').textContent = fmt(S * H) + ' h';
+    document.getElementById('r-e').textContent = fmt(S * H * C) + ' €';
+    document.getElementById('r-calc').innerHTML = '<b>' + fmt(S) + (S > 1 ? ' sites' : ' site') + '</b> × ' + fmt(H) + ' h × ' + C + ' € de l\'heure';
+    [s, h, c].forEach(paint);
+    try { sessionStorage.setItem('ez-sim', JSON.stringify({ sites: S, h: H, c: C })) } catch (e) {}
+  };
+  [s, h, c].forEach(r => r.addEventListener('input', calc));
+  calc();
+
+  /* prochains créneaux */
+  const out = [], times = ['10:00', '14:30', '11:00'];
+  const day = new Date(); day.setHours(0, 0, 0, 0);
+  while (out.length < 3) { day.setDate(day.getDate() + 1); if (day.getDay() % 6) out.push(new Date(day)); }
+  document.getElementById('slots').innerHTML = out.map((d, i) => '<a href="demo.html#' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + '"><span>' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }) + '</span><b>' + times[i] + '</b></a>').join('') + '<a class="all" href="demo.html"><b>Tous les créneaux</b></a>';
+}
+</script>
+</body>
+</html>
