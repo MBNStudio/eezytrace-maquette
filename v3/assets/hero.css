@@ -401,3 +401,26 @@ body[data-page=home] .hx{box-sizing:border-box}
 .tl-v.on .sk-act{opacity:1;transform:none;max-height:60px;padding-block:12px}
 .sk-au{position:relative}
 .sk-r.risk{position:relative}.sk-r.risk .sk-alert{top:50%;margin-top:-15px;right:-18px}
+/* témoignages : cartes marine, guillemet géant, résultats en chiffres, pied auteur */
+.quotes{gap:24px!important}
+.quotes .q-card{position:relative;overflow:hidden;display:flex!important;flex-direction:column;justify-content:space-between;gap:26px;padding:36px 36px 30px!important;border:0!important;border-radius:28px!important;background:radial-gradient(120% 90% at 100% 0%,rgba(20,180,216,.28),transparent 55%),linear-gradient(160deg,#10263b,#0a1a2a)!important;color:#fff;box-shadow:0 40px 70px -40px rgba(10,28,46,.6);transition:transform .35s,box-shadow .35s}
+.quotes .q-card:hover{transform:translateY(-6px);box-shadow:0 50px 80px -40px rgba(10,28,46,.7)}
+.quotes .q-card::before{content:"\201C";position:absolute;right:28px;top:-34px;font:700 220px/1 Georgia,serif;color:rgba(20,180,216,.18);pointer-events:none}
+.quotes .brand{display:inline-flex;align-items:center;height:72px;padding:0 20px;border-radius:18px;background:#fff;margin-bottom:24px}
+.quotes .brand img{height:44px!important}
+.quotes blockquote{color:#fff!important;font-size:1.45rem!important;line-height:1.35!important;letter-spacing:-.01em}
+.quotes .res{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.quotes .res span{display:block;padding:14px 16px!important;border-radius:14px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--cyan)!important;color:#d8f2f9!important;font-size:.9rem!important;line-height:1.35;font-weight:600}
+.quotes .q-ft{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.quotes .q-av{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),#0a7c99);font-weight:700;font-size:.9rem}
+.quotes .who-l{margin:0!important;color:#fff!important;font-weight:700;display:grid;font-size:.98rem}
+.quotes .who-l small{font-weight:400;color:rgba(255,255,255,.65);font-size:.85rem}
+.quotes .q-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:.88rem;text-decoration:none;transition:.25s}
+.quotes .q-go span{transition:transform .25s}
+.quotes .q-card:hover .q-go{background:var(--cyan)}.quotes .q-card:hover .q-go span{transform:translateX(4px)}
+@media(max-width:900px){.quotes .res{grid-template-columns:1fr}.quotes .q-ft{flex-wrap:wrap}.quotes .q-go{margin-left:0}}
+/* secteurs : fond original pour casser l'enchaînement blanc (trame de points, halos, logo en filigrane, bords en biais) */
+.band.sect{position:relative;isolation:isolate;background:linear-gradient(170deg,#e4f5fa 0%,#f1fafc 45%,#dff1f7 100%)!important;clip-path:polygon(0 48px,100% 0,100% calc(100% - 48px),0 100%);padding-top:140px!important;padding-bottom:140px!important;margin:-24px 0}
+.band.sect::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px,rgba(10,124,153,.22) 1.2px,transparent 1.6px) 0 0/22px 22px;-webkit-mask:radial-gradient(ellipse 70% 80% at 30% 40%,#000,transparent 75%);mask:radial-gradient(ellipse 70% 80% at 30% 40%,#000,transparent 75%)}
+.band.sect::after{content:"";position:absolute;z-index:-1;right:-6%;top:12%;width:46%;aspect-ratio:1;background:url(eezytrace-mark-w.png) center/contain no-repeat;filter:brightness(0) saturate(100%) invert(56%) sepia(80%) saturate(500%) hue-rotate(155deg);opacity:.09;transform:rotate(-12deg)}
+.band.sect .card.sc{background:#fff!important;box-shadow:0 18px 40px -26px rgba(10,60,80,.35)}
