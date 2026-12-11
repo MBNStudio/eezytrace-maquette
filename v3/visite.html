@@ -133,6 +133,13 @@
 .vg-steps li.on{transform:translateY(-4px)!important}
 .held{max-width:1120px;margin:0 auto;width:100%}.vg-steps li{align-content:start!important;align-items:start!important}.vg-steps li>div{display:block}
 @media(max-width:900px){.vg-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;display:grid!important}}
+
+/* arguments : bande plus étroite, cartes plus larges, défilement horizontal */
+.vg-steps{display:flex!important;gap:12px!important;max-width:940px;margin:0 auto!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px!important;scrollbar-width:thin;scrollbar-color:var(--cyan-m) transparent;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.vg-steps li{flex:0 0 260px;scroll-snap-align:start}
+.vg-steps li b{margin-bottom:8px!important;display:block}
+.vg-steps li span{line-height:1.4!important;display:block}
+.vg-steps::-webkit-scrollbar{height:6px}.vg-steps::-webkit-scrollbar-thumb{background:var(--cyan-m);border-radius:6px}
 </style>
 <script>if(location.search.indexOf('embed')>-1){document.documentElement.classList.add('embed');window.__noZoom=1}</script>
 <style>.embed,.embed body{background:transparent!important}.embed .nav,.embed footer,.embed .foot,.embed .vg-g>div:first-child,.embed .band,.embed #mm{display:none!important}.embed .vg{padding:0;background:transparent}.embed .vg-g{grid-template-columns:1fr}.embed .wrap{max-width:none;padding:0 8%}.embed,.embed body{zoom:1!important}.embed .held{padding:20px 0 70px}</style>

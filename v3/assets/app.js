@@ -3,7 +3,7 @@
   var root = document.getElementById('app'); if (!root) return;
   var I = function (n) { return '<svg class="ico" aria-hidden="true"><use href="#' + n + '"/></svg>' };
   var steps = document.querySelectorAll('[data-step]');
-  function mark(k) { steps.forEach(function (s) { s.classList.toggle('on', s.dataset.step === k) }) }
+  function mark(k) { steps.forEach(function (s) { var on = s.dataset.step === k; s.classList.toggle('on', on); if (on && s.parentNode.scrollTo) s.parentNode.scrollTo({ left: s.offsetLeft - s.parentNode.offsetLeft - 4, behavior: 'smooth' }) }) }
 
   var state = { done: {} };
   var tasks = [
@@ -60,12 +60,24 @@
     // nettoyage
     '<section class="a-v" data-v="net"><div class="a-hd"><button class="a-back" data-home>' + I('chev-l') + '</button><div><h2>Plan de nettoyage et désinfection</h2><p>Chaque zone et surface est déclarée avec sa fréquence attendue</p></div><span class="sp a-chip c-todo" id="a-zc">0 / 6</span></div><div class="a-zones" id="a-zones"></div>' +
     '<div class="a-foot"><small>Ce qui n\'a pas été fait se voit immédiatement.</small><button class="a-btn" id="a-zok" disabled>' + I('check') + 'Clôturer</button></div></section>' +
+
+    // traçabilité
+    '<section class="a-v" data-v="tra"><div class="a-hd"><button class="a-back" data-home>' + I('chev-l') + '</button><div><h2>Traçabilité</h2><p>Vos équipes scannent le produit, les données remontent seules</p></div></div>' +
+    '<div class="a-tra"><div class="a-scan sm" id="t-scan"><span class="a-corner tl"></span><span class="a-corner tr"></span><span class="a-corner bl"></span><span class="a-corner br"></span><div class="a-bcode"><div class="bc"></div><small>EAN13</small></div><span class="a-beam"></span></div>' +
+    '<div class="a-card"><div class="a-fields one"><div class="a-f" data-tf><small>Produit</small><b>Préparation du jour</b></div><div class="a-f" data-tf><small>Numéro de lot généré</small><b>L-1211-07</b></div><div class="a-f" data-tf><small>Date d\'ouverture</small><b>Aujourd\'hui</b></div><div class="a-f" data-tf><small>DLC secondaire calculée</small><b>J+3</b></div><div class="a-f" data-tf><small>Allergènes</small><b>Lait, œuf</b></div></div></div></div>' +
+    '<div class="a-foot"><button class="a-btn cy" id="t-scanb">' + I('search') + 'Scanner le code-barres</button><button class="a-btn" id="t-print" disabled>' + I('printer') + 'Imprimer l\'étiquette</button></div><div class="a-print" id="t-lbl"><b>Préparation du jour</b><span>Lot L-1211-07 · DLC J+3</span><span>Allergènes : lait, œuf</span><div class="bc"></div></div></section>' +
+    // huiles
+    '<section class="a-v" data-v="hui"><div class="a-hd"><button class="a-back" data-home>' + I('chev-l') + '</button><div><h2>Contrôle des huiles de friture</h2><p>Le suivi de la qualité des bains est intégré aux autocontrôles</p></div></div>' +
+    '<div class="a-fry"><button class="a-fr" data-fr="1"><span>' + I('flame') + '</span><b>Friteuse 1</b><small>Dernier changement : hier</small></button><button class="a-fr" data-fr="2"><span>' + I('flame') + '</span><b>Friteuse 2</b><small>Dernier changement : il y a 4 jours</small></button></div>' +
+    '<div class="a-card" id="h-q" style="margin-top:12px;opacity:.35;pointer-events:none"><div class="a-q"><span><b>Aspect et odeur du bain</b><small>Couleur, fumée, odeur</small></span><span class="a-cnn" data-h="a"><button class="c">C</button><button class="nc">NC</button><button class="na">NA</button></span></div><div class="a-q"><span><b>Mesure des composés polaires</b><small>Alerte au seuil de remplacement</small></span><span class="a-cnn" data-h="b"><button class="c">C</button><button class="nc">NC</button><button class="na">NA</button></span></div></div>' +
+    '<div class="a-alert" id="h-alt">' + I('bell') + 'Seuil de remplacement atteint : changement d\'huile à planifier.</div>' +
+    '<div class="a-foot"><small id="h-s">Choisissez une friteuse</small><button class="a-btn" id="h-ok" disabled>' + I('check') + 'Enregistrer</button></div></section>' +
     // historique
     '<section class="a-v" data-v="hist"><div class="a-hd"><button class="a-back" data-home>' + I('chev-l') + '</button><div><h2>Historique</h2><p>Tous les enregistrements restent accessibles, avec des filtres avancés</p></div></div><div class="a-tbl" id="a-hist"></div></section>' +
     '<div class="a-toast" id="a-toast">' + I('check') + '<span></span></div></main>';
 
   var $ = function (s) { return root.querySelector(s) }, $$ = function (s) { return [].slice.call(root.querySelectorAll(s)) };
-  var cur = 'home', order = ['home', 'r1', 'r2', 'r3', 'nc', 'r4', 'end', 'tmp', 'net', 'hist'];
+  var cur = 'home', order = ['home', 'r1', 'r2', 'r3', 'nc', 'r4', 'end', 'tmp', 'net', 'tra', 'hui', 'hist'];
   function go(v) {
     $$('.a-v').forEach(function (x) { var k = x.dataset.v; x.classList.toggle('on', k === v); x.classList.toggle('out', order.indexOf(k) < order.indexOf(v) && k !== v) });
     cur = v; var nv = { home: 'home', tmp: 'tmp', net: 'net', hist: 'hist' }[v] || 'home';
@@ -74,9 +86,10 @@
   }
   function toast(t) { var e = $('#a-toast'); e.querySelector('span').textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on') }, 2200) }
   root.addEventListener('click', function (e) {
+    if (e.target.closest('a')) e.preventDefault();
     var b = e.target.closest('[data-nav],[data-home],[data-to],[data-task]'); if (!b) return;
     if (b.dataset.nav) go(b.dataset.nav); else if (b.hasAttribute('data-home')) go('home'); else if (b.dataset.to) go(b.dataset.to);
-    else { var k = b.dataset.task; if (k === 'rec') { resetRec(); go('r1') } else if (k === 'tmp' || k === 'net') go(k); else toast('Démonstration : commencez par le contrôle à réception') }
+    else { var k = b.dataset.task; if (k === 'rec') { resetRec(); go('r1') } else if (k === 'tmp' || k === 'net') go(k); else if (k === 'tra') { resetTra(); go('tra') } else if (k === 'hui') { resetHui(); go('hui') } }
   });
 
   function renderTasks() {
@@ -141,6 +154,25 @@
   $('#a-zones').innerHTML = zones.map(function (z) { return '<button class="a-z"><span class="zp" style="--g:' + z[2] + '"></span><span><b>' + z[0] + '</b><small>' + z[1] + '</small></span><span class="ck">' + I('check') + '</span></button>' }).join('');
   $$('.a-z').forEach(function (z) { z.addEventListener('click', function () { z.classList.toggle('on'); var n = $$('.a-z.on').length; $('#a-zc').textContent = n + ' / 6'; $('#a-zok').disabled = n < 6 }) });
   $('#a-zok').addEventListener('click', function () { state.done.net = 1; toast('Plan de nettoyage clôturé'); go('home') });
+
+  // traçabilité
+  function resetTra() { $$('[data-tf]').forEach(function (f) { f.classList.remove('ok') }); $('#t-print').disabled = true; $('#t-lbl').classList.remove('on') }
+  $('#t-scanb').addEventListener('click', function () { var s = $('#t-scan'), fs = $$('[data-tf]'); s.classList.remove('run'); void s.offsetWidth; s.classList.add('run'); fs.forEach(function (f, i) { f.classList.remove('ok'); setTimeout(function () { f.classList.add('ok') }, 700 + i * 250) }); setTimeout(function () { $('#t-print').disabled = false }, 700 + fs.length * 250) });
+  $('#t-print').addEventListener('click', function () { var l = $('#t-lbl'); l.classList.remove('on'); void l.offsetWidth; l.classList.add('on'); state.done.tra = 1; toast('Étiquette imprimée · lot enregistré') });
+  // huiles
+  var fr = null, ha = {};
+  function resetHui() { fr = null; ha = {}; $$('.a-fr').forEach(function (x) { x.classList.remove('on') }); $('#h-q').style.opacity = .35; $('#h-q').style.pointerEvents = 'none'; $$('#h-q .a-cnn button').forEach(function (x) { x.classList.remove('on') }); $('#h-alt').classList.remove('on'); $('#h-ok').disabled = true; $('#h-s').textContent = 'Choisissez une friteuse' }
+  $$('.a-fr').forEach(function (b) { b.addEventListener('click', function () { $$('.a-fr').forEach(function (x) { x.classList.remove('on') }); b.classList.add('on'); fr = b.dataset.fr; $('#h-q').style.opacity = 1; $('#h-q').style.pointerEvents = 'auto'; $('#h-s').textContent = 'Friteuse ' + fr + ' : répondez aux deux points' }) });
+  $$('#h-q .a-cnn').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.classList.remove('on') }); b.classList.add('on'); ha[g.dataset.h] = b.className.split(' ')[0]; $('#h-alt').classList.toggle('on', ha.b === 'nc'); $('#h-ok').disabled = Object.keys(ha).length < 2 }) });
+  $('#h-ok').addEventListener('click', function () { state.done.hui = 1; if (ha.b === 'nc' || ha.a === 'nc') $('#a-nc').textContent = String(+$('#a-nc').textContent + 1); toast('Contrôle des huiles enregistré'); go('home') });
+  // compteurs et éléments de la barre latérale
+  root.addEventListener('click', function (e) {
+    var k = e.target.closest('.a-k'); if (k) { var i = $$('.a-k').indexOf(k); go(i === 2 ? 'tmp' : 'hist') }
+    if (e.target.closest('.a-site')) toast('Site : Cuisine centrale');
+    if (e.target.closest('.a-user')) toast('Identification de l\'opérateur par code d\'accès');
+    if (e.target.closest('.a-sync')) toast('Données synchronisées automatiquement');
+    if (e.target.closest('.a-tr:not(.h)')) toast('Enregistrement horodaté, consultable depuis l\'Espace Manager');
+  });
   function renderHist() {
     var r = [['Contrôle à réception', 'Équipe cuisine', state.done.rec ? 'Maintenant' : '—', state.done.rec ? (nc ? 'NC' : 'Conforme') : 'À faire'], ['Plan de nettoyage', 'Équipe cuisine', state.done.net ? 'Maintenant' : 'Hier', 'Conforme'], ['Relevés de température', 'Capteurs', 'Il y a 5 min', 'Alerte'], ['Traçabilité', 'Équipe cuisine', 'Ce matin', 'Conforme'], ['Contrôle des huiles de friture', 'Équipe cuisine', 'Hier', 'Conforme']];
     var c = { 'Conforme': 'c-ok', 'NC': 'c-late', 'Alerte': 'c-late', 'À faire': 'c-todo' };
@@ -150,7 +182,7 @@
 
   // projection de l'interface dans l'écran de la photo (coins mesurés sur l'image, en proportion)
   var host = root.parentNode, W = 980, H = 615;
-  var Q = [[.1385,.0975],[.8730,.0850],[.8875,.6900],[.0905,.6850]]; // haut-gauche, haut-droite, bas-droite, bas-gauche
+  var Q = [[.1322,.0938],[.8752,.0790],[.8895,.6975],[.0843,.6875]]; // haut-gauche, haut-droite, bas-droite, bas-gauche
   function adj(m){return [m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
   function mul(a,b){var c=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var s=0;for(var k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c[3*i+j]=s}return c}
   function mv(m,v){return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
