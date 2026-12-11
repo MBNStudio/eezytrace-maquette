@@ -223,3 +223,17 @@ body[data-page=home]{--nav-bg:#eaf5f8}
 .cf-c .cf-img img{transform:none!important}
 .cf-c:not(.on):hover .cf-s{background:linear-gradient(180deg,#22405e,#183049)}
 @media(max-width:900px){.cf{height:auto}.cf-c{min-height:520px}.cf-s{display:none}.cf-l{opacity:1;width:auto;right:0;position:relative}}
+/* secteurs : pictogramme plus aéré, bouton centré qui déplie les autres secteurs */
+.card.sc{gap:20px}
+.sc-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.4,0,.2,1),opacity .5s}
+.sc-more>div{overflow:hidden}
+.sc-more.open{grid-template-rows:1fr;opacity:1}
+.sc-x{margin-top:16px}
+.sc-b{display:flex;justify-content:center;margin:32px 0 0}
+.sc-btn{gap:10px;position:relative}
+.sc-btn .ico{width:16px;height:16px;transform:rotate(90deg);transition:transform .4s;animation:scn 1.8s ease-in-out infinite}
+.sc-btn[aria-expanded=true] .ico{transform:rotate(-90deg);animation:none}
+@keyframes scn{50%{translate:0 3px}}
+.sc-btn:hover{border-color:var(--cyan);color:var(--cyan-d)}
+.card.sc .sc-i{margin-right:8px}.card.sc{gap:16px!important}
+.card.sc h3{max-width:none;text-wrap:wrap;min-width:0}.sc-b{margin-top:44px!important}.sc-btn{background:#fff;color:var(--ink);border:1px solid var(--line);padding:12px 22px}
