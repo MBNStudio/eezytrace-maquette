@@ -440,3 +440,6 @@ body[data-page=home] .hx{box-sizing:border-box}
 .gs-m{padding:12px 16px!important}
 .gs-m b{font-size:clamp(1.6rem,2.6vw,2.3rem)!important}
 .gc.float .gc-card{animation-delay:calc(var(--i) * .7s)!important;animation-fill-mode:both}
+/* témoignages : pas de mouvement au survol, simple liseré lumineux */
+.quotes .q-card{transition:box-shadow .3s!important;box-shadow:0 40px 70px -40px rgba(10,28,46,.6),inset 0 0 0 1px transparent!important}
+.quotes .q-card:hover{transform:none!important;box-shadow:0 40px 70px -40px rgba(10,28,46,.6),inset 0 0 0 1px rgba(20,180,216,.45)!important}

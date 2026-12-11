@@ -181,8 +181,8 @@
   renderTasks();
 
   // projection de l'interface dans l'écran de la photo (coins mesurés sur l'image, en proportion)
-  var host = root.parentNode, W = 980, H = 615;
-  var Q = [[.1322,.0938],[.8752,.0790],[.8895,.6975],[.0843,.6875]]; // haut-gauche, haut-droite, bas-droite, bas-gauche
+  var host = root.parentNode, W = 980, H = 748;
+  var Q = [[.2968,.1369],[.7060,.1325],[.7155,.7276],[.2867,.7293]]; // haut-gauche, haut-droite, bas-droite, bas-gauche
   function adj(m){return [m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
   function mul(a,b){var c=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var s=0;for(var k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c[3*i+j]=s}return c}
   function mv(m,v){return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}

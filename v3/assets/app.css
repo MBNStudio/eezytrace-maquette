@@ -1,5 +1,5 @@
 /* Interface de démonstration de l'application HACCP (maquette) : écran tablette 1180 × 820, mis à l'échelle par app.js */
-#app{position:absolute;top:0;left:0;width:980px;height:615px;transform-origin:0 0;font:15px/1.45 var(--text);color:#13212f;background:#f3f6f9;display:grid;grid-template-columns:196px minmax(0,1fr);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+#app{position:absolute;top:0;left:0;width:980px;height:748px;transform-origin:0 0;font:15px/1.45 var(--text);color:#13212f;background:#f3f6f9;display:grid;grid-template-columns:196px minmax(0,1fr);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
 #app *{box-sizing:border-box}
 #app button{font:inherit;color:inherit;cursor:pointer}
 #app .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -175,3 +175,11 @@
 .a-fr small{color:#6a7c8d;font-size:12px}
 .a-fr.on{border-color:#14b4d8;background:#effafd;box-shadow:0 0 0 3px rgba(20,180,216,.15)}
 #h-alt{margin-top:12px}
+
+/* nouvelle photo : tablette droite, main gauche, pleine largeur, coupée par le bas de la section, sans fondu */
+.dev{-webkit-mask:none!important;mask:none!important;width:100vw!important;margin-left:calc(50% - 50vw);background:#7d93a6}
+.dev-img{width:100%}
+.held{max-width:none!important;padding:0!important}
+.vg{padding-bottom:0!important;overflow:hidden}
+.vg .hint{display:none}
+.dev{width:calc(100vw / var(--z,1))!important;margin-left:calc(50% - 50vw / var(--z,1))!important}
