@@ -191,3 +191,8 @@ body[data-page=home]{--nav-bg:#eaf5f8}
 .gc.float .gc-card{animation:gcf 7s ease-in-out infinite;animation-delay:calc(var(--i) * -1.7s)}
 .gc-card:after{left:0;transform:translateX(-140%) skewX(-18deg)}
 @keyframes gcs{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(260%) skewX(-18deg)}}
+/* pas de saut de texte : contenu à largeur fixe dans la carte, seul le cadre s'élargit */
+.cf-c{will-change:flex-grow,transform}
+.cf-c p{-webkit-line-clamp:3!important}
+.cf-c.on p{-webkit-line-clamp:6!important}
+.cf-c:hover:not(.on){opacity:.6}

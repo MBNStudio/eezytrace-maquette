@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visite guidée · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
+(function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
+<style>
+.vg{padding:clamp(40px,5vw,72px) 0 clamp(64px,7vw,100px);background:radial-gradient(900px 600px at 80% 20%,rgba(20,180,216,.18),transparent 65%),linear-gradient(180deg,#eaf5f8,#fff)}
+.vg-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,4vw,64px);align-items:center}
+.vg h1{font-size:clamp(2rem,3.6vw,3.2rem);margin:0 0 14px}
+.vg .lead{margin:0 0 28px}
+.vg-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vg-steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:18px;border:1px solid transparent;opacity:.5;transition:opacity .4s,background .4s,border-color .4s,transform .4s}
+.vg-steps li b{display:block;font:700 1rem var(--disp);color:var(--ink);margin-bottom:2px}
+.vg-steps li span{font-size:.9rem}
+.vg-steps li i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font:700 .85rem var(--disp);font-style:normal;color:var(--mute);transition:.4s}
+.vg-steps li.on{opacity:1;background:#fff;border-color:var(--cyan-m);box-shadow:0 20px 40px -26px rgba(10,28,46,.35);transform:translateX(6px)}
+.vg-steps li.on i{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.vg-steps li.done{opacity:.85}.vg-steps li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+/* tablette */
+.tab{position:relative;border-radius:38px;background:#0d1b2a;padding:16px;box-shadow:0 60px 120px -50px rgba(10,28,46,.6),inset 0 0 0 2px #24384d}
+.tab:before{content:"";position:absolute;left:50%;top:7px;width:6px;height:6px;border-radius:50%;background:#2c4258;transform:translateX(-50%)}
+.scr{position:relative;border-radius:24px;background:#f3f7fa;aspect-ratio:4/3;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;height:50px;padding:0 18px;background:#fff;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--mute)}
+.bar img{height:20px}
+.bar .back{border:0;background:none;font:600 .85rem var(--text);color:var(--cyan-d);cursor:pointer;visibility:hidden}
+.view{position:absolute;inset:50px 0 0;padding:20px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.3,.9,.3,1)}
+.view.on{opacity:1;transform:none;pointer-events:auto}
+.view.out{transform:translateX(-40px)}
+.view h3{margin:0;font-size:1.1rem}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1}
+.tile{border:0;border-radius:18px;color:#fff;font:700 .9rem var(--disp);display:grid;place-items:center;align-content:center;gap:8px;text-align:center;padding:10px;cursor:pointer;background:var(--c);transition:transform .2s,box-shadow .2s;position:relative}
+.tile .ico{width:28px;height:28px}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 26px -14px var(--c)}
+.tile.dim{opacity:.35;cursor:default}.tile.dim:hover{transform:none;box-shadow:none}
+.tile.go:after{content:"";position:absolute;inset:-5px;border-radius:22px;border:2px solid var(--c);animation:pulse 1.6s infinite}
+.tile.ok:before{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ok);font-size:.8rem;display:grid;place-items:center}
+@keyframes pulse{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+.chk{display:grid;gap:10px}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;border:1px solid var(--line);font-size:.9rem;color:var(--ink)}
+.okko{display:flex;gap:6px}
+.okko button{min-width:54px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font:700 .82rem var(--disp);cursor:pointer;color:var(--mute);transition:.2s}
+.okko button.ok.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.okko button.ko.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.cta2{margin-top:auto;border:0;border-radius:14px;height:48px;background:var(--cyan);color:#fff;font:700 .95rem var(--disp);cursor:pointer;transition:opacity .2s}
+.cta2:disabled{opacity:.35;cursor:not-allowed}
+.probe{flex:1;display:grid;place-items:center;align-content:center;gap:14px;text-align:center}
+.probe .gauge{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pc,var(--cyan)) var(--pp,0%),#e3eaf0 0);position:relative;transition:--pp 1s}
+.probe .gauge:after{content:"";position:absolute;inset:14px;border-radius:50%;background:#f3f7fa}
+.probe .gauge b{position:relative;z-index:1;font:800 1rem var(--disp);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.two button{height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;font:700 .9rem var(--disp);cursor:pointer;color:var(--ink)}
+.two button.bad{border-color:#f3c2c4;color:var(--bad)}
+.nc{background:#fdeeee;border:1px solid #f3c2c4;color:#a2262b;border-radius:14px;padding:12px 14px;font-size:.88rem;font-weight:600}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.acts button{height:56px;border-radius:14px;border:1px solid var(--line);background:#fff;font:700 .95rem var(--disp);cursor:pointer;color:var(--ink);transition:.2s}
+.acts button.on{border-color:var(--cyan);background:var(--cyan-l);color:var(--cyan-d)}
+.mail{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.mail input{width:18px;height:18px;accent-color:var(--cyan)}
+.fin{flex:1;display:grid;place-items:center;align-content:center;text-align:center;gap:12px}
+.fin .tick{width:84px;height:84px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#fff;font-size:2.2rem;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
+.view.on .fin .tick{transform:scale(1)}
+.fin p{margin:0;max-width:30em}
+.sync{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ok)}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:hvp2 1.6s infinite}
+@keyframes hvp2{0%{box-shadow:0 0 0 0 rgba(16,158,120,.5)}100%{box-shadow:0 0 0 10px rgba(16,158,120,0)}}
+.hint{position:absolute;left:50%;bottom:-44px;transform:translateX(-50%);font-size:.85rem;color:var(--mute);white-space:nowrap}
+@media(max-width:900px){.vg-g{grid-template-columns:minmax(0,1fr)}.vg-steps{display:none}.scr{aspect-ratio:3/4}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-page="visite">
+
+<section class="vg">
+  <div class="wrap vg-g">
+    <div>
+      <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Visite guidée</span></nav>
+      <h1>Découvrez ce que fait une application HACCP au quotidien, geste par geste.</h1>
+      <p class="lead">Eezytrace est simple d'utilisation, et s'adapte exactement à vos pratiques.</p>
+      <ol class="vg-steps" id="steps">
+        <li class="on"><i>1</i><div><b>L'utilisateur est guidé et sait ce qu'il a à faire.</b><span>Contrôle à réception guidé</span></div></li>
+        <li><i>2</i><div><b>Inspection des emballages</b><span>Intégrité, absence de souillures, conformité visuelle.</span></div></li>
+        <li><i>3</i><div><b>Mesure des températures</b><span>Prise de température à réception avec sonde ou thermomètre connecté.</span></div></li>
+        <li><i>4</i><div><b>Suivi des anomalies et actions correctives automatisées</b><span>Choisir une action corrective prédéfinie (refus, retour, tri, etc.)</span></div></li>
+        <li><i>5</i><div><b>Tous les éléments sont enregistrés, horodatés et accessibles à tout moment.</b><span>Synchronisation automatique des données</span></div></li>
+      </ol>
+    </div>
+    <div style="position:relative">
+      <div class="tab"><div class="scr">
+        <div class="bar"><button class="back" id="back" type="button">‹ Accueil</button><img src="assets/eezytrace-logo.png" alt="Eezytrace"><span class="sync"><i></i>En ligne</span></div>
+        <div class="view on" data-v="0"><h3>Autocontrôles</h3><div class="tiles"><button class="tile go" style="--c:#0a7c99" data-go="1"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#truck"/></svg>Contrôle à réception</button><button class="tile dim" style="--c:#14b4d8" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#thermo"/></svg>Relevés de température</button><button class="tile dim" style="--c:#109e78" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#spray"/></svg>Plan de nettoyage et désinfection</button><button class="tile dim" style="--c:#7c4fc0" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#tag"/></svg>Traçabilité</button><button class="tile dim" style="--c:#2f6fd6" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#snow"/></svg>Liaisons froides et chaudes</button><button class="tile dim" style="--c:#e8930c" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#flame"/></svg>Huiles de friture</button></div></div>
+        <div class="view" data-v="1"><h3>Contrôle à réception</h3>
+          <div class="chk">
+            <div class="row2">Vérification du transport<span class="okko"><button class="ok">OK</button><button class="ko">KO</button></span></div>
+            <div class="row2">Inspection des emballages<span class="okko"><button class="ok">OK</button><button class="ko">KO</button></span></div>
+            <div class="row2">Étiquetage des produits<span class="okko"><button class="ok">OK</button><button class="ko">KO</button></span></div>
+          </div>
+          <button class="cta2" id="n1" disabled>Mesure des températures</button></div>
+        <div class="view" data-v="2"><h3>Mesure des températures</h3>
+          <div class="probe"><div class="gauge" id="gauge"><b id="gtxt">Sonde connectée</b></div>
+            <div class="two"><button id="tok">Température conforme</button><button class="bad" id="tko">Température élevée</button></div></div></div>
+        <div class="view" data-v="3"><h3>Non-conformité</h3>
+          <div class="nc">Température élevée</div>
+          <p style="margin:0;font-size:.9rem">Choisir une action corrective prédéfinie</p>
+          <div class="acts"><button>Refus</button><button>Retour</button><button>Tri</button></div>
+          <label class="mail"><input type="checkbox" checked>Envoyer automatiquement un e-mail au fournisseur concerné</label>
+          <button class="cta2" id="n3" disabled>Enregistrer</button></div>
+        <div class="view" data-v="4"><div class="fin"><span class="tick">✓</span><h3>Contrôle à réception enregistré</h3><p>Tous les éléments sont enregistrés, horodatés et accessibles à tout moment.</p><span class="sync"><i></i>Synchronisation automatique des données</span><button class="cta2" id="again" style="margin-top:12px;padding:0 24px">Recommencer la visite</button></div></div>
+      </div></div>
+      <p class="hint" id="hint">Touchez « Contrôle à réception » pour commencer</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><div class="cta-band"><div><h2>Vous souhaitez découvrir l'application HACCP Eezytrace ?</h2><p>Plus de 60 000 utilisateurs de la restauration nous font déjà confiance</p></div><a class="btn btn-d" href="demo.html">Demander une démo</a></div></div>
+</section>
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var vs=[].slice.call(document.querySelectorAll('.view')),st=[].slice.call(document.querySelectorAll('#steps li')),back=document.getElementById('back'),hint=document.getElementById('hint'),cur=0;
+  var hints=['Touchez « Contrôle à réception » pour commencer','Répondez OK ou KO à chaque point','Simulez la mesure de la sonde','Choisissez une action corrective','Visite terminée'];
+  function step(n){st.forEach(function(l,i){l.classList.toggle('on',i===n);l.classList.toggle('done',i<n)})}
+  function go(n){vs.forEach(function(v,i){v.classList.toggle('on',i===n);v.classList.toggle('out',i<n)});cur=n;back.style.visibility=n>0&&n<4?'visible':'hidden';hint.textContent=hints[n];step(n)}
+  document.querySelector('[data-go]').addEventListener('click',function(){go(1)});
+  back.addEventListener('click',function(){reset()});
+  var rows=[].slice.call(document.querySelectorAll('.okko'));
+  rows.forEach(function(r){r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){r.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('n1').disabled=!rows.every(function(x){return x.querySelector('.on')})})})});
+  document.getElementById('n1').addEventListener('click',function(){go(2);probe()});
+  var g=document.getElementById('gauge'),gt=document.getElementById('gtxt');
+  function probe(){var t0=null;g.style.setProperty('--pc','var(--cyan)');gt.textContent='Sonde connectée';function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400);g.style.setProperty('--pp',(k*100)+'%');if(k<1)requestAnimationFrame(f);else gt.textContent='Mesure reçue'}requestAnimationFrame(f)}
+  document.getElementById('tok').addEventListener('click',function(){g.style.setProperty('--pc','var(--ok)');setTimeout(function(){go(4);done()},350)});
+  document.getElementById('tko').addEventListener('click',function(){g.style.setProperty('--pc','var(--bad)');setTimeout(function(){go(3)},350)});
+  var acts=[].slice.call(document.querySelectorAll('.acts button'));
+  acts.forEach(function(b){b.addEventListener('click',function(){acts.forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('n3').disabled=false})});
+  document.getElementById('n3').addEventListener('click',function(){go(4);done()});
+  function done(){document.querySelector('[data-go]').classList.add('ok');st.forEach(function(l){l.classList.add('done');l.classList.remove('on')})}
+  function reset(){rows.forEach(function(r){r.querySelectorAll('button').forEach(function(x){x.classList.remove('on')})});acts.forEach(function(x){x.classList.remove('on')});document.getElementById('n1').disabled=true;document.getElementById('n3').disabled=true;g.style.setProperty('--pp','0%');go(0)}
+  document.getElementById('again').addEventListener('click',function(){document.querySelector('[data-go]').classList.remove('ok');reset()});
+})();
+</script>
+</body>
+</html>

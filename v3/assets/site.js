@@ -16,7 +16,7 @@ const menus = {
     [['Scolaire et universitaire','Cantines scolaires'],['Mairies et Collectivités','Cantines institutionnelles'],['Ehpad et Maisons de retraite','Ehpad, maisons de retraite'],['Hôpitaux','Hôpitaux, maisons de santé'],['Entreprises','Entreprises, administrations'],['Établissements pénitentiaires','Prisons, centres de détention, pénitenciers']].map(x => L(S + '#sous-secteurs', x[0], x[1])).join('') + '</div>' +
     '<div><p class="mm-h">Autres secteurs</p>' + [['Restauration commerciale','Restaurants, brasseries, café-restaurant'],['Restauration en hôtellerie','Hôtels'],['Métiers de bouche','Boulangeries'],['Industrie','Sites de production, usines'],['Stations-service','Pompes à essence, boutiques, restaurants'],['Grande distribution','Supermarchés, commerces de proximité']].map(x => L(S, x[0], x[1])).join('') + '</div></div>'
 };
-const nav = [['fonc', 'Fonctionnalités', 'plateforme', P], ['sect', 'Secteurs', 'secteur', S], ['', 'Offres', 'offres', 'offres.html']];
+const nav = [['fonc', 'Fonctionnalités', 'plateforme', P], ['sect', 'Secteurs', 'secteur', S], ['', 'Visite guidée', 'visite', 'visite.html'], ['', 'Offres', 'offres', 'offres.html']];
 document.body.insertAdjacentHTML('afterbegin',
   '<header class="nav" id="nav"><div class="wrap"><a class="logo" href="index.html" aria-label="Eezytrace, accueil"><img src="assets/eezytrace-logo.png" alt="Eezytrace" width="172" height="30"></a>' +
   '<ul id="menu"><span class="mi" aria-hidden="true"></span>' + nav.map(n => '<li><a href="' + n[3] + '"' + (n[0] ? ' data-mm="' + n[0] + '"' : '') + (n[2] === page ? ' class="on" aria-current="page"' : '') + '>' + n[1] + (n[0] ? '<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' : '') + '</a></li>').join('') + '<li class="m-only"><a href="https://manager.eezytrace.com">Se connecter</a></li></ul>' +
@@ -49,9 +49,10 @@ document.body.insertAdjacentHTML('beforeend',
     const w = p.offsetWidth, vw = navEl.offsetWidth, cx = a.parentNode.offsetLeft + menu.offsetLeft + a.offsetWidth / 2; box.style.setProperty('--ax', Math.min(vw - w / 2 - 16, Math.max(w / 2 + 16, cx)) + 'px');
     mm.classList.add('open'); mm.classList.toggle('morph', !!prev); cur = k; items.forEach(i => i.classList.toggle('hot', i === a)); pill(a);
   };
-  const close = () => { t = setTimeout(() => { mm.classList.remove('open', 'morph'); cur = null; items.forEach(i => i.classList.remove('hot')); pill(menu.querySelector('a.on')) }, 120) };
+  const shut = () => { mm.classList.remove('open', 'morph'); cur = null; items.forEach(i => i.classList.remove('hot')) };
+  const close = () => { t = setTimeout(() => { shut(); if (!menu.matches(':hover')) pill(menu.querySelector('a.on')) }, 120) };
   items.forEach(a => { a.addEventListener('mouseenter', () => matchMedia('(min-width: 961px)').matches && open(a.dataset.mm, a)); a.addEventListener('focus', () => open(a.dataset.mm, a)); });
-  menu.querySelectorAll('a:not([data-mm])').forEach(a => a.addEventListener('mouseenter', () => { close(); pill(a) }));
+  menu.querySelectorAll('a:not([data-mm])').forEach(a => a.addEventListener('mouseenter', () => { clearTimeout(t); shut(); pill(a) }));
   menu.addEventListener('mouseleave', close); mm.addEventListener('mouseenter', () => clearTimeout(t)); mm.addEventListener('mouseleave', close);
   addEventListener('keydown', e => { if (e.key === 'Escape') close() });
   addEventListener('load', () => pill(menu.querySelector('a.on')));
