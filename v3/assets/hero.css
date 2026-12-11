@@ -443,3 +443,7 @@ body[data-page=home] .hx{box-sizing:border-box}
 /* témoignages : pas de mouvement au survol, simple liseré lumineux */
 .quotes .q-card{transition:box-shadow .3s!important;box-shadow:0 40px 70px -40px rgba(10,28,46,.6),inset 0 0 0 1px transparent!important}
 .quotes .q-card:hover{transform:none!important;box-shadow:0 40px 70px -40px rgba(10,28,46,.6),inset 0 0 0 1px rgba(20,180,216,.45)!important}
+/* survol : liseré sur la carte (y compris quand on est sur le bouton) ; le bouton ne change qu'à son propre survol */
+.quotes .q-card:hover .q-go{background:transparent!important;border-color:rgba(20,180,216,.7)!important;color:#bfeaf5!important}
+.quotes .q-card .q-go:hover{background:var(--cyan)!important;border-color:var(--cyan)!important;color:#04202c!important}
+.quotes .q-card:hover{box-shadow:0 40px 70px -40px rgba(10,28,46,.6),inset 0 0 0 1.5px rgba(20,180,216,.55)!important}
