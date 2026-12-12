@@ -4,21 +4,59 @@ const page = document.body.dataset.page || '';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* bandeau de maquette, navigation, pied de page */
-const nav = [['plateforme.html', 'Plateforme', 'plateforme'], ['restauration-collective.html', 'Secteurs', 'secteur'], ['etude-de-cas-areas.html', 'Clients', 'client'], ['offres.html', 'Offres', 'offres']];
+const P = 'plateforme.html', S = 'restauration-collective.html', X = 'https://www.eezytrace.com';
+const L = (h, t, d) => '<a href="' + h + '"><b>' + t + '</b>' + (d ? '<small>' + d + '</small>' : '') + '</a>';
+const menus = {
+  fonc: '<div class="mm-cols c4">' +
+    '<div><p class="mm-h">Application HACCP</p>' + [['#terrain','Autocontrôles'],['#terrain','Traçabilité'],['#terrain','Relevés de température'],['#terrain','Contrôle à réception'],['#terrain','Plan de nettoyage et désinfection'],['#terrain','Liaisons froides et chaudes'],['#terrain','Fonctionnalités illimitées']].map(x => L(P + x[0], x[1])).join('') + '</div>' +
+    '<div><p class="mm-h">Pilotage</p>' + [['#manager','Tableaux Monosite'],['#manager','Tableaux Multisites'],['#manager','Explore'],['#score','Scoring']].map(x => L(P + x[0], x[1])).join('') + '</div>' +
+    '<div><p class="mm-h">Accompagnement</p>' + [['','Customer Success Manager'],['','Formations'],['','Eezytrace Academy']].map(x => L(P + x[0], x[1])).join('') + '</div>' +
+    '<div class="mm-more"><p class="mm-h">Et bien plus...</p>' + [['Paramétrage sur-mesure',''],['Pilotage, Analyse et Aide à la prise de décisions',''],['Une équipe à vos côtés',''],['Capteurs, imprimantes, objets connectés...','#integrations'],['API & Intégrations','#integrations'],['Module Audit','']].map(x => L(P + x[1], x[0])).join('') + '</div></div>',
+  sect: '<div class="mm-cols c2"><div><p class="mm-h">Restauration collective</p>' + L(S, 'Tous domaines') +
+    [['Scolaire et universitaire','Cantines scolaires'],['Mairies et Collectivités','Cantines institutionnelles'],['Ehpad et Maisons de retraite','Ehpad, maisons de retraite'],['Hôpitaux','Hôpitaux, maisons de santé'],['Entreprises','Entreprises, administrations'],['Établissements pénitentiaires','Prisons, centres de détention, pénitenciers']].map(x => L(S + '#sous-secteurs', x[0], x[1])).join('') + '</div>' +
+    '<div><p class="mm-h">Autres secteurs</p>' + [['Restauration commerciale','Restaurants, brasseries, café-restaurant'],['Restauration en hôtellerie','Hôtels'],['Métiers de bouche','Boulangeries'],['Industrie','Sites de production, usines'],['Stations-service','Pompes à essence, boutiques, restaurants'],['Grande distribution','Supermarchés, commerces de proximité']].map(x => L(S, x[0], x[1])).join('') + '</div></div>'
+};
+const nav = [['fonc', 'Fonctionnalités', 'plateforme', P], ['sect', 'Secteurs', 'secteur', S], ['', 'Visite guidée', 'visite', 'visite.html'], ['', 'Offres', 'offres', 'offres.html']];
 document.body.insertAdjacentHTML('afterbegin',
   '<header class="nav" id="nav"><div class="wrap"><a class="logo" href="index.html" aria-label="Eezytrace, accueil"><img src="assets/eezytrace-logo.png" alt="Eezytrace" width="172" height="30"></a>' +
-  '<ul id="menu">' + nav.map(n => '<li><a href="' + n[0] + '"' + (n[2] === page ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a></li>').join('') + '<li class="m-only"><a href="https://manager.eezytrace.com">Se connecter</a></li></ul>' +
+  '<ul id="menu"><span class="mi" aria-hidden="true"></span>' + nav.map(n => '<li><a href="' + n[3] + '"' + (n[0] ? ' data-mm="' + n[0] + '"' : '') + (n[2] === page ? ' class="on" aria-current="page"' : '') + '>' + n[1] + (n[0] ? '<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' : '') + '</a></li>').join('') + '<li class="m-only"><a href="https://manager.eezytrace.com">Se connecter</a></li></ul>' +
   '<div class="nav-r"><a class="login" href="https://manager.eezytrace.com">Se connecter</a>' +
-  '<a class="nav-cta" href="demo.html">Réserver une démo <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5"/></svg></a>' +
-  '<button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">' + I('menu') + '</button></div></div></header>');
+  '<a class="nav-cta" href="demo.html">Demander une démo <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5"/></svg></a>' +
+  '<button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">' + I('menu') + '</button></div></div>' +
+  '<div class="mm" id="mm" aria-hidden="true"><div class="mm-box"><div class="mm-in">' + Object.keys(menus).map(k => '<div class="mm-p" data-p="' + k + '">' + menus[k] + '</div>').join('') + '</div></div></div></header>');
+
 
 document.body.insertAdjacentHTML('beforeend',
   '<footer class="foot"><div class="wrap"><div class="foot-g">' +
   '<div><img src="assets/eezytrace-logo.png" alt="Eezytrace" width="172" height="30"><p style="margin:20px 0 8px;max-width:30ch;color:#c4d3e1">Pilotez votre sécurité alimentaire. Protégez votre marque.</p><p style="margin:0">Eeworx SAS · Patio de l\'Alta, 365 chemin du Camp de Sarlier, 13400 Aubagne</p></div>' +
   '<div><h4>Plateforme</h4><a href="plateforme.html#terrain">Application terrain</a><a href="plateforme.html#manager">Espace Manager</a><a href="plateforme.html#score">Eezytrace Score</a><a href="plateforme.html#integrations">Matériel et intégrations</a><a href="plateforme.html#dsi">Sécurité et DSI</a></div>' +
   '<div><h4>Secteurs</h4><a href="restauration-collective.html">Restauration collective</a><a href="restauration-collective.html#sous-secteurs">Scolaire, Ehpad, hôpitaux</a><a href="etude-de-cas-areas.html">Voyage et loisirs</a></div>' +
-  '<div><h4>Eezytrace</h4><a href="etude-de-cas-areas.html">Études de cas</a><a href="offres.html">Offres</a><a href="demo.html">Réserver une démo</a><a href="https://manager.eezytrace.com">Espace Manager</a></div>' +
+  '<div><h4>Eezytrace</h4><a href="etude-de-cas-areas.html">Études de cas</a><a href="offres.html">Offres</a><a href="visite.html">Visite guidée</a><a href="demo.html">Demander une démo</a><a href="https://manager.eezytrace.com">Espace Manager</a></div>' +
   '</div><div class="foot-b"><span>© 2026 Eeworx · Eezytrace</span><span>Maquette non contractuelle réalisée par MBN Studio. Aucune donnée n\'est envoyée depuis ces pages.</span></div></div></footer>');
+
+/* méga-menu : un seul panneau qui se redimensionne et fait glisser son contenu d'un onglet à l'autre */
+{
+  const mm = document.getElementById('mm'), box = mm.querySelector('.mm-box'), menu = document.getElementById('menu'), mi = menu.querySelector('.mi');
+  const items = [...menu.querySelectorAll('a[data-mm]')], panes = [...mm.querySelectorAll('.mm-p')], order = Object.keys(menus);
+  let cur = null, t;
+  const pill = a => { if (!a) { mi.style.opacity = 0; return } mi.style.opacity = 1; mi.style.width = a.offsetWidth + 'px'; mi.style.transform = 'translateX(' + a.parentNode.offsetLeft + 'px)' };
+  const open = (k, a) => {
+    clearTimeout(t);
+    const p = panes.find(x => x.dataset.p === k), prev = cur;
+    panes.forEach(x => { const d = order.indexOf(x.dataset.p) - order.indexOf(k); x.classList.toggle('on', x === p); x.style.transform = x === p ? 'none' : 'translateX(' + (d < 0 ? -60 : 60) + 'px)' });
+    const W = box._W || (box._W = Math.max.apply(null, panes.map(x => x.offsetWidth)) + 24); box.style.width = W + 'px'; box.style.height = p.offsetHeight + 'px';
+    const w = W, R = mm.getBoundingClientRect(), r = a.getBoundingClientRect(), sc = mm.offsetWidth / (R.width || 1), vw = mm.offsetWidth, cx = (r.left + r.width / 2 - R.left) * sc; const cta = navEl.querySelector('.nav-cta'), cr = cta ? (cta.getBoundingClientRect().right - R.left) * sc : vw - 16; box.style.setProperty('--ax', Math.max(w / 2 + 16, cr - w / 2) + 'px');
+    mm.classList.add('open'); mm.classList.toggle('morph', !!prev); cur = k; items.forEach(i => i.classList.toggle('hot', i === a)); pill(a);
+  };
+  const shut = () => { mm.classList.remove('open', 'morph'); cur = null; items.forEach(i => i.classList.remove('hot')) };
+  const close = () => { t = setTimeout(() => { shut(); if (!menu.matches(':hover')) pill(menu.querySelector('a.on')) }, 120) };
+  items.forEach(a => { a.addEventListener('mouseenter', () => matchMedia('(min-width: 961px)').matches && open(a.dataset.mm, a)); a.addEventListener('focus', () => open(a.dataset.mm, a)); });
+  menu.querySelectorAll('a:not([data-mm])').forEach(a => a.addEventListener('mouseenter', () => { clearTimeout(t); shut(); pill(a) }));
+  menu.addEventListener('mouseleave', close); mm.addEventListener('mouseenter', () => clearTimeout(t)); mm.addEventListener('mouseleave', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close() });
+  addEventListener('load', () => pill(menu.querySelector('a.on')));
+  const q = new URLSearchParams(location.search).get('mm'); if (q) setTimeout(() => open(q, items.find(i => i.dataset.mm === q)), 100); setTimeout(() => pill(menu.querySelector('a.on')), 50);
+}
 
 const navEl = document.getElementById('nav');
 const burger = document.getElementById('burger');
@@ -67,3 +105,8 @@ document.querySelectorAll('[data-grid]').forEach(g => {
 
 window.EZ = { I, reduce };
 }
+(function(){var n=document.getElementById('nav');if(!n)return;document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px');function f(){n.classList.toggle('scrolled',scrollY>8)}f();addEventListener('scroll',f,{passive:true})})();
+
+/* arrivée sur une page : toujours en haut, sauf ancre explicite */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) { window.scrollTo(0, 0); addEventListener('load', () => window.scrollTo(0, 0)); }

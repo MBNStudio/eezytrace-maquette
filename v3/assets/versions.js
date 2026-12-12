@@ -2,10 +2,10 @@
    S'affiche en ligne (mbnstudio.github.io/eezytrace-maquette/, dossiers / v2/ v3/ v4/)
    et en local dans le repo client-eezytrace (dossiers maquette/ maquette-v2/ maquette-v3/ maquette-v4/,
    ouverts en fichier ou par un petit serveur) ; ailleurs (copie claude.ai), rien.
-   Garde la page en cours quand elle existe dans la version visée (V2 à V4 ont les mêmes pages).
+   Garde la page en cours quand elle existe dans la version visée (V2 à V4 ont les mêmes pages, la visite guidée en V3 et V4).
    Pour l'ajouter à une version : <script src="assets/versions.js"></script> avant </body>. */
 {
-const SAME = ['index.html', 'plateforme.html', 'restauration-collective.html', 'offres.html', 'etude-de-cas-areas.html', 'demo.html'];
+const SAME = ['index.html', 'plateforme.html', 'restauration-collective.html', 'offres.html', 'etude-de-cas-areas.html', 'demo.html', 'visite.html'];
 const path = decodeURIComponent(location.pathname);
 let base = '', dirs = null, local = false, rest = '';
 const on = path.indexOf('/eezytrace-maquette/');
@@ -20,7 +20,8 @@ if (dirs) {
   const cur = (V.slice(1).find(v => rest.startsWith(v[1])) || V[0])[0];
   const file = rest.split('/').pop() || 'index.html';
   // en fichier local, un dossier ne s'ouvre pas sur son index.html : on nomme toujours la page
-  const page = v => v[0] !== 'V1' && cur !== 'V1' && SAME.includes(file) ? file : 'index.html';
+  const ONLY = { 'visite.html': ['V3', 'V4'], 'etude-de-cas-totalenergies.html': ['V3'] };
+  const page = v => v[0] !== 'V1' && cur !== 'V1' && (SAME.includes(file) || ONLY[file]) && (!ONLY[file] || ONLY[file].includes(v[0])) ? file : 'index.html';
   const href = v => base + v[1] + (local ? page(v) : page(v) === 'index.html' ? '' : page(v));
   const css = '.mq-ver{position:fixed;z-index:9999;left:14px;bottom:14px;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(10,28,46,.1),0 12px 30px -14px rgba(5,18,32,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 12px/1 Inter,system-ui,sans-serif;color:#5d6f82}' +
     '.mq-ver span{margin-right:6px}.mq-ver a{display:grid;place-items:center;min-width:36px;height:30px;padding:0 10px;border-radius:999px;color:#0a1c2e;text-decoration:none;font-weight:600}' +
