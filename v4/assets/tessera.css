@@ -4,11 +4,11 @@
    Dessous, le titre en serif sur deux lignes, le texte et les appels à l'action, puis les logos clients. */
 body[data-page=home]{--nav-bg:#fafcfd}
 .tv-root{--tv-page:#fafcfd;--tv-ink:var(--navy);--tv-muted:var(--mute);--tv-soft:#eaf1f5;--tv-line:rgba(10,28,46,.09);
-  position:relative;width:100%;height:calc(100svh - 86px);min-height:600px;max-height:1000px;overflow:hidden;container-type:size;
+  position:relative;width:100%;height:100svh;min-height:688px;max-height:1088px;overflow:hidden;container-type:size;
   display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:var(--tv-page);color:var(--tv-ink);font-family:var(--text);isolation:isolate;
   --tv-g:clamp(18px,3.6cqw,56px)}
-@media(max-width:1060px){.tv-root{height:calc(100svh - 76px)}}
-@media(max-width:767px){.tv-root{height:auto;min-height:0;max-height:none;container-type:inline-size;grid-template-rows:auto auto auto}.tv-band{height:470px}}
+@media(max-width:1060px){.tv-root{height:100svh}}
+@media(max-width:767px){.tv-root{height:auto;min-height:0;max-height:none;container-type:inline-size;grid-template-rows:auto auto auto}.tv-band{height:544px}}
 .tv-root *{box-sizing:border-box}
 .tv-root img{max-width:none;display:block}
 .tv-root a{color:inherit;text-decoration:none}
@@ -113,3 +113,6 @@ body[data-page=home]{--nav-bg:#fafcfd}
 }
 @container (max-height:640px){.tv-u{display:none}}
 @media (prefers-reduced-motion:reduce){.tv-step,.tv-figs{animation:none}.tv-flow::after{display:none}}
+/* le hero passe sous la barre de navigation flottante : le contenu de la bande commence sous elle */
+.tv-mix{top:88px}
+@media(max-width:1060px){.tv-mix{top:74px}}
