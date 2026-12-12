@@ -324,5 +324,6 @@ function k(){var S=+s.value,H=+h.value,C=+c.value;document.getElementById('go-s'
   document.getElementById('slots').innerHTML = out.map((d, i) => '<a href="demo.html#' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + '"><span>' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }) + '</span><b>' + times[i] + '</b></a>').join('') + '<a class="all" href="demo.html"><b>Tous les créneaux</b></a>';
 }
 </script>
+<script src="assets/versions.js"></script>
 </body>
 </html>

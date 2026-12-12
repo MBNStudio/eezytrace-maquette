@@ -189,5 +189,6 @@
   (function(){var e=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||location.search.indexOf('static')>-1){e.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});e.forEach(function(x){io.observe(x)})})();
 }
 </script>
+<script src="assets/versions.js"></script>
 </body>
 </html>
