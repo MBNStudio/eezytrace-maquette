@@ -1,4 +1,9 @@
-/* V6 — message et indicateurs du premier écran */
+/* Maintenir les décors de l'accueil dans la largeur de l'écran. */
+html {
+  overflow-x: clip;
+}
+
+/* Message et indicateurs du premier écran */
 .hx {
   position: relative;
   isolation: isolate;
@@ -42,7 +47,6 @@
   width: 100%;
   height: 100%;
 }
-body[data-page="home"] .nav .wrap,
 .hx .wrap {
   width: 88%;
   max-width: 1450px;

@@ -1,8 +1,8 @@
-/* Sélecteur de version de la maquette (V1 à V6), en pastille en bas à gauche.
-   S'affiche en ligne (mbnstudio.github.io/eezytrace-maquette/, dossiers / v2/ v3/ v4/ v5/ v6/)
-   et en local dans le repo client-eezytrace (dossiers maquette/ maquette-v2/ maquette-v3/ maquette-v4/ maquette-v5/ maquette-v6/,
+/* Sélecteur de version de la maquette (V1 à V5), en pastille en bas à gauche.
+   S'affiche en ligne (mbnstudio.github.io/eezytrace-maquette/, dossiers / v2/ v3/ v4/ v5/)
+   et en local dans le repo client-eezytrace (dossiers maquette/ maquette-v2/ maquette-v3/ maquette-v4/ maquette-v5/,
    ouverts en fichier ou par un petit serveur) ; ailleurs (copie claude.ai), rien.
-   Garde la page en cours quand elle existe dans la version visée (visite guidée dès la V3, étude TotalEnergies en V3 et V6 ; la V5 n'a que l'accueil, la visite guidée et les offres).
+   Garde la page en cours quand elle existe dans la version visée (visite guidée dès la V3, étude TotalEnergies en V3 ; la V5 n'a que l'accueil, la visite guidée et les offres).
    Pour l'ajouter à une version : <script src="assets/versions.js"></script> avant </body>. */
 {
 const SAME = ['index.html', 'plateforme.html', 'restauration-collective.html', 'offres.html', 'etude-de-cas-areas.html', 'demo.html', 'visite.html'];
@@ -11,16 +11,16 @@ let base = '', dirs = null, local = false, rest = '';
 const on = path.indexOf('/eezytrace-maquette/');
 const loc = path.match(/^(.*\/)(maquette(?:-v\d)?)\/(.*)$/);
 if (location.hostname === 'mbnstudio.github.io' && on === 0) {
-  base = '/eezytrace-maquette/'; dirs = ['', 'v2/', 'v3/', 'v4/', 'v5/', 'v6/']; rest = path.slice(base.length);
+  base = '/eezytrace-maquette/'; dirs = ['', 'v2/', 'v3/', 'v4/', 'v5/']; rest = path.slice(base.length);
 } else if (loc && (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) {
-  base = loc[1]; dirs = ['maquette/', 'maquette-v2/', 'maquette-v3/', 'maquette-v4/', 'maquette-v5/', 'maquette-v6/']; rest = loc[2] + '/' + loc[3]; local = true;
+  base = loc[1]; dirs = ['maquette/', 'maquette-v2/', 'maquette-v3/', 'maquette-v4/', 'maquette-v5/']; rest = loc[2] + '/' + loc[3]; local = true;
 }
 if (dirs) {
-  const V = ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'].map((n, i) => [n, dirs[i]]);
+  const V = ['V1', 'V2', 'V3', 'V4', 'V5'].map((n, i) => [n, dirs[i]]);
   const cur = (V.slice(1).find(v => rest.startsWith(v[1])) || V[0])[0];
   const file = rest.split('/').pop() || 'index.html';
   // en fichier local, un dossier ne s'ouvre pas sur son index.html : on nomme toujours la page
-  const ONLY = { 'visite.html': ['V3', 'V4', 'V5', 'V6'], 'etude-de-cas-totalenergies.html': ['V3', 'V6'] };
+  const ONLY = { 'visite.html': ['V3', 'V4', 'V5'], 'etude-de-cas-totalenergies.html': ['V3'] };
   // la V5 ne travaille que l'accueil, la visite guidée et les offres
   const HAS = { V5: ['index.html', 'visite.html', 'offres.html'] };
   const page = v => v[0] !== 'V1' && cur !== 'V1' && (SAME.includes(file) || ONLY[file]) && (!ONLY[file] || ONLY[file].includes(v[0])) && (!HAS[v[0]] || HAS[v[0]].includes(file)) ? file : 'index.html';
