@@ -1,6 +1,6 @@
-/* Sélecteur de version de la maquette (V1 à V6), en pastille en bas à gauche.
-   S'affiche en ligne (mbnstudio.github.io/eezytrace-maquette/, dossiers / v2/ v3/ v4/ v5/ v6/)
-   et en local dans le repo client-eezytrace (dossiers maquette/ maquette-v2/ maquette-v3/ maquette-v4/ maquette-v5/ maquette-v6/,
+/* Sélecteur de version de la maquette (V1 à V4 et V6), en pastille en bas à gauche.
+   S'affiche en ligne (mbnstudio.github.io/eezytrace-maquette/, dossiers / v2/ v3/ v4/ v6/)
+   et en local dans le repo client-eezytrace (dossiers maquette/ maquette-v2/ maquette-v3/ maquette-v4/ maquette-v6/,
    ouverts en fichier ou par un petit serveur) ; ailleurs (copie claude.ai), rien.
    Garde la page en cours quand elle existe dans la version visée (visite guidée dès la V3 et étude TotalEnergies en V3 et V6).
    Pour l'ajouter à une version : <script src="assets/versions.js"></script> avant </body>. */
@@ -11,16 +11,16 @@ let base = '', dirs = null, local = false, rest = '';
 const on = path.indexOf('/eezytrace-maquette/');
 const loc = path.match(/^(.*\/)(maquette(?:-v\d)?)\/(.*)$/);
 if (location.hostname === 'mbnstudio.github.io' && on === 0) {
-  base = '/eezytrace-maquette/'; dirs = ['', 'v2/', 'v3/', 'v4/', 'v5/', 'v6/']; rest = path.slice(base.length);
+  base = '/eezytrace-maquette/'; dirs = ['', 'v2/', 'v3/', 'v4/', 'v6/']; rest = path.slice(base.length);
 } else if (loc && (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) {
-  base = loc[1]; dirs = ['maquette/', 'maquette-v2/', 'maquette-v3/', 'maquette-v4/', 'maquette-v5/', 'maquette-v6/']; rest = loc[2] + '/' + loc[3]; local = true;
+  base = loc[1]; dirs = ['maquette/', 'maquette-v2/', 'maquette-v3/', 'maquette-v4/', 'maquette-v6/']; rest = loc[2] + '/' + loc[3]; local = true;
 }
 if (dirs) {
-  const V = ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'].map((n, i) => [n, dirs[i]]);
+  const V = ['V1', 'V2', 'V3', 'V4', 'V6'].map((n, i) => [n, dirs[i]]);
   const cur = (V.slice(1).find(v => rest.startsWith(v[1])) || V[0])[0];
   const file = rest.split('/').pop() || 'index.html';
   // en fichier local, un dossier ne s'ouvre pas sur son index.html : on nomme toujours la page
-  const ONLY = { 'visite.html': ['V3', 'V4', 'V5', 'V6'], 'etude-de-cas-totalenergies.html': ['V3', 'V6'] };
+  const ONLY = { 'visite.html': ['V3', 'V4', 'V6'], 'etude-de-cas-totalenergies.html': ['V3', 'V6'] };
   const page = v => v[0] !== 'V1' && cur !== 'V1' && (SAME.includes(file) || ONLY[file]) && (!ONLY[file] || ONLY[file].includes(v[0])) ? file : 'index.html';
   const href = v => base + v[1] + (local ? page(v) : page(v) === 'index.html' ? '' : page(v));
   const css = '.mq-ver{position:fixed;z-index:9999;left:14px;bottom:14px;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(10,28,46,.1),0 12px 30px -14px rgba(5,18,32,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 12px/1 Inter,system-ui,sans-serif;color:#5d6f82}' +
@@ -32,7 +32,7 @@ if (dirs) {
     V.map(v => '<a href="' + encodeURI(href(v)) + '"' + (v[0] === cur ? ' aria-current="page"' : '') + '>' + v[0] + '</a>').join('') + '</nav>');
   // Sur téléphone, le choix de version reste accessible sans masquer les indicateurs.
   const right=document.querySelector('.nav .nav-r');
-  if (right && (cur==='V5'||cur==='V6')) {
+  if (right && cur==='V6') {
     document.head.insertAdjacentHTML('beforeend','<style>.mq-select{display:none}@media(max-width:760px){.mq-ver{display:none}.nav .nav-r{gap:10px}.mq-select{display:block;flex:none;color:#123048;background:#edf6fb;border:1px solid #d5e6f0;font:650 12px Inter,system-ui;border-radius:20px;padding:8px 6px;max-width:62px}}@media(max-width:570px){.nav .nav-cta{display:none}}</style>');
     const sel=document.createElement('select');
     sel.setAttribute('aria-label','Version de la maquette');
