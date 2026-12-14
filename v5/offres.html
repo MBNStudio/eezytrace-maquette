@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offres · Maquette Eezytrace</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.phero{padding-bottom:clamp(32px,4vw,48px)}
+.guide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.g-q{padding:clamp(24px,3.5vw,40px);display:grid;gap:24px}
+.g-q fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.g-q legend{font:700 1.05rem var(--disp);color:var(--ink);margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 .94rem var(--text);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opts label:hover span{border-color:#9fb1c2}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.g-r{background:var(--navy);color:#c8d6e3;padding:clamp(24px,3.5vw,40px);display:grid;align-content:center;gap:12px}
+.g-r small{color:#8ea4b9;font-size:.9rem}
+.g-r strong{font:800 clamp(2.4rem,4.4vw,3.4rem)/1 var(--disp);color:#fff;letter-spacing:-.03em}
+.g-r p{margin:0}
+.g-r .btn{justify-self:start;margin-top:10px}
+@media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}}
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:32px 28px;border-radius:26px;border:1.5px solid var(--line);background:#fff;transition:border-color .25s,box-shadow .25s,transform .25s}
+.plan h3{font-size:1.6rem;font-weight:800;margin:0}
+.plan .tag{font-weight:600;color:var(--ink)}
+.plan .ticks{font-size:.96rem;align-content:start}
+.plan .flag{position:absolute;top:-14px;left:26px;padding:5px 12px;border-radius:999px;background:var(--sun);color:#3a2a00;font:700 .82rem var(--disp);opacity:0;transform:translateY(4px);transition:.25s}
+.plan.rec{border-color:var(--cyan);box-shadow:0 24px 48px -24px rgba(20,180,216,.6);transform:translateY(-4px)}
+.plan.rec .flag{opacity:1;transform:none}
+.plan.dark{background:var(--navy);border-color:var(--navy);color:#c8d6e3}
+.plan.dark h3,.plan.dark .tag{color:#fff}
+.plan.dark .ticks li::before{background-color:#123a55}
+.plan.dark.rec{border-color:var(--cyan)}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.cmp-w{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:#fff}
+.cmp{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
+.cmp th,.cmp td{padding:16px 20px;border-bottom:1px solid #edf1f5;text-align:left}
+.cmp thead th{position:sticky;top:0;background:#fff;font:800 1.05rem var(--disp);color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.cmp thead th:not(:first-child),.cmp td:not(:first-child){text-align:center;width:16%}
+.cmp tbody th{font:800 .98rem var(--disp);color:var(--ink);background:var(--soft);padding-block:12px}
+.cmp tbody tr:last-child td{border-bottom:0}
+.y,.n,.o{display:inline-grid;place-items:center}
+.y{width:28px;height:28px;border-radius:50%;background:var(--cyan-l);color:var(--cyan-d)}
+.y .ico{width:16px;height:16px;stroke-width:3}
+.n{color:#a3b2c0;font-weight:600}
+.o{padding:3px 10px;border-radius:999px;background:#fdf1dc;color:#7a4a00;font:600 .8rem var(--text)}
+.cmp .hl{background:rgba(20,180,216,.06)}
+@media(max-width:600px){.cmp th,.cmp td{padding:12px 10px;font-size:.88rem}}
+
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.extra{grid-template-columns:minmax(0,1fr)}}
+.plan{display:flex!important;flex-direction:column;gap:20px}.plan>.btn{margin-top:auto;height:56px;min-height:56px;padding:0 24px!important;display:flex;align-items:center;justify-content:center;flex:0 0 56px;align-self:stretch}
+</style>
+<script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
+(function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
+</head>
+<body data-page="offres">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="thermo" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="gauge" viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.4"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3.5h6v1M9 11l2 2 4-4M9 17h6"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V15"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.4-4.6"/></symbol>
+<symbol id="plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+<symbol id="sensor" viewBox="0 0 24 24"><rect x="7" y="9" width="10" height="12" rx="2"/><path d="M12 13v4M8.5 6a5 5 0 0 1 7 0M6 3.5a8.5 8.5 0 0 1 12 0"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.1 2.5 3.5 5.2"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><path d="M4 21V5.5L13 3v18M13 9l7 2.5V21M3 21h18"/><path d="M7.5 8h2M7.5 12h2M7.5 16h2M16 14h1M16 17.5h1"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5l5.5-3v9l-5.5-3z"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.6-8.3.9 1.7 1.8 2.6 3 3.1.3-2.6 1.3-4.7 3.2-6.6.4 3.3 3.2 5.6 3.2 10.1 0 4.5-2.6 7.9-6.5 7.9z"/></symbol>
+<symbol id="spray" viewBox="0 0 24 24"><path d="M8 10h6v11H8zM9 10V6.5h4V10M13 6.5h2.5L17 5M18.5 8.5h2M18.5 4.5l1.5-1M18.5 12l1.5 1"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></symbol>
+<symbol id="offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4.3-2.4M19 13a10 10 0 0 0-2.6-1.8M2 9.5a14.5 14.5 0 0 1 4.6-2.9M22 9.5A14.5 14.5 0 0 0 11 5.6"/><circle cx="12" cy="20" r=".8"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+<symbol id="api" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+<symbol id="school" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/><circle cx="12" cy="11" r="1.6"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5h7v2M3 12.5h18"/></symbol>
+<symbol id="town" viewBox="0 0 24 24"><path d="M3 21h18M4.5 21V9.5L12 4l7.5 5.5V21M8 21v-6h8v6M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M10.5 13.5L3 11l1.5-1.5 7.5.5 4.5-5c1-1 2.5-1.2 3-.7s.3 2-.7 3l-5 4.5.5 7.5L13 21l-2.5-7.5z"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M12 3.5l9 4.5-9 4.5L3 8z"/><path d="M3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+</svg>
+
+
+<section class="phero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Offres</span></nav>
+    <div class="sec-head" style="margin-bottom:0"><h1>Choisissez l'offre qui vous convient</h1><p class="lead">Nos offres sont sur-mesures. La flexibilité d'Eezytrace vous permet de profiter d'offres adaptées à vos besoin.</p></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <div class="plans" id="plans">
+      <div class="plan rv"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Essential</h3><p class="tag" style="margin:6px 0 0">La solution prête à l'emploi</p></div>
+        <ul class="ticks"><li>Autocontrôles de votre secteur</li><li>Application mobile</li><li>1 accès à l'Espace Manager</li><li>Assistance par email</li></ul>
+        <a class="btn btn-o" href="demo.html">Nous contacter</a></div>
+      <div class="plan rec rv"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Premium</h3><p class="tag" style="margin:6px 0 0">La solution sur-mesure pour faire entrer votre entreprise dans le digital</p></div>
+        <ul class="ticks"><li>Accès illimités à l'Espace Manager</li><li>Customer Success Manager dédié</li><li>&amp; assistance par email et téléphone</li></ul>
+        <a class="btn btn-p" href="demo.html">Nous contacter</a></div>
+      <div class="plan dark rv"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Smart</h3><p class="tag" style="margin:6px 0 0">Automatisez votre maîtrise des risques grâce à Eezytrace Score</p></div>
+        <ul class="ticks"><li>Les avantages de l'offre Premium</li><li>Les modules Eezytrace Score &amp; Explore</li></ul>
+        <a class="btn btn-p" href="demo.html">Nous contacter</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="sec-head"><h2>Comparez les fonctionnalités</h2><p class="lead">Et trouvez l'offre qui vous correspond</p></div>
+    <div class="cmp-w"><table class="cmp" id="cmp"><thead><tr><th scope="col"></th><th scope="col">Essential</th><th scope="col">Premium</th><th scope="col">Smart</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head c"><h2>FAQ sur la tarification</h2><p class="lead">Cette FAQ concerne les offres Premium et Smart.</p></div>
+    <div class="faq">
+      <details open><summary>Quel est le mode de facturation ?</summary><p>L'abonnement est facturé annuellement terme à échoir par prélèvement ou virement bancaire.</p></details>
+      <details><summary>Quelle est la durée d'un contrat ?</summary><p>Les offres Premium et Smart fonctionnent avec un engagement de 36 mois.</p></details>
+      <details><summary>Est-ce que mon paramétrage peut évoluer ?</summary><p>Nous réalisons sur simple demande et à volonté les modifications de vos autocontrôles qui concernent l'ensemble de vos sites, pour tous vos modules choisis.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><div class="cta-band"><div><h2>Prêt à adopter la Smart Compliance ?</h2><p>Digitalisez vos autocontrôles. Automatisez votre maîtrise des risques.</p></div><a class="btn btn-d" href="demo.html">Demander une démo</a></div></div>
+</section>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const Y = 'y', N = 'n', O = 'o';
+  const rows = [
+    ['Application'],
+    ['Personnalisation des données de chaque site : utilisateurs, listes, fournisseurs, équipements...', N, Y, Y],
+    ['Paramétrage de vos autocontrôles et modifications dans le temps', N, Y, Y],
+    ['Matériels : Tablette Android, Thermomètre, Capteurs, Imprimante d\'étiquettes...', N, O, O],
+    ['Espace Manager'],
+    ['Historique des données', Y, Y, Y],
+    ['Gestion des Non Conformités, Messages, Alertes, Gestion documentaire...', Y, Y, Y],
+    ['Comptes et profils illimités', N, Y, Y],
+    ['Tableaux de bord pour le suivi quotidien', N, Y, Y],
+    ['Assistance par téléphone', N, Y, Y],
+    ['BUSINESS intelligence'],
+    ['Module Explore', N, O, Y],
+    ['Tableaux de bord sur-demande', N, O, O],
+    ['Eezytrace Score'],
+    ['Évaluation automatique de risques de vos sites', N, N, Y],
+    ['Rapports de synthèse automatiques', N, N, Y]
+  ];
+  const cell = v => v === Y ? '<span class="y" aria-label="Inclus">' + EZ.I('check') + '</span>' : v === O ? '<span class="o">Option</span>' : '<span class="n" aria-label="Non inclus">—</span>';
+  const tb = document.querySelector('#cmp tbody');
+  tb.innerHTML = rows.map(r => r.length === 1 ? '<tr><th colspan="4" scope="rowgroup">' + r[0] + '</th></tr>' : '<tr><td>' + r[0] + '</td>' + r.slice(1).map((v, i) => '<td data-i="' + i + '">' + cell(v) + '</td>').join('') + '</tr>').join('');
+
+  (function(){var e=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||location.search.indexOf('static')>-1){e.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});e.forEach(function(x){io.observe(x)})})();
+}
+</script>
+<script src="assets/versions.js"></script>
+</body>
+</html>
