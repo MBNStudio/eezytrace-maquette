@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/product.css">
 <link rel="stylesheet" href="assets/hero.css?v=15">
 <link rel="stylesheet" href="assets/indicateurs.css">
-<link rel="stylesheet" href="assets/variantes.css?v=15">
+<link rel="stylesheet" href="assets/variantes.css?v=16">
 <style>
 .lband{background:#fff;padding:clamp(36px,4.5vw,52px) 0;border-bottom:1px solid var(--line)}
 .lband p{text-align:center;color:var(--mute);margin:0 0 28px}
@@ -256,7 +256,23 @@
         <h2>Combien pouvez-vous gagner avec Eezytrace ?</h2>
         <output class="vs-big" data-o="eu" for="sim-s sim-h sim-c"></output><p>de temps rendu à vos équipes chaque année</p>
       </div>
-      <div class="vs-cards"><div class="gs-r"><label for="sim-s">Nombre de sites <output data-o="s"></output></label><input id="sim-s" type="range" data-k="s" min="1" max="1000" value="120" aria-label="Nombre de sites"><small><span>1</span><span>1 000</span></small></div><p class="vs-hyp">Hypothèses de calcul, modifiables</p><div class="gs-r"><label for="sim-h">Heures libérées par site et par an <output data-o="h"></output></label><input id="sim-h" type="range" data-k="h" min="100" max="700" value="600" step="10" aria-label="Heures libérées par site et par an"><small><span>100 h</span><span>700 h</span></small></div><div class="gs-r"><label for="sim-c">Coût horaire chargé <output data-o="c"></output></label><input id="sim-c" type="range" data-k="c" min="10" max="40" value="15" aria-label="Coût horaire chargé"><small><span>10 €</span><span>40 €</span></small></div></div>
+      <div class="vs-cards">
+        <div class="gs-r">
+          <div class="vs-sites">
+            <label for="site-count">Nombre de sites</label>
+            <div class="vs-stepper">
+              <button type="button" data-step="-1" aria-label="Retirer un site">−</button>
+              <input id="site-count" type="number" inputmode="numeric" min="1" max="1000" step="1" value="120">
+              <button type="button" data-step="1" aria-label="Ajouter un site">+</button>
+            </div>
+          </div>
+          <input id="sim-s" type="range" data-k="s" min="1" max="1000" value="120" aria-label="Nombre de sites par curseur">
+          <small><span>1</span><span>1 000</span></small>
+        </div>
+        <p class="vs-hyp">Hypothèses de calcul, modifiables</p>
+        <div class="gs-r"><label for="sim-h">Heures libérées par site et par an <output data-o="h"></output></label><input id="sim-h" type="range" data-k="h" min="100" max="700" value="600" step="10" aria-label="Heures libérées par site et par an"><small><span>100 h</span><span>700 h</span></small></div>
+        <div class="gs-r"><label for="sim-c">Coût horaire chargé <output data-o="c"></output></label><input id="sim-c" type="range" data-k="c" min="10" max="40" value="15" aria-label="Coût horaire chargé"><small><span>10 €</span><span>40 €</span></small></div>
+      </div>
       <a class="btn" href="demo.html">Vérifier ce calcul en démo <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </div>
@@ -328,7 +344,7 @@ function k(){var S=+s.value,H=+h.value,C=+c.value;document.getElementById('go-s'
     '<a class="all" href="demo.html"><b>Tous les créneaux</b></a>';
 }
 </script>
-<script src="assets/variantes.js?v=14"></script>
+<script src="assets/variantes.js?v=16"></script>
 <script src="assets/versions.js?v=15"></script>
 </body>
 </html>

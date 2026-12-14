@@ -51,9 +51,13 @@ $$('[data-cf-it]').forEach(box => {
 const f = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, ' ');
 $$('[data-sim]').forEach(box => {
   const k = n => box.querySelector('[data-k=' + n + ']'), s = k('s'), h = k('h'), c = k('c');
+  const count = box.querySelector('#site-count');
+  const steps = $$('.vs-stepper button', box);
   const set = (o, t) => $$('[data-o=' + o + ']', box).forEach(e => { e.textContent = t });
   const up = () => {
     const S = +s.value, H = +h.value, C = +c.value;
+    if (count && count.value !== s.value) count.value = s.value;
+    steps.forEach(btn => { btn.disabled = btn.dataset.step === '-1' ? S <= +s.min : S >= +s.max });
     [s, h, c].forEach(r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
     set('s', f(S)); set('sl', S > 1 ? 'sites' : 'site'); set('h', f(H) + ' h'); set('c', C + ' €');
     set('th', f(S * H) + ' h'); set('eu', f(S * H * C) + ' €'); set('ps', f(H * C) + ' €');
@@ -65,7 +69,27 @@ $$('[data-sim]').forEach(box => {
   const lit = () => ticks.forEach(([r, l]) => { const p = (r.value - r.min) / (r.max - r.min); l.forEach((i, j) => i.classList.toggle('on', j / 10 <= p + 1e-9)) });
   [s, h, c].forEach(r => r.addEventListener('input', lit));
   [s, h, c].forEach(r => r.addEventListener('input', up));
-  $$('[data-set]', box).forEach(b => b.addEventListener('click', () => { s.value = b.dataset.set; up() }));
+  // Le curseur applique ses bornes et son pas à toutes les saisies.
+  const setSites = value => {
+    s.value = value;
+    s.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  if (count) {
+    const selectCount = () => count.select();
+    count.addEventListener('focus', () => {
+      selectCount();
+      count.addEventListener('click', selectCount, { once: true });
+    });
+    count.addEventListener('input', () => {
+      if (count.value !== '') setSites(count.value);
+    });
+    count.addEventListener('blur', () => { count.value = s.value });
+    count.addEventListener('keydown', e => {
+      if (e.key === 'Enter') count.blur();
+    });
+    steps.forEach(btn => btn.addEventListener('click', () => setSites(+s.value + +btn.dataset.step)));
+  }
+  $$('[data-set]', box).forEach(b => b.addEventListener('click', () => setSites(b.dataset.set)));
   up(); lit();
 });
 
