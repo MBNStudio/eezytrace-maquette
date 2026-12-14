@@ -119,7 +119,12 @@ if (!location.hash) { window.scrollTo(0, 0); addEventListener('load', () => wind
   const root = document.documentElement;
   if (root.classList.contains('embed')) return;
   const OK = /^(index|visite|offres|demo)\.html([?#]|$)|^#/;
-  const off = () => document.querySelectorAll('a[href]').forEach(a => { if (!OK.test(a.getAttribute('href'))) { a.removeAttribute('href'); a.classList.add('off') } });
+  const off = () => document.querySelectorAll('a[href]').forEach(a => {
+    // Le sélecteur de maquettes reste actif, même vers les pages absentes de la V5.
+    if (a.closest('.mq-ver') || OK.test(a.getAttribute('href'))) return;
+    a.removeAttribute('href');
+    a.classList.add('off');
+  });
   off(); addEventListener('DOMContentLoaded', off); addEventListener('load', off);
   document.body.insertAdjacentHTML('beforeend', '<dialog class="bk-dlg" id="bk-dlg" aria-label="Demander une démo"><span class="bk-grip" aria-hidden="true"></span><button class="bk-x" type="button" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button><iframe title="Demander une démo" src="about:blank"></iframe></dialog>');
   const dlg = document.getElementById('bk-dlg'), frame = dlg.querySelector('iframe');
