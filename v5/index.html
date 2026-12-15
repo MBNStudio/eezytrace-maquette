@@ -8,14 +8,14 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/product.css">
-<link rel="stylesheet" href="assets/hero.css?v=15">
-<link rel="stylesheet" href="assets/indicateurs.css">
-<link rel="stylesheet" href="assets/scenes.css?v=2">
-<link rel="stylesheet" href="assets/variantes.css?v=17">
+<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/product.css?v=21">
+<link rel="stylesheet" href="assets/hero.css?v=21">
+<link rel="stylesheet" href="assets/indicateurs.css?v=21">
+<link rel="stylesheet" href="assets/scenes.css?v=21">
+<link rel="stylesheet" href="assets/variantes.css?v=21">
 <style>
-.lband{background:#fff;padding:clamp(36px,4.5vw,52px) 0;border-bottom:1px solid var(--line)}
+.lband{background:var(--page);padding:clamp(36px,4.5vw,52px) 0;border-bottom:1px solid var(--line)}
 .lband p{text-align:center;color:var(--mute);margin:0 0 28px}
 .lband p b{color:var(--ink)}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -35,7 +35,7 @@
 
 .flow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .flow [role=tablist]{display:grid;gap:12px}
-.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;text-align:left;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;position:relative;overflow:hidden}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;text-align:left;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;color:inherit;position:relative;overflow:hidden}
 .step .badge{margin:0}
 .step .h{display:block;font:700 1.2rem/1.25 var(--disp);color:var(--ink);letter-spacing:-.01em;margin:2px 0 6px}
 .step .p{display:block;font-size:.97rem}
@@ -50,15 +50,15 @@
 .flow-v [role=tabpanel]:not([hidden]){animation:slin .5s ease-out}
 .alert-c{width:min(380px,100%);display:grid;gap:12px}
 .alert-c .toast{position:static;width:auto}
-.assign{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#123a55;color:#dce6ef;font-size:.86rem}
+.assign{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--navy-b);color:#dce6ef;font-size:.86rem}
 .assign .av{width:34px;height:34px;font-size:.8rem}
 .score-c{width:min(420px,100%);background:#fff;border-radius:20px;padding:22px}
 @media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}}
 
-.roles [role=tablist]{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-bottom:32px}
+.roles [role=tablist]{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:32px}
 .roles [role=tab]{min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:transparent;font:600 .98rem var(--text);color:var(--body);cursor:pointer}
-.roles [role=tab][aria-selected=true]{background:var(--ink);color:#fff}
-.role{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4vw,52px)}
+.roles [role=tab][aria-selected=true]{background:var(--solid);color:var(--solid-t)}
+.role{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4vw,52px)}
 .role h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:800;margin-bottom:14px}
 .role-p{background:var(--navy);border-radius:20px;padding:28px;color:#c8d6e3;display:grid;align-content:space-between;gap:20px}
 .role-p strong{display:block;font:800 clamp(2.6rem,4.5vw,3.6rem)/1 var(--disp);color:#fff;letter-spacing:-.03em}
@@ -84,7 +84,7 @@
 @media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
 
 .res{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.res span{font:700 .85rem var(--disp);padding:7px 12px;border-radius:10px;background:var(--cyan-l);color:#075c72}
+.res span{font:700 .85rem var(--disp);padding:7px 12px;border-radius:10px;background:var(--cyan-l);color:var(--cyan-dd)}
 .q-card{display:grid;gap:22px;align-content:space-between}
 .q-card .brand{display:flex;align-items:center;gap:12px;height:64px;font:700 1rem var(--disp);color:var(--mute)}
 .q-card .brand img{width:auto;max-width:170px}
@@ -102,7 +102,9 @@
 </style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
-<link rel="stylesheet" href="assets/booking.css">
+<link rel="stylesheet" href="assets/booking.css?v=21">
+<link rel="stylesheet" href="assets/themes.css?v=21">
+<script src="assets/themes.js?v=21"></script>
 </head>
 <body data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -164,9 +166,10 @@
     </div>
     <div class="art" role="img" aria-label="Bouclier Eezytrace en relief"></div>
   </div>
+  <a class="hx-down" href="#suite" aria-label="Découvrir la suite de la page"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 
-<section class="lband" aria-label="Références">
+<section class="lband" id="suite" aria-label="Références">
   <div class="wrap"><p><b>Plus de 60 000 utilisateurs</b> de la restauration nous font déjà confiance</p></div>
   <div class="marq">
     <div class="marq-t"><div class="marq-g"><img src="assets/logos/totalenergies.webp" alt="TotalEnergies" style="height:68px" loading="lazy"><img src="assets/logos/iss.webp" alt="ISS" style="height:52px" loading="lazy"><img src="assets/logos/areas.webp" alt="Areas" style="height:72px" loading="lazy"><img src="assets/logos/elior.png" alt="Elior" style="height:58px" loading="lazy"><img src="assets/logos/buffalo-grill.webp" alt="Buffalo Grill" style="height:40px" loading="lazy"><img src="assets/logos/leon.webp" alt="Léon" style="height:42px" loading="lazy"><img src="assets/logos/popeyes.webp" alt="Popeyes" style="height:30px" loading="lazy"><img src="assets/logos/intermarche.webp" alt="Intermarché" style="height:34px" loading="lazy"><img src="assets/logos/lagardere-travel-retail.webp" alt="Lagardère Travel Retail" style="height:40px" loading="lazy"><img src="assets/logos/courtepaille.webp" alt="Courtepaille" style="height:46px" loading="lazy"><img src="assets/logos/groupe-bertrand.webp" alt="Groupe Bertrand" style="height:56px" loading="lazy"><img src="assets/logos/louvre-hotels.webp" alt="Louvre Hotels Group" style="height:30px" loading="lazy"><img src="assets/logos/boulangerie-louise.webp" alt="Boulangerie Louise" style="height:58px" loading="lazy"><img src="assets/logos/caisse-ecoles-paris-10.png" alt="Caisse des écoles du 10e" style="height:56px" loading="lazy"></div><div class="marq-g" aria-hidden="true"><img src="assets/logos/totalenergies.webp" alt="" style="height:68px" loading="lazy"><img src="assets/logos/iss.webp" alt="" style="height:52px" loading="lazy"><img src="assets/logos/areas.webp" alt="" style="height:72px" loading="lazy"><img src="assets/logos/elior.png" alt="" style="height:58px" loading="lazy"><img src="assets/logos/buffalo-grill.webp" alt="" style="height:40px" loading="lazy"><img src="assets/logos/leon.webp" alt="" style="height:42px" loading="lazy"><img src="assets/logos/popeyes.webp" alt="" style="height:30px" loading="lazy"><img src="assets/logos/intermarche.webp" alt="" style="height:34px" loading="lazy"><img src="assets/logos/lagardere-travel-retail.webp" alt="" style="height:40px" loading="lazy"><img src="assets/logos/courtepaille.webp" alt="" style="height:46px" loading="lazy"><img src="assets/logos/groupe-bertrand.webp" alt="" style="height:56px" loading="lazy"><img src="assets/logos/louvre-hotels.webp" alt="" style="height:30px" loading="lazy"><img src="assets/logos/boulangerie-louise.webp" alt="" style="height:58px" loading="lazy"><img src="assets/logos/caisse-ecoles-paris-10.png" alt="" style="height:56px" loading="lazy"></div></div>
@@ -311,15 +314,15 @@
 </section>
 
 
-<script src="assets/site.js?v=17"></script>
-<script src="assets/hero.js?v=17"></script>
-<script src="assets/scenes.js?v=2"></script>
+<script src="assets/site.js?v=21"></script>
+<script src="assets/hero.js?v=21"></script>
+<script src="assets/scenes.js?v=21"></script>
 <script>(function(){var f=function(n){return Math.round(n).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')},s=document.getElementById('g-s'),h=document.getElementById('g-h'),c=document.getElementById('g-c');if(!s)return;
 function p(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
 function k(){var S=+s.value,H=+h.value,C=+c.value;document.getElementById('go-s').textContent=f(S);document.getElementById('go-h').textContent=f(H)+' h';document.getElementById('go-c').textContent=C+' €';document.getElementById('gr-h').textContent=f(S*H)+' h';document.getElementById('gr-e').textContent=f(S*H*C)+' €';document.getElementById('gr-calc').innerHTML='<b>'+f(S)+(S>1?' sites':' site')+'</b> × '+f(H)+' h × '+C+' € de l\'heure';[s,h,c].forEach(p)}
 [s,h,c].forEach(function(r){r.addEventListener('input',k)});k()})();</script>
-<script src="assets/booking.js"></script>
-<script src="assets/variantes.js?v=16"></script>
-<script src="assets/versions.js?v=18"></script>
+<script src="assets/booking.js?v=21"></script>
+<script src="assets/variantes.js?v=21"></script>
+<script src="assets/versions.js?v=21"></script>
 </body>
 </html>

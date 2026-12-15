@@ -67,7 +67,7 @@ html {
   margin: 0 0 0.45em -0.04em;
   letter-spacing: -0.044em;
   word-spacing: 0.018em;
-  color: #091f35;
+  color: var(--title);
 }
 .hx h1 .l {
   white-space: nowrap;
@@ -87,7 +87,7 @@ html {
   line-height: 1.55;
   text-wrap: pretty;
   letter-spacing: -0.018em;
-  color: #3e5870;
+  color: var(--sub);
   margin: 0 0 1.63em;
 }
 .hx .btn-o {

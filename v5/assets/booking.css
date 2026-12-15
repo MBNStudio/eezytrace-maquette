@@ -1,5 +1,5 @@
 @import url("mark.css");
-.slots a{display:grid;gap:2px;min-width:116px;padding:12px 16px;border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;font-size:.82rem;box-shadow:0 10px 24px -14px rgba(5,18,32,.6);transition:transform .2s}
+.slots a{display:grid;gap:2px;min-width:116px;padding:12px 16px;border-radius:16px;background:#fff;color:var(--on-cyan);text-decoration:none;font-size:.82rem;box-shadow:0 10px 24px -14px rgba(5,18,32,.6);transition:transform .2s}
 .slots a:hover{transform:translateY(-2px)}
 .slots a b{font:800 1.1rem var(--disp)}
 .slots a.all{background:var(--navy);color:#fff;place-content:center}
@@ -25,7 +25,7 @@
 }
 .booking .slots {display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr))}
 .booking .slots a {min-width:0; text-align:center}
-.booking .slots .all {background:var(--cyan); color:var(--navy)}
+.booking .slots .all {background:var(--cyan); color:var(--on-cyan)}
 @media(max-width: 960px) {
   .booking.cta-band {grid-template-columns:1fr !important; padding:32px 22px !important}
   .booking .slots {width:min(100%,390px)}

@@ -7,19 +7,19 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=21">
 <style>
 .phero{padding-bottom:clamp(32px,4vw,48px)}
-.guide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.guide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
 .g-q{padding:clamp(24px,3.5vw,40px);display:grid;gap:24px}
 .g-q fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
 .g-q legend{font:700 1.05rem var(--disp);color:var(--ink);margin-bottom:10px;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{position:relative}
 .opts input{position:absolute;opacity:0;pointer-events:none}
-.opts span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 .94rem var(--text);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 .94rem var(--text);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
 .opts label:hover span{border-color:#9fb1c2}
-.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts input:checked+span{background:var(--solid);border-color:var(--solid);color:var(--solid-t)}
 .opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
 .g-r{background:var(--navy);color:#c8d6e3;padding:clamp(24px,3.5vw,40px);display:grid;align-content:center;gap:12px}
 .g-r small{color:#8ea4b9;font-size:.9rem}
@@ -29,7 +29,7 @@
 @media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}}
 
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.plan{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:32px 28px;border-radius:26px;border:1.5px solid var(--line);background:#fff;transition:border-color .25s,box-shadow .25s,transform .25s}
+.plan{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:32px 28px;border-radius:26px;border:1.5px solid var(--line);background:var(--card);transition:border-color .25s,box-shadow .25s,transform .25s}
 .plan h3{font-size:1.6rem;font-weight:800;margin:0}
 .plan .tag{font-weight:600;color:var(--ink)}
 .plan .ticks{font-size:.96rem;align-content:start}
@@ -38,14 +38,14 @@
 .plan.rec .flag{opacity:1;transform:none}
 .plan.dark{background:var(--navy);border-color:var(--navy);color:#c8d6e3}
 .plan.dark h3,.plan.dark .tag{color:#fff}
-.plan.dark .ticks li::before{background-color:#123a55}
+.plan.dark .ticks li::before{background-color:var(--navy-b)}
 .plan.dark.rec{border-color:var(--cyan)}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
 
-.cmp-w{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:#fff}
+.cmp-w{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--card)}
 .cmp{width:100%;border-collapse:collapse;font-size:.97rem;min-width:560px}
-.cmp th,.cmp td{padding:16px 20px;border-bottom:1px solid #edf1f5;text-align:left}
-.cmp thead th{position:sticky;top:0;background:#fff;font:800 1.05rem var(--disp);color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.cmp th,.cmp td{padding:16px 20px;border-bottom:1px solid var(--line-s);text-align:left}
+.cmp thead th{position:sticky;top:0;background:var(--card);font:800 1.05rem var(--disp);color:var(--ink);border-bottom:1.5px solid var(--ink)}
 .cmp thead th:not(:first-child),.cmp td:not(:first-child){text-align:center;width:16%}
 .cmp tbody th{font:800 .98rem var(--disp);color:var(--ink);background:var(--soft);padding-block:12px}
 .cmp tbody tr:last-child td{border-bottom:0}
@@ -63,8 +63,10 @@
 </style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
-<link rel="stylesheet" href="assets/booking.css">
-<link rel="stylesheet" href="assets/offres.css">
+<link rel="stylesheet" href="assets/booking.css?v=21">
+<link rel="stylesheet" href="assets/offres.css?v=21">
+<link rel="stylesheet" href="assets/themes.css?v=21">
+<script src="assets/themes.js?v=21"></script>
 </head>
 <body data-page="offres">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -181,9 +183,9 @@
   <div class="wrap"><div class="cta-band booking"><div><h2>Prêt à adopter la Smart Compliance ?</h2><p>Digitalisez vos autocontrôles. Automatisez votre maîtrise des risques.</p></div><div class="slots" id="slots"></div></div></div>
 </section>
 
-<script src="assets/site.js?v=17"></script>
-<script src="assets/booking.js"></script>
-<script src="assets/offres.js"></script>
+<script src="assets/site.js?v=21"></script>
+<script src="assets/booking.js?v=21"></script>
+<script src="assets/offres.js?v=21"></script>
 <script>
 {
   const Y = 'y', N = 'n', O = 'o';
@@ -212,6 +214,6 @@
   (function(){var e=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||location.search.indexOf('static')>-1){e.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});e.forEach(function(x){io.observe(x)})})();
 }
 </script>
-<script src="assets/versions.js?v=15"></script>
+<script src="assets/versions.js?v=21"></script>
 </body>
 </html>

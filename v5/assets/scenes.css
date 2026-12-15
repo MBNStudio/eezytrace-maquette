@@ -1,4 +1,4 @@
-.hx.shield-hero {background:#fff}
+.hx.shield-hero {background:var(--page)}
 .hx.shield-hero::before {content:none}
 .hx .art {
   position:relative;
