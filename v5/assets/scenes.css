@@ -64,8 +64,8 @@
 .art .emblem {
   transform-origin:center;
   transform-box:fill-box;
-  transform:perspective(1400px) rotateY(-19deg) rotateX(7deg) rotateZ(-8deg);
-  filter:drop-shadow(0 14px 22px #0087bc36);
+  transform:perspective(1200px) rotateY(-24deg) rotateX(10deg) rotateZ(-8deg);
+  filter:drop-shadow(4px 21px 23px #005aa64d);
 }
 @media(max-width:900px){
   .hx .art {width:min(100%,510px);margin:0}

@@ -63,6 +63,8 @@
 </style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
+<link rel="stylesheet" href="assets/booking.css">
+<link rel="stylesheet" href="assets/offres.css">
 </head>
 <body data-page="offres">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -118,20 +120,39 @@
 <section class="phero">
   <div class="wrap">
     <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Offres</span></nav>
-    <div class="sec-head" style="margin-bottom:0"><h1>Choisissez l'offre qui vous convient</h1><p class="lead">Nos offres sont sur-mesures. La flexibilité d'Eezytrace vous permet de profiter d'offres adaptées à vos besoin.</p></div>
+    <div class="sec-head" style="margin-bottom:0"><h1>Choisissez l'offre qui vous convient</h1><p class="lead">Sélectionnez les fonctionnalités dont vos équipes ont besoin pour trouver l’offre adaptée.</p>
+      <button class="btn btn-d" id="choose-plan" aria-expanded="false" aria-controls="advisor">Quelle offre pour vous ? <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="advisor" hidden>
+      <fieldset>
+        <legend>Quels sont vos besoins ?</legend>
+        <label><input type="checkbox" name="manager">Donner accès à l’Espace Manager à plusieurs personnes</label>
+        <label><input type="checkbox" name="custom">Adapter les autocontrôles à chaque site</label>
+        <label><input type="checkbox" name="support">Bénéficier d’une assistance par téléphone</label>
+        <label><input type="checkbox" name="score">Automatiser l’évaluation des risques et les rapports</label>
+      </fieldset>
+      <div class="suggestion">
+        <div aria-live="polite" aria-atomic="true">
+          <span class="kicker">Notre recommandation</span>
+          <h2 id="plan-name"></h2>
+          <p id="plan-reason"></p>
+        </div>
+        <a class="btn btn-p" id="see-plan" href="#essential">Voir l’offre</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="band" style="padding-top:clamp(40px,5vw,64px)">
   <div class="wrap">
     <div class="plans" id="plans">
-      <div class="plan rv"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Essential</h3><p class="tag" style="margin:6px 0 0">La solution prête à l'emploi</p></div>
+      <div class="plan rv" id="essential"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Essential</h3><p class="tag" style="margin:6px 0 0">La solution prête à l'emploi</p></div>
         <ul class="ticks"><li>Autocontrôles de votre secteur</li><li>Application mobile</li><li>1 accès à l'Espace Manager</li><li>Assistance par email</li></ul>
         <a class="btn btn-o" href="demo.html">Nous contacter</a></div>
-      <div class="plan rec rv"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Premium</h3><p class="tag" style="margin:6px 0 0">La solution sur-mesure pour faire entrer votre entreprise dans le digital</p></div>
+      <div class="plan rv" id="premium"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Premium</h3><p class="tag" style="margin:6px 0 0">La solution sur-mesure pour faire entrer votre entreprise dans le digital</p></div>
         <ul class="ticks"><li>Accès illimités à l'Espace Manager</li><li>Customer Success Manager dédié</li><li>&amp; assistance par email et téléphone</li></ul>
         <a class="btn btn-p" href="demo.html">Nous contacter</a></div>
-      <div class="plan dark rv"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Smart</h3><p class="tag" style="margin:6px 0 0">Automatisez votre maîtrise des risques grâce à Eezytrace Score</p></div>
+      <div class="plan dark rec rv" id="smart"><div><span class="kicker" style="margin:0 0 6px">OFFRE</span><h3>Smart</h3><p class="tag" style="margin:6px 0 0">Automatisez votre maîtrise des risques grâce à Eezytrace Score</p></div>
         <ul class="ticks"><li>Les avantages de l'offre Premium</li><li>Les modules Eezytrace Score &amp; Explore</li></ul>
         <a class="btn btn-p" href="demo.html">Nous contacter</a></div>
     </div>
@@ -157,10 +178,12 @@
 </section>
 
 <section class="band" style="padding-top:0">
-  <div class="wrap"><div class="cta-band"><div><h2>Prêt à adopter la Smart Compliance ?</h2><p>Digitalisez vos autocontrôles. Automatisez votre maîtrise des risques.</p></div><a class="btn btn-d" href="demo.html">Demander une démo</a></div></div>
+  <div class="wrap"><div class="cta-band booking"><div><h2>Prêt à adopter la Smart Compliance ?</h2><p>Digitalisez vos autocontrôles. Automatisez votre maîtrise des risques.</p></div><div class="slots" id="slots"></div></div></div>
 </section>
 
 <script src="assets/site.js?v=17"></script>
+<script src="assets/booking.js"></script>
+<script src="assets/offres.js"></script>
 <script>
 {
   const Y = 'y', N = 'n', O = 'o';

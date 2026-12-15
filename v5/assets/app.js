@@ -2,8 +2,48 @@
 (function () {
   var root = document.getElementById('app'); if (!root) return;
   var I = function (n) { return '<svg class="ico" aria-hidden="true"><use href="#' + n + '"/></svg>' };
-  var steps = document.querySelectorAll('[data-step]');
-  function mark(k) { steps.forEach(function (s) { var on = s.dataset.step === k; s.classList.toggle('on', on); if (on && s.parentNode.scrollTo) s.parentNode.scrollTo({ left: s.offsetLeft - s.parentNode.offsetLeft - 4, behavior: 'smooth' }) }) }
+  const guide = document.querySelector('.tour-intro');
+  let onGuideChange = () => {};
+  function guideStep(title, hint, target) {
+    if (!guide) return;
+    guide.querySelector('h1').textContent = title;
+    guide.querySelector('p').textContent = hint;
+    const previous = root.querySelector('.tour-focus');
+    if (previous) previous.classList.remove('tour-focus');
+    if (target) target.classList.add('tour-focus');
+    onGuideChange();
+  }
+
+  function updateGuide() {
+    switch (cur) {
+      case 'r1': {
+        const next = $$('#a-qs .a-cnn').find(group => !group.querySelector('.on'));
+        const items = ['le transport', 'les emballages', 'l’étiquetage'];
+        const hint = next ? 'Pour ' + items[next.dataset.q] + ', choisissez C (conforme), NC (non conforme) ou NA (non applicable).'
+                          : 'Passez à la mesure des températures.';
+        return guideStep('1 / 4 · Contrôle à réception', hint, next || $('#a-n1'));
+      }
+      case 'r2':
+        if (!$('#a-n2').disabled) return guideStep('2 / 4 · Température', nc ? 'Déclarez la non-conformité pour traiter l’écart.' : 'La mesure est conforme. Passez à l’étiquette.', $('#a-n2'));
+        return guideStep('2 / 4 · Température', 'Lancez la mesure ou simulez un écart de température.', $('#a-mes'));
+      case 'nc':
+        return $('#a-nn').disabled
+          ? guideStep('Traitement de l’écart', 'Choisissez une action corrective sur la tablette.', $('.a-acts'))
+          : guideStep('Traitement de l’écart', 'Sélectionnez « Continuer » pour enregistrer votre choix.', $('#a-nn'));
+      case 'r3':
+        return $('#a-n3').disabled
+          ? guideStep('3 / 4 · Traçabilité', 'Photographiez l’étiquette pour extraire les informations du produit.', $('#a-scanb'))
+          : guideStep('3 / 4 · Traçabilité', 'Vérifiez les données puis sélectionnez « Continuer ».', $('#a-n3'));
+      case 'r4':
+        return $('#a-ok').disabled
+          ? guideStep('4 / 4 · Signature', 'Tracez une signature dans le cadre avec votre souris ou votre doigt.', sig)
+          : guideStep('4 / 4 · Signature', 'Clôturez le contrôle pour terminer la visite.', $('#a-ok'));
+      case 'end':
+        return guideStep('Contrôle terminé', 'Revenez aux tâches du jour pour explorer les autres fonctionnalités.', $('[data-v=end] [data-home]'));
+      default:
+        guideStep('Exploration libre', 'Retrouvez le contrôle à réception dans les tâches du jour.');
+    }
+  }
 
   var state = { done: {} };
   var tasks = [
@@ -25,11 +65,11 @@
     '<div class="a-user"><i>EC</i><div><b>Équipe cuisine</b>Identification par code</div></div><div class="a-sync">Synchronisé</div></aside>' +
     '<main class="a-main">' +
     // accueil
-    '<section class="a-v on" data-v="home"><div class="a-hd"><div><h2>Tâches du jour</h2><p>Ce qui reste à réaliser s\'affiche sur la tablette.</p></div></div>' +
+    '<section class="a-v out" data-v="home"><div class="a-hd"><div><h2>Tâches du jour</h2><p>Ce qui reste à réaliser s\'affiche sur la tablette.</p></div></div>' +
     '<div class="a-kpis"><div class="a-k"><small>Autocontrôles réalisés</small><b id="a-pc">2 / 7</b><div class="pb"><i id="a-pb" style="--w:28%"></i></div></div><div class="a-k"><small>Non-conformités</small><b id="a-nc">0</b></div><div class="a-k"><small>Alertes</small><b id="a-al">1</b></div></div>' +
     '<div class="a-list"><div class="a-lh">À réaliser<span>Touchez une tâche pour la commencer</span></div><div id="a-tasks"></div></div></section>' +
     // réception 1 : vérifications
-    '<section class="a-v" data-v="r1"><div class="a-hd"><button class="a-back" data-home>' + I('chev-l') + '</button><div><h2>Contrôle à réception</h2><p>Étape 1 sur 4 · Vérification du transport et des emballages</p></div></div><div class="a-steps"><i class="d"></i><i></i><i></i><i></i></div>' +
+    '<section class="a-v on" data-v="r1"><div class="a-hd"><button class="a-back" data-home>' + I('chev-l') + '</button><div><h2>Contrôle à réception</h2><p>Étape 1 sur 4 · Vérification du transport et des emballages</p></div></div><div class="a-steps"><i class="d"></i><i></i><i></i><i></i></div>' +
     '<div class="a-card" id="a-qs"></div><div class="a-foot"><small>Répondez à chaque point : C conforme, NC non conforme, NA non applicable</small><button class="a-btn" id="a-n1" disabled>Mesure des températures ' + I('arrow') + '</button></div></section>' +
     // réception 2 : sonde
     '<section class="a-v" data-v="r2"><div class="a-hd"><button class="a-back" data-to="r1">' + I('chev-l') + '</button><div><h2>Mesure des températures</h2><p>Étape 2 sur 4 · Sonde connectée</p></div></div><div class="a-steps"><i class="d"></i><i class="d"></i><i></i><i></i></div>' +
@@ -79,10 +119,11 @@
   var $ = function (s) { return root.querySelector(s) }, $$ = function (s) { return [].slice.call(root.querySelectorAll(s)) };
   var cur = 'home', order = ['home', 'r1', 'r2', 'r3', 'nc', 'r4', 'end', 'tmp', 'net', 'tra', 'hui', 'hist'];
   function go(v) {
-    $$('.a-v').forEach(function (x) { var k = x.dataset.v; x.classList.toggle('on', k === v); x.classList.toggle('out', order.indexOf(k) < order.indexOf(v) && k !== v) });
+    $$('.a-v').forEach(function (x) { var k = x.dataset.v; x.inert = k !== v; x.classList.toggle('on', k === v); x.classList.toggle('out', order.indexOf(k) < order.indexOf(v) && k !== v) });
     cur = v; var nv = { home: 'home', tmp: 'tmp', net: 'net', hist: 'hist' }[v] || 'home';
     $$('.a-nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.nav === nv) });
-    mark(v); if (v === 'home') renderTasks(); if (v === 'hist') renderHist();
+    updateGuide();
+    if (v === 'home') renderTasks(); if (v === 'hist') renderHist();
   }
   function toast(t) { var e = $('#a-toast'); e.querySelector('span').textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on') }, 2200) }
   root.addEventListener('click', function (e) {
@@ -106,27 +147,29 @@
   var qs = [['Vérification du transport', 'Propreté des camions, conformité ATP, conditions d\'hygiène'], ['Inspection des emballages', 'Intégrité, absence de souillures, conformité visuelle'], ['Étiquetage des produits', 'Nom du produit, DLC/DDM, numéro de lot, mentions obligatoires']];
   $('#a-qs').innerHTML = qs.map(function (q, i) { return '<div class="a-q"><span><b>' + q[0] + '</b><small>' + q[1] + '</small></span><span class="a-cnn" data-q="' + i + '"><button class="c">C</button><button class="nc">NC</button><button class="na">NA</button></span></div>' }).join('');
   var ans = {}, temp = null, nc = false, action = null;
-  $$('.a-cnn').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.classList.remove('on') }); b.classList.add('on'); ans[g.dataset.q] = b.className.split(' ')[0]; $('#a-n1').disabled = Object.keys(ans).length < 3 }) });
+  $$('.a-cnn').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.classList.remove('on') }); b.classList.add('on'); ans[g.dataset.q] = b.className.split(' ')[0]; $('#a-n1').disabled = Object.keys(ans).length < 3; updateGuide() }) });
   $('#a-n1').addEventListener('click', function () { go('r2') });
   function measure(target) {
     var gv = $('#a-gv'), gt = $('#a-gt'), gs = $('#a-gs'), t0 = null, from = 9;
     $('#a-alt').classList.remove('on'); gs.textContent = 'Mesure en cours…'; $('#a-n2').disabled = true;
+    guideStep('2 / 4 · Température', 'La sonde mesure la température du produit…');
     function f(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1600), e = 1 - Math.pow(1 - k, 3), v = from + (target - from) * e;
       gt.textContent = v.toFixed(1).replace('.', ',') + ' °C'; var p = Math.max(0, Math.min(1, v / 12)); gv.setAttribute('stroke-dasharray', (518 * p) + ' 691'); gv.style.stroke = v > 4 ? '#e0464b' : '#14b4d8';
       if (k < 1) requestAnimationFrame(f); else done() }
-    function done() { temp = target; nc = target > 4; if (nc) { gs.textContent = 'Non conforme'; gs.style.color = '#c23338'; $('#a-alt').classList.add('on'); $('#a-n2').innerHTML = 'Déclarer la non-conformité ' + I('arrow') } else { gs.textContent = 'Conforme'; gs.style.color = '#0b7d5f'; gv.style.stroke = '#109e78'; $('#a-n2').innerHTML = 'Étiquette ' + I('arrow') } $('#a-n2').disabled = false }
+    function done() { temp = target; nc = target > 4; if (nc) { gs.textContent = 'Non conforme'; gs.style.color = '#c23338'; $('#a-alt').classList.add('on'); $('#a-n2').innerHTML = 'Déclarer la non-conformité ' + I('arrow') } else { gs.textContent = 'Conforme'; gs.style.color = '#0b7d5f'; gv.style.stroke = '#109e78'; $('#a-n2').innerHTML = 'Étiquette ' + I('arrow') } $('#a-n2').disabled = false; if (cur === 'r2') updateGuide() }
     requestAnimationFrame(f);
   }
   $('#a-mes').addEventListener('click', function () { measure(3.2) });
   $('#a-mes2').addEventListener('click', function () { measure(7.6) });
   $('#a-n2').addEventListener('click', function () { go(nc ? 'nc' : 'r3') });
-  $$('.a-acts button').forEach(function (b) { b.addEventListener('click', function () { $$('.a-acts button').forEach(function (x) { x.classList.remove('on') }); b.classList.add('on'); action = b.dataset.a; $('#a-nn').disabled = false }) });
+  $$('.a-acts button').forEach(function (b) { b.addEventListener('click', function () { $$('.a-acts button').forEach(function (x) { x.classList.remove('on') }); b.classList.add('on'); action = b.dataset.a; $('#a-nn').disabled = false; updateGuide() }) });
   $('#a-pho').addEventListener('change', function () { $('#a-phv').classList.toggle('on', this.checked) });
   $('#a-nn').addEventListener('click', function () { toast('Non-conformité enregistrée · e-mail fournisseur envoyé'); go('r3') });
   $('#a-scanb').addEventListener('click', function () {
+    guideStep('3 / 4 · Traçabilité', 'Lecture des informations sur l’étiquette…');
     var s = $('#a-scan'), fs = $$('[data-f]'); s.classList.remove('run'); void s.offsetWidth; s.classList.add('run'); fs.forEach(function (f) { f.classList.remove('ok') });
     fs.forEach(function (f, i) { setTimeout(function () { f.classList.add('ok') }, 900 + i * 350) });
-    setTimeout(function () { $('#a-n3').disabled = false }, 900 + fs.length * 350);
+    setTimeout(function () { $('#a-n3').disabled = false; if (cur === 'r3') updateGuide() }, 900 + fs.length * 350);
   });
   $('#a-n3').addEventListener('click', function () {
     var c = Object.keys(ans).filter(function (k) { return ans[k] === 'c' }).length;
@@ -139,9 +182,9 @@
   function sz() { cv.width = sig.clientWidth; cv.height = sig.clientHeight; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.strokeStyle = '#0b1d2e' }
   function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height] }
   sig.addEventListener('pointerdown', function (e) { if (!cv.width) sz(); drawing = true; var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); sig.querySelector('span').style.display = 'none'; sig.setPointerCapture(e.pointerId) });
-  sig.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); if (++inked > 12) $('#a-ok').disabled = false });
+  sig.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); if (++inked === 13) { $('#a-ok').disabled = false; updateGuide() } });
   sig.addEventListener('pointerup', function () { drawing = false });
-  $('#a-clr').addEventListener('click', function () { sz(); inked = 0; $('#a-ok').disabled = true; sig.querySelector('span').style.display = '' });
+  $('#a-clr').addEventListener('click', function () { sz(); inked = 0; $('#a-ok').disabled = true; updateGuide(); sig.querySelector('span').style.display = '' });
   $('#a-ok').addEventListener('click', function () { state.done.rec = 1; if (nc) $('#a-nc').textContent = '1'; go('end') });
   function resetRec() { ans = {}; temp = null; nc = false; action = null; $$('.a-cnn button,.a-acts button').forEach(function (x) { x.classList.remove('on') }); ['#a-n1', '#a-n2', '#a-n3', '#a-nn', '#a-ok'].forEach(function (s) { $(s).disabled = true }); $('#a-gt').textContent = '--'; $('#a-gs').textContent = 'Placez la sonde à cœur'; $('#a-gs').style.color = ''; $('#a-gv').setAttribute('stroke-dasharray', '0 691'); $('#a-alt').classList.remove('on'); $$('[data-f]').forEach(function (f) { f.classList.remove('ok') }); if (cv.width) sz(); inked = 0; sig.querySelector('span').style.display = '' }
 
@@ -179,6 +222,74 @@
     $('#a-hist').innerHTML = '<div class="a-tr h"><span>Autocontrôle</span><span>Opérateur</span><span>Date</span><span>Statut</span></div>' + r.map(function (x) { return '<div class="a-tr"><b>' + x[0] + '</b><span>' + x[1] + '</span><span>' + x[2] + '</span><span class="a-chip ' + c[x[3]] + '">' + x[3] + '</span></div>' }).join('');
   }
   renderTasks();
+  resetRec();
+  go('r1');
+
+  // La démonstration suit la même cible que le guide manuel. Chaque réponse
+  // ou fin de mesure déclenche la suite, sans minuterie globale du parcours.
+  function startTour() {
+    const toggle = document.getElementById('tour-toggle');
+    let automatic = true, visible = false, waiting = true, timer, cue;
+    const inTour = () => ['r1', 'r2', 'nc', 'r3', 'r4'].includes(cur);
+    function schedule() {
+      clearTimeout(timer);
+      if (cue) cue.classList.remove('tour-cue');
+      if (!inTour()) automatic = false;
+      toggle.textContent = waiting ? 'Mode auto' : automatic ? 'Pause' : inTour() ? 'Reprendre' : 'Rejouer';
+      if (!automatic || !visible || document.hidden || document.querySelector('dialog[open]')) return;
+
+      const target = $('.a-v.on .tour-focus');
+      if (!target) return; // mesure ou lecture en cours
+      cue = target.querySelector('button.c, button[data-a]') || target;
+      if (!waiting) cue.classList.add('tour-cue');
+      timer = setTimeout(() => {
+        if (waiting) {
+          waiting = false;
+          toggle.textContent = 'Pause';
+        }
+        if (target === sig) {
+          // Un simple signe de validation pour cette démonstration fictive.
+          sz();
+          sig.querySelector('span').style.display = 'none';
+          ctx.beginPath();
+          ctx.moveTo(cv.width / 2 - 48, 80);
+          ctx.lineTo(cv.width / 2 - 12, 118);
+          ctx.lineTo(cv.width / 2 + 54, 46);
+          ctx.stroke();
+          $('#a-ok').disabled = false;
+          updateGuide();
+        } else {
+          cue.click();
+        }
+      }, waiting ? 5000 : target.matches('.a-cnn') ? 1100 : 2100);
+    }
+    function takeOver() {
+      if (!automatic) return;
+      waiting = false;
+      automatic = false;
+      schedule();
+    }
+    root.addEventListener('pointerdown', takeOver, true);
+    root.addEventListener('keydown', takeOver, true);
+    root.addEventListener('click', e => { if (e.isTrusted) takeOver() }, true);
+    toggle.addEventListener('click', () => {
+      if (!inTour()) {
+        resetRec();
+        go('r1');
+      }
+      automatic = waiting || !automatic;
+      waiting = false;
+      schedule();
+    });
+    onGuideChange = schedule;
+    document.addEventListener('visibilitychange', schedule);
+    document.querySelectorAll('dialog').forEach(dialog =>
+      new MutationObserver(schedule).observe(dialog, {attributes:true, attributeFilter:['open']}));
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .5;
+      schedule();
+    }, {threshold:.5}).observe(root);
+  }
 
   // projection de l'interface dans l'écran de la photo (coins mesurés sur l'image, en proportion)
   var host = root.parentNode, W = 980, H = 711;
@@ -194,4 +305,5 @@
     root.style.transform='matrix3d('+[t[0],t[3],0,t[6],t[1],t[4],0,t[7],0,0,1,0,t[2],t[5],0,t[8]].join(',')+')';
   }
   fit(); addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe(host);
+  if (guide) startTour();
 })();

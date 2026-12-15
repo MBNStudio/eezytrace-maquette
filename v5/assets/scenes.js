@@ -12,6 +12,7 @@
     H545 Q554 332 554 341 C550 469 462 540 304 636
     Q278 651 252 636 Q181 593 121 549 Q115 544 121 537 Z`;
   function shield() {
+    const layers = 38;
     const face = '8ff7ff 49e5f6 13c6e4 09a8dc 057cce';
     const side = 'ffffff 0cb9e1 0243a3 00dcfd 034fd1 002e76 04dffa';
     const rim = 'ffffff 97f9ff ffffff 13faff a9fbff';
@@ -27,11 +28,16 @@
         ${gradient('face',face,.42,.9)}
         ${gradient('edge',side,.13,1)}
         ${gradient('rim',rim,.78,.65)}
+        <radialGradient id="shield-light">
+          <stop stop-color="white" stop-opacity=".48"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
       </defs>
       <g class="emblem">
-        ${Array.from({length:28},(_,i)=>shape('edge',`transform="translate(${(28-i)*1.65} ${(28-i)*.65})" stroke="${fill('edge')}" stroke-width="3"`)).join('')}
+        ${Array.from({length:layers},(_,i)=>shape('edge',`transform="translate(${(layers-i)*1.65} ${(layers-i)*.65})" stroke="${fill('edge')}" stroke-width="3"`)).join('')}
         ${shape('face',`stroke="${fill('rim')}" stroke-width="11" stroke-linejoin="round"`)}
         <g clip-path="${fill('clip')}">
+          <ellipse cx="215" cy="170" rx="265" ry="215" fill="url(#shield-light)"/>
           <path d="M-20 435Q136 253 580 145V-10H-20Z" fill="white" opacity=".14"/>
         </g>
       </g>

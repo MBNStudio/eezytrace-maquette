@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="assets/product.css">
 <link rel="stylesheet" href="assets/hero.css?v=15">
 <link rel="stylesheet" href="assets/indicateurs.css">
-<link rel="stylesheet" href="assets/scenes.css">
-<link rel="stylesheet" href="assets/variantes.css?v=16">
+<link rel="stylesheet" href="assets/scenes.css?v=2">
+<link rel="stylesheet" href="assets/variantes.css?v=17">
 <style>
 .lband{background:#fff;padding:clamp(36px,4.5vw,52px) 0;border-bottom:1px solid var(--line)}
 .lband p{text-align:center;color:var(--mute);margin:0 0 28px}
@@ -99,15 +99,10 @@
 .why strong{display:block;font:800 2.4rem/1 var(--disp);color:var(--cyan-d);letter-spacing:-.03em;margin-bottom:14px}
 @media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
 
-.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.slots a{display:grid;gap:2px;min-width:116px;padding:12px 16px;border-radius:16px;background:#fff;color:var(--navy);text-decoration:none;font-size:.82rem;box-shadow:0 10px 24px -14px rgba(5,18,32,.6);transition:transform .2s}
-.slots a:hover{transform:translateY(-2px)}
-.slots a b{font:800 1.1rem var(--disp)}
-.slots a.all{background:var(--navy);color:#fff;place-content:center}
-@media(max-width:760px){.slots{justify-content:flex-start}}
 </style>
 <script>/* mise à l'échelle proportionnelle : maquette de référence 1600 px, entre 0,72 et 1 */
 (function(){var d=document.documentElement;function f(){var w=innerWidth,z=w>900?Math.min(1,Math.max(.72,w/1600)):1;d.style.zoom=z;d.style.setProperty('--z',z);d.style.setProperty('--vh',(innerHeight/z/100)+'px')}f();addEventListener('resize',f)})();</script>
+<link rel="stylesheet" href="assets/booking.css">
 </head>
 <body data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -166,7 +161,6 @@
       <h1><span class="l">Pilotez votre</span> <span class="l">sécurité alimentaire.</span> <span class="l l2">Protégez votre marque.</span></h1>
       <p class="sub">La qualité de tous vos sites. Sous contrôle. En temps réel.</p>
       <div class="row"><a class="btn btn-d" href="demo.html">Demander une démo personnalisée</a><a class="btn btn-o" href="demo.html">Nous contacter</a></div>
-      <div class="proof"><span><b>Plus de 60 000 utilisateurs</b><br>de la restauration nous font déjà confiance</span><img src="assets/logos/totalenergies.webp" alt="TotalEnergies"><img src="assets/logos/areas.webp" alt="Areas"><img src="assets/logos/elior.png" alt="Elior"></div>
     </div>
     <div class="art" role="img" aria-label="Bouclier Eezytrace en relief"></div>
   </div>
@@ -245,11 +239,11 @@
 
 <section class="band" id="simulateur">
   <div class="wrap">
-    <div class="vs-c" data-sim data-ticks>
+    <div class="vs-c vs-home" data-sim data-ticks>
+      <p class="vt-name vs-name"><img class="vt-logo" src="assets/eezytrace-logo.png" alt="Eezytrace" width="172" height="30"><span>Simulator</span></p>
       <div class="vs-summary">
-        <p class="vt-name vs-name"><img class="vt-logo" src="assets/eezytrace-logo.png" alt="Eezytrace" width="172" height="30"><span>Simulator</span></p>
         <h2>Combien pouvez-vous gagner avec Eezytrace ?</h2>
-        <output class="vs-big" data-o="eu" for="sim-s sim-h sim-c"></output><p>de temps rendu à vos équipes chaque année</p>
+        <output class="vs-big" data-o="eu" for="sim-s sim-h sim-c"></output><p>valeur estimée du temps gagné en un an</p>
       </div>
       <div class="vs-cards">
         <div class="gs-r">
@@ -264,11 +258,11 @@
           <input id="sim-s" type="range" data-k="s" min="1" max="1000" value="120" aria-label="Nombre de sites par curseur">
           <small><span>1</span><span>1 000</span></small>
         </div>
-        <p class="vs-hyp">Hypothèses de calcul, modifiables</p>
         <div class="gs-r"><label for="sim-h">Heures libérées par site et par an <output data-o="h"></output></label><input id="sim-h" type="range" data-k="h" min="100" max="700" value="600" step="10" aria-label="Heures libérées par site et par an"><small><span>100 h</span><span>700 h</span></small></div>
         <div class="gs-r"><label for="sim-c">Coût horaire chargé <output data-o="c"></output></label><input id="sim-c" type="range" data-k="c" min="10" max="40" value="15" aria-label="Coût horaire chargé"><small><span>10 €</span><span>40 €</span></small></div>
       </div>
       <a class="btn" href="demo.html">Vérifier ce calcul en démo <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <small class="vs-note">Estimation indicative basée sur vos paramètres. Les gains réels dépendent de votre organisation et ne sont pas garantis.</small>
     </div>
   </div>
 </section>
@@ -309,8 +303,8 @@
 
 <section class="band">
   <div class="wrap">
-    <div class="cta-band">
-      <div><h2>Gagnez en productivité et en sérénité</h2><p>Découvrez en 30 minutes comment gagner 600h par an par site.<br>Rejoignez les 60 000 professionnels qui nous font confiance.</p></div>
+    <div class="cta-band booking">
+      <div><h2>Gagnez en productivité et en sérénité</h2><p>Découvrez en 30 minutes comment simplifier vos autocontrôles.<br>Rejoignez les 60 000 professionnels qui nous font confiance.</p></div>
       <div class="slots" id="slots"></div>
     </div>
   </div>
@@ -319,27 +313,12 @@
 
 <script src="assets/site.js?v=17"></script>
 <script src="assets/hero.js?v=17"></script>
-<script src="assets/scenes.js"></script>
+<script src="assets/scenes.js?v=2"></script>
 <script>(function(){var f=function(n){return Math.round(n).toLocaleString('fr-FR').replace(/\s/g,'\u00a0')},s=document.getElementById('g-s'),h=document.getElementById('g-h'),c=document.getElementById('g-c');if(!s)return;
 function p(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
 function k(){var S=+s.value,H=+h.value,C=+c.value;document.getElementById('go-s').textContent=f(S);document.getElementById('go-h').textContent=f(H)+' h';document.getElementById('go-c').textContent=C+' €';document.getElementById('gr-h').textContent=f(S*H)+' h';document.getElementById('gr-e').textContent=f(S*H*C)+' €';document.getElementById('gr-calc').innerHTML='<b>'+f(S)+(S>1?' sites':' site')+'</b> × '+f(H)+' h × '+C+' € de l\'heure';[s,h,c].forEach(p)}
 [s,h,c].forEach(function(r){r.addEventListener('input',k)});k()})();</script>
-<script>
-{
-  /* prochains créneaux : mêmes jours et heures que demo.html */
-  const BASE = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00'];
-  const HOL = ['2026-12-25', '2027-01-01', '2027-04-05', '2027-05-01', '2027-05-08', '2027-05-13', '2027-05-24'];
-  const key = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const slotsOf = d => { let s = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate(); const r = () => (s = s * 16807 % 2147483647) / 2147483647; return BASE.filter(() => r() > .42) };
-  const out = [], day = new Date(); day.setHours(0, 0, 0, 0);
-  while (out.length < 3) { day.setDate(day.getDate() + 1); if (day.getDay() % 6 && !HOL.includes(key(day)) && slotsOf(day).length) out.push(new Date(day)) }
-  const ymd = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-  /* un clic ouvre la réservation dans la fenêtre commune (assets/site.js), directement à « Vos informations » */
-  document.getElementById('slots').innerHTML = out.map((d, i) => { const ts = slotsOf(d), t = ts[Math.min(i, ts.length - 1)];
-    return '<a href="demo.html#' + ymd(d) + 'T' + t + '"><span>' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }) + '</span><b>' + t + '</b></a>' }).join('') +
-    '<a class="all" href="demo.html"><b>Tous les créneaux</b></a>';
-}
-</script>
+<script src="assets/booking.js"></script>
 <script src="assets/variantes.js?v=16"></script>
 <script src="assets/versions.js?v=18"></script>
 </body>
