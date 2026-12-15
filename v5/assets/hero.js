@@ -1,8 +1,8 @@
 /* Les chiffres restent lisibles pendant le tracé des graphiques. */
 (() => {
   const section = document.querySelector('.hx');
-  if (!section) return;
-  const lines = section.querySelector('.silk g');
+  const lines = section?.querySelector('.silk g');
+  if (!lines) return;
   for (let i=0; i<49; i++) {
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     p.setAttribute('d', 'M-90 '+(828+i*5)+' C460 '+(668+i*8)+' 639 '+(1010-i*10)+' 886 '+(558+i*3)+' S1340 '+(126+i*14)+' 1700 '+(68+i*4));

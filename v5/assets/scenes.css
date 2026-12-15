@@ -1,0 +1,75 @@
+.hx.shield-hero {background:#fff}
+.hx.shield-hero::before {content:none}
+.hx .art {
+  position:relative;
+  width:106%;
+  margin-left:-3%;
+  perspective:1150px;
+  isolation:isolate;
+  pointer-events:none;
+}
+.hx .art::after {
+  content:"";
+  position:absolute;
+  inset:7% 11%;
+  border-radius:42% 42% 50% 50%;
+  pointer-events:auto;
+}
+/* Les fondus restent fixes pendant la rotation du halo. */
+.shield-glow {
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:-40% -44%;
+  mask-image:
+    linear-gradient(to right,transparent 19%,#0001 24%,#0005 30%,#000b 36%,#000e 41%,#000 46%),
+    linear-gradient(to bottom,#000 52%,#000e 59%,#0006 70%,#0001 77%,transparent 80%);
+  mask-composite:intersect;
+}
+.shield-glow::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 40% 37% at 43% 39%,#32ebf5da,#75f5fa80 48%,transparent 100%),
+    radial-gradient(ellipse 39% 40% at 60% 59%,#438bffdb,#80baff91 50%,transparent 100%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .shield-hero:not(.still) .shield-glow::before {
+    animation:shieldGlow 18s linear infinite;
+  }
+}
+@keyframes shieldGlow {
+  0% {transform:rotate(0deg) scale(1)}
+  25% {transform:rotate(90deg) scale(1.09)}
+  50% {transform:rotate(180deg) scale(1)}
+  75% {transform:rotate(270deg) scale(1.09)}
+  100% {transform:rotate(360deg) scale(1)}
+}
+.art .depth {
+  transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+  transition:transform .55s cubic-bezier(.2,.8,.25,1);
+}
+.art.tracking .depth {
+  transition-duration:.24s;
+}
+.art svg {display:block;width:100%;overflow:visible}
+.art::before {
+  content:"";
+  position:absolute;
+  inset:89% 12% 0;
+  background:radial-gradient(ellipse closest-side,#006aaf38,transparent);
+  filter:blur(8px);
+}
+.art .emblem {
+  transform-origin:center;
+  transform-box:fill-box;
+  transform:perspective(1400px) rotateY(-19deg) rotateX(7deg) rotateZ(-8deg);
+  filter:drop-shadow(0 14px 22px #0087bc36);
+}
+@media(max-width:900px){
+  .hx .art {width:min(100%,510px);margin:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .art .depth {transform:none;transition:none}
+}
